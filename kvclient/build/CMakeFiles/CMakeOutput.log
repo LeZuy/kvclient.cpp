@@ -1,0 +1,757 @@
+The system is: Linux - 4.18.0-477.13.1.el8_8.x86_64 - x86_64
+Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+Compiler: /share/apps/gcc/16.1/bin/g++ 
+Build flags: 
+Id flags:  
+
+The output was:
+0
+
+
+Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+
+The CXX compiler identification is GNU, found in "/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/3.18.4/CompilerIdCXX/a.out"
+
+Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+Compiler: /share/apps/gcc/16.1/bin/gcc 
+Build flags: 
+Id flags:  
+
+The output was:
+0
+
+
+Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
+
+The C compiler identification is GNU, found in "/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/3.18.4/CompilerIdC/a.out"
+
+Detecting CXX compiler ABI info compiled with the following output:
+Change Dir: /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake cmTC_adf5f/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_adf5f.dir/build.make CMakeFiles/cmTC_adf5f.dir/build
+gmake[1]: Entering directory '/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.o
+/share/apps/gcc/16.1/bin/g++   -v -o CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.o -c /share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/share/cmake-3.18/Modules/CMakeCXXCompilerABI.cpp
+Using built-in specs.
+COLLECT_GCC=/share/apps/gcc/16.1/bin/g++
+Target: x86_64-pc-linux-gnu
+Configured with: ../configure --prefix=/share/apps/gcc/16.1 --disable-multilib --enable-languages=c,c++,fortran
+Thread model: posix
+Supported LTO compression algorithms: zlib zstd
+gcc version 16.1.1 20260611 (GCC) 
+COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_adf5f.dir/'
+ /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/cc1plus -quiet -v -D_GNU_SOURCE /share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/share/cmake-3.18/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_adf5f.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -o /tmp/ccxbTx1V.s
+GNU C++20 (GCC) version 16.1.1 20260611 (x86_64-pc-linux-gnu)
+	compiled by GNU C version 16.1.1 20260611, GMP version 6.1.2, MPFR version 3.1.6-p2, MPC version 1.1.0, isl version none
+GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+ignoring duplicate directory "/share/apps/gcc/16.1/include"
+ignoring nonexistent directory "/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../x86_64-pc-linux-gnu/include"
+#include "..." search starts here:
+#include <...> search starts here:
+ /share/apps/gcc/16.1/include
+ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1
+ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1/x86_64-pc-linux-gnu
+ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1/backward
+ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include
+ /usr/local/include
+ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include-fixed
+ /usr/include
+End of search list.
+Compiler executable checksum: 4a4a8114a61b6446784aa5d8ebe851f7
+COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_adf5f.dir/'
+ as -v --64 -o CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccxbTx1V.s
+GNU assembler version 2.30 (x86_64-redhat-linux) using BFD version version 2.30-125.el8_10
+COMPILER_PATH=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/
+LIBRARY_PATH=/share/apps/gcc/16.1/lib64/../lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/share/apps/gcc/16.1/lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/
+COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.'
+Linking CXX executable cmTC_adf5f
+/share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/bin/cmake -E cmake_link_script CMakeFiles/cmTC_adf5f.dir/link.txt --verbose=1
+/share/apps/gcc/16.1/bin/g++  -v CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_adf5f 
+Using built-in specs.
+COLLECT_GCC=/share/apps/gcc/16.1/bin/g++
+COLLECT_LTO_WRAPPER=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper
+Target: x86_64-pc-linux-gnu
+Configured with: ../configure --prefix=/share/apps/gcc/16.1 --disable-multilib --enable-languages=c,c++,fortran
+Thread model: posix
+Supported LTO compression algorithms: zlib zstd
+gcc version 16.1.1 20260611 (GCC) 
+COMPILER_PATH=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/
+LIBRARY_PATH=/share/apps/gcc/16.1/lib64/../lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/share/apps/gcc/16.1/lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/
+COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_adf5f' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_adf5f.'
+ /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/collect2 -plugin /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccSSknqi.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_adf5f /lib/../lib64/crt1.o /lib/../lib64/crti.o /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbegin.o -L/share/apps/gcc/16.1/lib64/../lib64 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/share/apps/gcc/16.1/lib64 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtend.o /lib/../lib64/crtn.o
+COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_adf5f' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_adf5f.'
+gmake[1]: Leaving directory '/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp'
+
+
+
+Parsed CXX implicit include dir info from above output: rv=done
+  found start of include info
+  found start of implicit include info
+    add: [/share/apps/gcc/16.1/include]
+    add: [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1]
+    add: [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1/x86_64-pc-linux-gnu]
+    add: [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1/backward]
+    add: [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include]
+    add: [/usr/local/include]
+    add: [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include-fixed]
+    add: [/usr/include]
+  end of search list found
+  collapse include dir [/share/apps/gcc/16.1/include] ==> [/share/apps/gcc/16.1/include]
+  collapse include dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1] ==> [/share/apps/gcc/16.1/include/c++/16.1.1]
+  collapse include dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1/x86_64-pc-linux-gnu] ==> [/share/apps/gcc/16.1/include/c++/16.1.1/x86_64-pc-linux-gnu]
+  collapse include dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1/backward] ==> [/share/apps/gcc/16.1/include/c++/16.1.1/backward]
+  collapse include dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include] ==> [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include]
+  collapse include dir [/usr/local/include] ==> [/usr/local/include]
+  collapse include dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include-fixed] ==> [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include-fixed]
+  collapse include dir [/usr/include] ==> [/usr/include]
+  implicit include dirs: [/share/apps/gcc/16.1/include;/share/apps/gcc/16.1/include/c++/16.1.1;/share/apps/gcc/16.1/include/c++/16.1.1/x86_64-pc-linux-gnu;/share/apps/gcc/16.1/include/c++/16.1.1/backward;/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include;/usr/local/include;/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include-fixed;/usr/include]
+
+
+Parsed CXX implicit link information from above output:
+  link line regex: [^( *|.*[/\])(ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  ignore line: [Change Dir: /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp]
+  ignore line: []
+  ignore line: [Run Build Command(s):/usr/bin/gmake cmTC_adf5f/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_adf5f.dir/build.make CMakeFiles/cmTC_adf5f.dir/build]
+  ignore line: [gmake[1]: Entering directory '/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp']
+  ignore line: [Building CXX object CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.o]
+  ignore line: [/share/apps/gcc/16.1/bin/g++   -v -o CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.o -c /share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/share/cmake-3.18/Modules/CMakeCXXCompilerABI.cpp]
+  ignore line: [Using built-in specs.]
+  ignore line: [COLLECT_GCC=/share/apps/gcc/16.1/bin/g++]
+  ignore line: [Target: x86_64-pc-linux-gnu]
+  ignore line: [Configured with: ../configure --prefix=/share/apps/gcc/16.1 --disable-multilib --enable-languages=c c++ fortran]
+  ignore line: [Thread model: posix]
+  ignore line: [Supported LTO compression algorithms: zlib zstd]
+  ignore line: [gcc version 16.1.1 20260611 (GCC) ]
+  ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_adf5f.dir/']
+  ignore line: [ /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/cc1plus -quiet -v -D_GNU_SOURCE /share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/share/cmake-3.18/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_adf5f.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -version -o /tmp/ccxbTx1V.s]
+  ignore line: [GNU C++20 (GCC) version 16.1.1 20260611 (x86_64-pc-linux-gnu)]
+  ignore line: [	compiled by GNU C version 16.1.1 20260611  GMP version 6.1.2  MPFR version 3.1.6-p2  MPC version 1.1.0  isl version none]
+  ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+  ignore line: [ignoring duplicate directory "/share/apps/gcc/16.1/include"]
+  ignore line: [ignoring nonexistent directory "/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../x86_64-pc-linux-gnu/include"]
+  ignore line: [#include "..." search starts here:]
+  ignore line: [#include <...> search starts here:]
+  ignore line: [ /share/apps/gcc/16.1/include]
+  ignore line: [ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1]
+  ignore line: [ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1/x86_64-pc-linux-gnu]
+  ignore line: [ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1/backward]
+  ignore line: [ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include]
+  ignore line: [ /usr/local/include]
+  ignore line: [ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include-fixed]
+  ignore line: [ /usr/include]
+  ignore line: [End of search list.]
+  ignore line: [Compiler executable checksum: 4a4a8114a61b6446784aa5d8ebe851f7]
+  ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_adf5f.dir/']
+  ignore line: [ as -v --64 -o CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccxbTx1V.s]
+  ignore line: [GNU assembler version 2.30 (x86_64-redhat-linux) using BFD version version 2.30-125.el8_10]
+  ignore line: [COMPILER_PATH=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/]
+  ignore line: [LIBRARY_PATH=/share/apps/gcc/16.1/lib64/../lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/share/apps/gcc/16.1/lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/]
+  ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.']
+  ignore line: [Linking CXX executable cmTC_adf5f]
+  ignore line: [/share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/bin/cmake -E cmake_link_script CMakeFiles/cmTC_adf5f.dir/link.txt --verbose=1]
+  ignore line: [/share/apps/gcc/16.1/bin/g++  -v CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_adf5f ]
+  ignore line: [Using built-in specs.]
+  ignore line: [COLLECT_GCC=/share/apps/gcc/16.1/bin/g++]
+  ignore line: [COLLECT_LTO_WRAPPER=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper]
+  ignore line: [Target: x86_64-pc-linux-gnu]
+  ignore line: [Configured with: ../configure --prefix=/share/apps/gcc/16.1 --disable-multilib --enable-languages=c c++ fortran]
+  ignore line: [Thread model: posix]
+  ignore line: [Supported LTO compression algorithms: zlib zstd]
+  ignore line: [gcc version 16.1.1 20260611 (GCC) ]
+  ignore line: [COMPILER_PATH=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/]
+  ignore line: [LIBRARY_PATH=/share/apps/gcc/16.1/lib64/../lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/share/apps/gcc/16.1/lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/]
+  ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_adf5f' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_adf5f.']
+  link line: [ /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/collect2 -plugin /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccSSknqi.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_adf5f /lib/../lib64/crt1.o /lib/../lib64/crti.o /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbegin.o -L/share/apps/gcc/16.1/lib64/../lib64 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/share/apps/gcc/16.1/lib64 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -latomic_asneeded -lc -lgcc_s -lgcc /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtend.o /lib/../lib64/crtn.o]
+    arg [/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/collect2] ==> ignore
+    arg [-plugin] ==> ignore
+    arg [/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so] ==> ignore
+    arg [-plugin-opt=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper] ==> ignore
+    arg [-plugin-opt=-fresolution=/tmp/ccSSknqi.res] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+    arg [-plugin-opt=-pass-through=-latomic_asneeded] ==> ignore
+    arg [-plugin-opt=-pass-through=-lc] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+    arg [--eh-frame-hdr] ==> ignore
+    arg [-m] ==> ignore
+    arg [elf_x86_64] ==> ignore
+    arg [-dynamic-linker] ==> ignore
+    arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
+    arg [-o] ==> ignore
+    arg [cmTC_adf5f] ==> ignore
+    arg [/lib/../lib64/crt1.o] ==> ignore
+    arg [/lib/../lib64/crti.o] ==> ignore
+    arg [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbegin.o] ==> ignore
+    arg [-L/share/apps/gcc/16.1/lib64/../lib64] ==> dir [/share/apps/gcc/16.1/lib64/../lib64]
+    arg [-L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1] ==> dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1]
+    arg [-L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64] ==> dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64]
+    arg [-L/lib/../lib64] ==> dir [/lib/../lib64]
+    arg [-L/usr/lib/../lib64] ==> dir [/usr/lib/../lib64]
+    arg [-L/share/apps/gcc/16.1/lib64] ==> dir [/share/apps/gcc/16.1/lib64]
+    arg [-L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../..] ==> dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../..]
+    arg [-L/lib] ==> dir [/lib]
+    arg [-L/usr/lib] ==> dir [/usr/lib]
+    arg [CMakeFiles/cmTC_adf5f.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+    arg [-lstdc++] ==> lib [stdc++]
+    arg [-lm] ==> lib [m]
+    arg [-lgcc_s] ==> lib [gcc_s]
+    arg [-lgcc] ==> lib [gcc]
+    arg [-latomic_asneeded] ==> lib [atomic_asneeded]
+    arg [-lc] ==> lib [c]
+    arg [-lgcc_s] ==> lib [gcc_s]
+    arg [-lgcc] ==> lib [gcc]
+    arg [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtend.o] ==> ignore
+    arg [/lib/../lib64/crtn.o] ==> ignore
+  collapse library dir [/share/apps/gcc/16.1/lib64/../lib64] ==> [/share/apps/gcc/16.1/lib64]
+  collapse library dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1] ==> [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1]
+  collapse library dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64] ==> [/share/apps/gcc/16.1/lib64]
+  collapse library dir [/lib/../lib64] ==> [/lib64]
+  collapse library dir [/usr/lib/../lib64] ==> [/usr/lib64]
+  collapse library dir [/share/apps/gcc/16.1/lib64] ==> [/share/apps/gcc/16.1/lib64]
+  collapse library dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../..] ==> [/share/apps/gcc/16.1/lib]
+  collapse library dir [/lib] ==> [/lib]
+  collapse library dir [/usr/lib] ==> [/usr/lib]
+  implicit libs: [stdc++;m;gcc_s;gcc;atomic_asneeded;c;gcc_s;gcc]
+  implicit dirs: [/share/apps/gcc/16.1/lib64;/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1;/lib64;/usr/lib64;/share/apps/gcc/16.1/lib;/lib;/usr/lib]
+  implicit fwks: []
+
+
+Detecting C compiler ABI info compiled with the following output:
+Change Dir: /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake cmTC_cdd63/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_cdd63.dir/build.make CMakeFiles/cmTC_cdd63.dir/build
+gmake[1]: Entering directory '/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.o
+/share/apps/gcc/16.1/bin/gcc   -v -o CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.o -c /share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/share/cmake-3.18/Modules/CMakeCCompilerABI.c
+Using built-in specs.
+COLLECT_GCC=/share/apps/gcc/16.1/bin/gcc
+Target: x86_64-pc-linux-gnu
+Configured with: ../configure --prefix=/share/apps/gcc/16.1 --disable-multilib --enable-languages=c,c++,fortran
+Thread model: posix
+Supported LTO compression algorithms: zlib zstd
+gcc version 16.1.1 20260611 (GCC) 
+COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_cdd63.dir/'
+ /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/cc1 -quiet -v /share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/share/cmake-3.18/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_cdd63.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -o /tmp/cckxqJna.s
+GNU C23 (GCC) version 16.1.1 20260611 (x86_64-pc-linux-gnu)
+	compiled by GNU C version 16.1.1 20260611, GMP version 6.1.2, MPFR version 3.1.6-p2, MPC version 1.1.0, isl version none
+GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+ignoring duplicate directory "/share/apps/gcc/16.1/include"
+ignoring nonexistent directory "/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../x86_64-pc-linux-gnu/include"
+#include "..." search starts here:
+#include <...> search starts here:
+ /share/apps/gcc/16.1/include
+ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include
+ /usr/local/include
+ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include-fixed
+ /usr/include
+End of search list.
+Compiler executable checksum: aaa2de82d6b72b79dd95407f2266afb5
+COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_cdd63.dir/'
+ as -v --64 -o CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.o /tmp/cckxqJna.s
+GNU assembler version 2.30 (x86_64-redhat-linux) using BFD version version 2.30-125.el8_10
+COMPILER_PATH=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/
+LIBRARY_PATH=/share/apps/gcc/16.1/lib64/../lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/share/apps/gcc/16.1/lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/
+COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.'
+Linking C executable cmTC_cdd63
+/share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/bin/cmake -E cmake_link_script CMakeFiles/cmTC_cdd63.dir/link.txt --verbose=1
+/share/apps/gcc/16.1/bin/gcc  -v CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.o -o cmTC_cdd63 
+Using built-in specs.
+COLLECT_GCC=/share/apps/gcc/16.1/bin/gcc
+COLLECT_LTO_WRAPPER=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper
+Target: x86_64-pc-linux-gnu
+Configured with: ../configure --prefix=/share/apps/gcc/16.1 --disable-multilib --enable-languages=c,c++,fortran
+Thread model: posix
+Supported LTO compression algorithms: zlib zstd
+gcc version 16.1.1 20260611 (GCC) 
+COMPILER_PATH=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/
+LIBRARY_PATH=/share/apps/gcc/16.1/lib64/../lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/share/apps/gcc/16.1/lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/
+COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_cdd63' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_cdd63.'
+ /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/collect2 -plugin /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccqRP8Tz.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_cdd63 /lib/../lib64/crt1.o /lib/../lib64/crti.o /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbegin.o -L/share/apps/gcc/16.1/lib64/../lib64 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/share/apps/gcc/16.1/lib64 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.o -lgcc -lgcc_s_asneeded -latomic_asneeded -lc -lgcc -lgcc_s_asneeded /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtend.o /lib/../lib64/crtn.o
+COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_cdd63' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_cdd63.'
+gmake[1]: Leaving directory '/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp'
+
+
+
+Parsed C implicit include dir info from above output: rv=done
+  found start of include info
+  found start of implicit include info
+    add: [/share/apps/gcc/16.1/include]
+    add: [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include]
+    add: [/usr/local/include]
+    add: [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include-fixed]
+    add: [/usr/include]
+  end of search list found
+  collapse include dir [/share/apps/gcc/16.1/include] ==> [/share/apps/gcc/16.1/include]
+  collapse include dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include] ==> [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include]
+  collapse include dir [/usr/local/include] ==> [/usr/local/include]
+  collapse include dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include-fixed] ==> [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include-fixed]
+  collapse include dir [/usr/include] ==> [/usr/include]
+  implicit include dirs: [/share/apps/gcc/16.1/include;/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include;/usr/local/include;/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include-fixed;/usr/include]
+
+
+Parsed C implicit link information from above output:
+  link line regex: [^( *|.*[/\])(ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  ignore line: [Change Dir: /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp]
+  ignore line: []
+  ignore line: [Run Build Command(s):/usr/bin/gmake cmTC_cdd63/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_cdd63.dir/build.make CMakeFiles/cmTC_cdd63.dir/build]
+  ignore line: [gmake[1]: Entering directory '/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp']
+  ignore line: [Building C object CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.o]
+  ignore line: [/share/apps/gcc/16.1/bin/gcc   -v -o CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.o -c /share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/share/cmake-3.18/Modules/CMakeCCompilerABI.c]
+  ignore line: [Using built-in specs.]
+  ignore line: [COLLECT_GCC=/share/apps/gcc/16.1/bin/gcc]
+  ignore line: [Target: x86_64-pc-linux-gnu]
+  ignore line: [Configured with: ../configure --prefix=/share/apps/gcc/16.1 --disable-multilib --enable-languages=c c++ fortran]
+  ignore line: [Thread model: posix]
+  ignore line: [Supported LTO compression algorithms: zlib zstd]
+  ignore line: [gcc version 16.1.1 20260611 (GCC) ]
+  ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_cdd63.dir/']
+  ignore line: [ /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/cc1 -quiet -v /share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/share/cmake-3.18/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_cdd63.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -version -o /tmp/cckxqJna.s]
+  ignore line: [GNU C23 (GCC) version 16.1.1 20260611 (x86_64-pc-linux-gnu)]
+  ignore line: [	compiled by GNU C version 16.1.1 20260611  GMP version 6.1.2  MPFR version 3.1.6-p2  MPC version 1.1.0  isl version none]
+  ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+  ignore line: [ignoring duplicate directory "/share/apps/gcc/16.1/include"]
+  ignore line: [ignoring nonexistent directory "/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../x86_64-pc-linux-gnu/include"]
+  ignore line: [#include "..." search starts here:]
+  ignore line: [#include <...> search starts here:]
+  ignore line: [ /share/apps/gcc/16.1/include]
+  ignore line: [ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include]
+  ignore line: [ /usr/local/include]
+  ignore line: [ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include-fixed]
+  ignore line: [ /usr/include]
+  ignore line: [End of search list.]
+  ignore line: [Compiler executable checksum: aaa2de82d6b72b79dd95407f2266afb5]
+  ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_cdd63.dir/']
+  ignore line: [ as -v --64 -o CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.o /tmp/cckxqJna.s]
+  ignore line: [GNU assembler version 2.30 (x86_64-redhat-linux) using BFD version version 2.30-125.el8_10]
+  ignore line: [COMPILER_PATH=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/]
+  ignore line: [LIBRARY_PATH=/share/apps/gcc/16.1/lib64/../lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/share/apps/gcc/16.1/lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/]
+  ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.o' '-c' '-mtune=generic' '-march=x86-64' '-dumpdir' 'CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.']
+  ignore line: [Linking C executable cmTC_cdd63]
+  ignore line: [/share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/bin/cmake -E cmake_link_script CMakeFiles/cmTC_cdd63.dir/link.txt --verbose=1]
+  ignore line: [/share/apps/gcc/16.1/bin/gcc  -v CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.o -o cmTC_cdd63 ]
+  ignore line: [Using built-in specs.]
+  ignore line: [COLLECT_GCC=/share/apps/gcc/16.1/bin/gcc]
+  ignore line: [COLLECT_LTO_WRAPPER=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper]
+  ignore line: [Target: x86_64-pc-linux-gnu]
+  ignore line: [Configured with: ../configure --prefix=/share/apps/gcc/16.1 --disable-multilib --enable-languages=c c++ fortran]
+  ignore line: [Thread model: posix]
+  ignore line: [Supported LTO compression algorithms: zlib zstd]
+  ignore line: [gcc version 16.1.1 20260611 (GCC) ]
+  ignore line: [COMPILER_PATH=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/]
+  ignore line: [LIBRARY_PATH=/share/apps/gcc/16.1/lib64/../lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/share/apps/gcc/16.1/lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/]
+  ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_cdd63' '-mtune=generic' '-march=x86-64' '-dumpdir' 'cmTC_cdd63.']
+  link line: [ /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/collect2 -plugin /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccqRP8Tz.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_cdd63 /lib/../lib64/crt1.o /lib/../lib64/crti.o /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbegin.o -L/share/apps/gcc/16.1/lib64/../lib64 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/share/apps/gcc/16.1/lib64 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.o -lgcc -lgcc_s_asneeded -latomic_asneeded -lc -lgcc -lgcc_s_asneeded /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtend.o /lib/../lib64/crtn.o]
+    arg [/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/collect2] ==> ignore
+    arg [-plugin] ==> ignore
+    arg [/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so] ==> ignore
+    arg [-plugin-opt=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper] ==> ignore
+    arg [-plugin-opt=-fresolution=/tmp/ccqRP8Tz.res] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc_s_asneeded] ==> ignore
+    arg [-plugin-opt=-pass-through=-latomic_asneeded] ==> ignore
+    arg [-plugin-opt=-pass-through=-lc] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc_s_asneeded] ==> ignore
+    arg [--eh-frame-hdr] ==> ignore
+    arg [-m] ==> ignore
+    arg [elf_x86_64] ==> ignore
+    arg [-dynamic-linker] ==> ignore
+    arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
+    arg [-o] ==> ignore
+    arg [cmTC_cdd63] ==> ignore
+    arg [/lib/../lib64/crt1.o] ==> ignore
+    arg [/lib/../lib64/crti.o] ==> ignore
+    arg [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbegin.o] ==> ignore
+    arg [-L/share/apps/gcc/16.1/lib64/../lib64] ==> dir [/share/apps/gcc/16.1/lib64/../lib64]
+    arg [-L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1] ==> dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1]
+    arg [-L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64] ==> dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64]
+    arg [-L/lib/../lib64] ==> dir [/lib/../lib64]
+    arg [-L/usr/lib/../lib64] ==> dir [/usr/lib/../lib64]
+    arg [-L/share/apps/gcc/16.1/lib64] ==> dir [/share/apps/gcc/16.1/lib64]
+    arg [-L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../..] ==> dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../..]
+    arg [-L/lib] ==> dir [/lib]
+    arg [-L/usr/lib] ==> dir [/usr/lib]
+    arg [CMakeFiles/cmTC_cdd63.dir/CMakeCCompilerABI.c.o] ==> ignore
+    arg [-lgcc] ==> lib [gcc]
+    arg [-lgcc_s_asneeded] ==> lib [gcc_s_asneeded]
+    arg [-latomic_asneeded] ==> lib [atomic_asneeded]
+    arg [-lc] ==> lib [c]
+    arg [-lgcc] ==> lib [gcc]
+    arg [-lgcc_s_asneeded] ==> lib [gcc_s_asneeded]
+    arg [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtend.o] ==> ignore
+    arg [/lib/../lib64/crtn.o] ==> ignore
+  collapse library dir [/share/apps/gcc/16.1/lib64/../lib64] ==> [/share/apps/gcc/16.1/lib64]
+  collapse library dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1] ==> [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1]
+  collapse library dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64] ==> [/share/apps/gcc/16.1/lib64]
+  collapse library dir [/lib/../lib64] ==> [/lib64]
+  collapse library dir [/usr/lib/../lib64] ==> [/usr/lib64]
+  collapse library dir [/share/apps/gcc/16.1/lib64] ==> [/share/apps/gcc/16.1/lib64]
+  collapse library dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../..] ==> [/share/apps/gcc/16.1/lib]
+  collapse library dir [/lib] ==> [/lib]
+  collapse library dir [/usr/lib] ==> [/usr/lib]
+  implicit libs: [gcc;gcc_s_asneeded;atomic_asneeded;c;gcc;gcc_s_asneeded]
+  implicit dirs: [/share/apps/gcc/16.1/lib64;/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1;/lib64;/usr/lib64;/share/apps/gcc/16.1/lib;/lib;/usr/lib]
+  implicit fwks: []
+
+
+Checking whether the ASM compiler is GNU using "--version" matched "(GNU assembler)|(GCC)|(Free Software Foundation)":
+gcc (GCC) 16.1.1 20260611
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Determining if the include file pthread.h exists passed with the following output:
+Change Dir: /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake cmTC_bcb77/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_bcb77.dir/build.make CMakeFiles/cmTC_bcb77.dir/build
+gmake[1]: Entering directory '/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_bcb77.dir/CheckIncludeFile.c.o
+/share/apps/gcc/16.1/bin/gcc   -std=gnu11 -o CMakeFiles/cmTC_bcb77.dir/CheckIncludeFile.c.o -c /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp/CheckIncludeFile.c
+Linking C executable cmTC_bcb77
+/share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/bin/cmake -E cmake_link_script CMakeFiles/cmTC_bcb77.dir/link.txt --verbose=1
+/share/apps/gcc/16.1/bin/gcc CMakeFiles/cmTC_bcb77.dir/CheckIncludeFile.c.o -o cmTC_bcb77 
+gmake[1]: Leaving directory '/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp'
+
+
+
+Detecting C OpenMP compiler ABI info compiled with the following output:
+Change Dir: /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake cmTC_4f735/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_4f735.dir/build.make CMakeFiles/cmTC_4f735.dir/build
+gmake[1]: Entering directory '/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.o
+/share/apps/gcc/16.1/bin/gcc   -fopenmp -v -std=gnu11 -o CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.o -c /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/FindOpenMP/OpenMPTryFlag.c
+Using built-in specs.
+COLLECT_GCC=/share/apps/gcc/16.1/bin/gcc
+Target: x86_64-pc-linux-gnu
+Configured with: ../configure --prefix=/share/apps/gcc/16.1 --disable-multilib --enable-languages=c,c++,fortran
+Thread model: posix
+Supported LTO compression algorithms: zlib zstd
+gcc version 16.1.1 20260611 (GCC) 
+COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.o' '-c' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'CMakeFiles/cmTC_4f735.dir/'
+ /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/cc1 -quiet -v -D_REENTRANT /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/FindOpenMP/OpenMPTryFlag.c -quiet -dumpdir CMakeFiles/cmTC_4f735.dir/ -dumpbase OpenMPTryFlag.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -std=gnu11 -version -fopenmp -o /tmp/ccN60K74.s
+GNU C11 (GCC) version 16.1.1 20260611 (x86_64-pc-linux-gnu)
+	compiled by GNU C version 16.1.1 20260611, GMP version 6.1.2, MPFR version 3.1.6-p2, MPC version 1.1.0, isl version none
+GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+ignoring duplicate directory "/share/apps/gcc/16.1/include"
+ignoring nonexistent directory "/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../x86_64-pc-linux-gnu/include"
+#include "..." search starts here:
+#include <...> search starts here:
+ /share/apps/gcc/16.1/include
+ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include
+ /usr/local/include
+ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include-fixed
+ /usr/include
+End of search list.
+Compiler executable checksum: aaa2de82d6b72b79dd95407f2266afb5
+COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.o' '-c' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'CMakeFiles/cmTC_4f735.dir/'
+ as -v --64 -o CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.o /tmp/ccN60K74.s
+GNU assembler version 2.30 (x86_64-redhat-linux) using BFD version version 2.30-125.el8_10
+COMPILER_PATH=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/
+LIBRARY_PATH=/share/apps/gcc/16.1/lib64/../lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/share/apps/gcc/16.1/lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/
+COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.o' '-c' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.'
+Linking C executable cmTC_4f735
+/share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4f735.dir/link.txt --verbose=1
+/share/apps/gcc/16.1/bin/gcc  -fopenmp -v CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.o -o cmTC_4f735  -v 
+Using built-in specs.
+COLLECT_GCC=/share/apps/gcc/16.1/bin/gcc
+COLLECT_LTO_WRAPPER=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper
+Target: x86_64-pc-linux-gnu
+Configured with: ../configure --prefix=/share/apps/gcc/16.1 --disable-multilib --enable-languages=c,c++,fortran
+Thread model: posix
+Supported LTO compression algorithms: zlib zstd
+gcc version 16.1.1 20260611 (GCC) 
+COMPILER_PATH=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/
+LIBRARY_PATH=/share/apps/gcc/16.1/lib64/../lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/share/apps/gcc/16.1/lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/
+Reading specs from /share/apps/gcc/16.1/lib64/../lib64/libgomp.spec
+COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-o' 'cmTC_4f735' '-v' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'cmTC_4f735.'
+ /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/collect2 -plugin /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cc9NvOox.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_4f735 /lib/../lib64/crt1.o /lib/../lib64/crti.o /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbegin.o -L/share/apps/gcc/16.1/lib64/../lib64 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/share/apps/gcc/16.1/lib64 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.o -lgomp -lgcc -lgcc_s_asneeded -latomic_asneeded -lpthread -lc -lgcc -lgcc_s_asneeded /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtend.o /lib/../lib64/crtn.o
+COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-o' 'cmTC_4f735' '-v' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'cmTC_4f735.'
+gmake[1]: Leaving directory '/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp'
+
+
+
+Parsed C OpenMP implicit link information from above output:
+  link line regex: [^( *|.*[/\])(ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  ignore line: [Change Dir: /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp]
+  ignore line: []
+  ignore line: [Run Build Command(s):/usr/bin/gmake cmTC_4f735/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_4f735.dir/build.make CMakeFiles/cmTC_4f735.dir/build]
+  ignore line: [gmake[1]: Entering directory '/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp']
+  ignore line: [Building C object CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.o]
+  ignore line: [/share/apps/gcc/16.1/bin/gcc   -fopenmp -v -std=gnu11 -o CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.o -c /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/FindOpenMP/OpenMPTryFlag.c]
+  ignore line: [Using built-in specs.]
+  ignore line: [COLLECT_GCC=/share/apps/gcc/16.1/bin/gcc]
+  ignore line: [Target: x86_64-pc-linux-gnu]
+  ignore line: [Configured with: ../configure --prefix=/share/apps/gcc/16.1 --disable-multilib --enable-languages=c c++ fortran]
+  ignore line: [Thread model: posix]
+  ignore line: [Supported LTO compression algorithms: zlib zstd]
+  ignore line: [gcc version 16.1.1 20260611 (GCC) ]
+  ignore line: [COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.o' '-c' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'CMakeFiles/cmTC_4f735.dir/']
+  ignore line: [ /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/cc1 -quiet -v -D_REENTRANT /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/FindOpenMP/OpenMPTryFlag.c -quiet -dumpdir CMakeFiles/cmTC_4f735.dir/ -dumpbase OpenMPTryFlag.c.c -dumpbase-ext .c -mtune=generic -march=x86-64 -std=gnu11 -version -fopenmp -o /tmp/ccN60K74.s]
+  ignore line: [GNU C11 (GCC) version 16.1.1 20260611 (x86_64-pc-linux-gnu)]
+  ignore line: [	compiled by GNU C version 16.1.1 20260611  GMP version 6.1.2  MPFR version 3.1.6-p2  MPC version 1.1.0  isl version none]
+  ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+  ignore line: [ignoring duplicate directory "/share/apps/gcc/16.1/include"]
+  ignore line: [ignoring nonexistent directory "/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../x86_64-pc-linux-gnu/include"]
+  ignore line: [#include "..." search starts here:]
+  ignore line: [#include <...> search starts here:]
+  ignore line: [ /share/apps/gcc/16.1/include]
+  ignore line: [ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include]
+  ignore line: [ /usr/local/include]
+  ignore line: [ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include-fixed]
+  ignore line: [ /usr/include]
+  ignore line: [End of search list.]
+  ignore line: [Compiler executable checksum: aaa2de82d6b72b79dd95407f2266afb5]
+  ignore line: [COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.o' '-c' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'CMakeFiles/cmTC_4f735.dir/']
+  ignore line: [ as -v --64 -o CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.o /tmp/ccN60K74.s]
+  ignore line: [GNU assembler version 2.30 (x86_64-redhat-linux) using BFD version version 2.30-125.el8_10]
+  ignore line: [COMPILER_PATH=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/]
+  ignore line: [LIBRARY_PATH=/share/apps/gcc/16.1/lib64/../lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/share/apps/gcc/16.1/lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/]
+  ignore line: [COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-std=gnu11' '-o' 'CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.o' '-c' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.']
+  ignore line: [Linking C executable cmTC_4f735]
+  ignore line: [/share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/bin/cmake -E cmake_link_script CMakeFiles/cmTC_4f735.dir/link.txt --verbose=1]
+  ignore line: [/share/apps/gcc/16.1/bin/gcc  -fopenmp -v CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.o -o cmTC_4f735  -v ]
+  ignore line: [Using built-in specs.]
+  ignore line: [COLLECT_GCC=/share/apps/gcc/16.1/bin/gcc]
+  ignore line: [COLLECT_LTO_WRAPPER=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper]
+  ignore line: [Target: x86_64-pc-linux-gnu]
+  ignore line: [Configured with: ../configure --prefix=/share/apps/gcc/16.1 --disable-multilib --enable-languages=c c++ fortran]
+  ignore line: [Thread model: posix]
+  ignore line: [Supported LTO compression algorithms: zlib zstd]
+  ignore line: [gcc version 16.1.1 20260611 (GCC) ]
+  ignore line: [COMPILER_PATH=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/]
+  ignore line: [LIBRARY_PATH=/share/apps/gcc/16.1/lib64/../lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/share/apps/gcc/16.1/lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/]
+  ignore line: [Reading specs from /share/apps/gcc/16.1/lib64/../lib64/libgomp.spec]
+  ignore line: [COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-o' 'cmTC_4f735' '-v' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'cmTC_4f735.']
+  link line: [ /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/collect2 -plugin /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/cc9NvOox.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s_asneeded --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_4f735 /lib/../lib64/crt1.o /lib/../lib64/crti.o /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbegin.o -L/share/apps/gcc/16.1/lib64/../lib64 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/share/apps/gcc/16.1/lib64 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.o -lgomp -lgcc -lgcc_s_asneeded -latomic_asneeded -lpthread -lc -lgcc -lgcc_s_asneeded /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtend.o /lib/../lib64/crtn.o]
+    arg [/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/collect2] ==> ignore
+    arg [-plugin] ==> ignore
+    arg [/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so] ==> ignore
+    arg [-plugin-opt=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper] ==> ignore
+    arg [-plugin-opt=-fresolution=/tmp/cc9NvOox.res] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc_s_asneeded] ==> ignore
+    arg [-plugin-opt=-pass-through=-latomic_asneeded] ==> ignore
+    arg [-plugin-opt=-pass-through=-lpthread] ==> ignore
+    arg [-plugin-opt=-pass-through=-lc] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc_s_asneeded] ==> ignore
+    arg [--eh-frame-hdr] ==> ignore
+    arg [-m] ==> ignore
+    arg [elf_x86_64] ==> ignore
+    arg [-dynamic-linker] ==> ignore
+    arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
+    arg [-o] ==> ignore
+    arg [cmTC_4f735] ==> ignore
+    arg [/lib/../lib64/crt1.o] ==> ignore
+    arg [/lib/../lib64/crti.o] ==> ignore
+    arg [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbegin.o] ==> ignore
+    arg [-L/share/apps/gcc/16.1/lib64/../lib64] ==> dir [/share/apps/gcc/16.1/lib64/../lib64]
+    arg [-L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1] ==> dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1]
+    arg [-L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64] ==> dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64]
+    arg [-L/lib/../lib64] ==> dir [/lib/../lib64]
+    arg [-L/usr/lib/../lib64] ==> dir [/usr/lib/../lib64]
+    arg [-L/share/apps/gcc/16.1/lib64] ==> dir [/share/apps/gcc/16.1/lib64]
+    arg [-L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../..] ==> dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../..]
+    arg [-L/lib] ==> dir [/lib]
+    arg [-L/usr/lib] ==> dir [/usr/lib]
+    arg [CMakeFiles/cmTC_4f735.dir/OpenMPTryFlag.c.o] ==> ignore
+    arg [-lgomp] ==> lib [gomp]
+    arg [-lgcc] ==> lib [gcc]
+    arg [-lgcc_s_asneeded] ==> lib [gcc_s_asneeded]
+    arg [-latomic_asneeded] ==> lib [atomic_asneeded]
+    arg [-lpthread] ==> lib [pthread]
+    arg [-lc] ==> lib [c]
+    arg [-lgcc] ==> lib [gcc]
+    arg [-lgcc_s_asneeded] ==> lib [gcc_s_asneeded]
+    arg [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtend.o] ==> ignore
+    arg [/lib/../lib64/crtn.o] ==> ignore
+  collapse library dir [/share/apps/gcc/16.1/lib64/../lib64] ==> [/share/apps/gcc/16.1/lib64]
+  collapse library dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1] ==> [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1]
+  collapse library dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64] ==> [/share/apps/gcc/16.1/lib64]
+  collapse library dir [/lib/../lib64] ==> [/lib64]
+  collapse library dir [/usr/lib/../lib64] ==> [/usr/lib64]
+  collapse library dir [/share/apps/gcc/16.1/lib64] ==> [/share/apps/gcc/16.1/lib64]
+  collapse library dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../..] ==> [/share/apps/gcc/16.1/lib]
+  collapse library dir [/lib] ==> [/lib]
+  collapse library dir [/usr/lib] ==> [/usr/lib]
+  implicit libs: [gomp;gcc;gcc_s_asneeded;atomic_asneeded;pthread;c;gcc;gcc_s_asneeded]
+  implicit dirs: [/share/apps/gcc/16.1/lib64;/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1;/lib64;/usr/lib64;/share/apps/gcc/16.1/lib;/lib;/usr/lib]
+  implicit fwks: []
+
+
+Detecting CXX OpenMP compiler ABI info compiled with the following output:
+Change Dir: /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake cmTC_f5eb6/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_f5eb6.dir/build.make CMakeFiles/cmTC_f5eb6.dir/build
+gmake[1]: Entering directory '/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp'
+Building CXX object CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.o
+/share/apps/gcc/16.1/bin/g++   -fopenmp -v -std=gnu++17 -o CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.o -c /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/FindOpenMP/OpenMPTryFlag.cpp
+Using built-in specs.
+COLLECT_GCC=/share/apps/gcc/16.1/bin/g++
+Target: x86_64-pc-linux-gnu
+Configured with: ../configure --prefix=/share/apps/gcc/16.1 --disable-multilib --enable-languages=c,c++,fortran
+Thread model: posix
+Supported LTO compression algorithms: zlib zstd
+gcc version 16.1.1 20260611 (GCC) 
+COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-std=gnu++17' '-o' 'CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'CMakeFiles/cmTC_f5eb6.dir/'
+ /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/cc1plus -quiet -v -D_GNU_SOURCE -D_REENTRANT /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/FindOpenMP/OpenMPTryFlag.cpp -quiet -dumpdir CMakeFiles/cmTC_f5eb6.dir/ -dumpbase OpenMPTryFlag.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -std=gnu++17 -version -fopenmp -o /tmp/ccr3hUTw.s
+GNU C++17 (GCC) version 16.1.1 20260611 (x86_64-pc-linux-gnu)
+	compiled by GNU C version 16.1.1 20260611, GMP version 6.1.2, MPFR version 3.1.6-p2, MPC version 1.1.0, isl version none
+GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+ignoring duplicate directory "/share/apps/gcc/16.1/include"
+ignoring nonexistent directory "/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../x86_64-pc-linux-gnu/include"
+#include "..." search starts here:
+#include <...> search starts here:
+ /share/apps/gcc/16.1/include
+ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1
+ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1/x86_64-pc-linux-gnu
+ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1/backward
+ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include
+ /usr/local/include
+ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include-fixed
+ /usr/include
+End of search list.
+Compiler executable checksum: 4a4a8114a61b6446784aa5d8ebe851f7
+COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-std=gnu++17' '-o' 'CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'CMakeFiles/cmTC_f5eb6.dir/'
+ as -v --64 -o CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.o /tmp/ccr3hUTw.s
+GNU assembler version 2.30 (x86_64-redhat-linux) using BFD version version 2.30-125.el8_10
+COMPILER_PATH=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/
+LIBRARY_PATH=/share/apps/gcc/16.1/lib64/../lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/share/apps/gcc/16.1/lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/
+COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-std=gnu++17' '-o' 'CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.'
+Linking CXX executable cmTC_f5eb6
+/share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/bin/cmake -E cmake_link_script CMakeFiles/cmTC_f5eb6.dir/link.txt --verbose=1
+/share/apps/gcc/16.1/bin/g++  -fopenmp -v CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.o -o cmTC_f5eb6  -v 
+Using built-in specs.
+COLLECT_GCC=/share/apps/gcc/16.1/bin/g++
+COLLECT_LTO_WRAPPER=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper
+Target: x86_64-pc-linux-gnu
+Configured with: ../configure --prefix=/share/apps/gcc/16.1 --disable-multilib --enable-languages=c,c++,fortran
+Thread model: posix
+Supported LTO compression algorithms: zlib zstd
+gcc version 16.1.1 20260611 (GCC) 
+COMPILER_PATH=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/
+LIBRARY_PATH=/share/apps/gcc/16.1/lib64/../lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/share/apps/gcc/16.1/lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/
+Reading specs from /share/apps/gcc/16.1/lib64/../lib64/libgomp.spec
+COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-o' 'cmTC_f5eb6' '-v' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'cmTC_f5eb6.'
+ /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/collect2 -plugin /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccFNj6WU.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_f5eb6 /lib/../lib64/crt1.o /lib/../lib64/crti.o /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbegin.o -L/share/apps/gcc/16.1/lib64/../lib64 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/share/apps/gcc/16.1/lib64 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.o -lstdc++ -lm -lgomp -lgcc_s -lgcc -latomic_asneeded -lpthread -lc -lgcc_s -lgcc /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtend.o /lib/../lib64/crtn.o
+COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-o' 'cmTC_f5eb6' '-v' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'cmTC_f5eb6.'
+gmake[1]: Leaving directory '/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp'
+
+
+
+Parsed CXX OpenMP implicit link information from above output:
+  link line regex: [^( *|.*[/\])(ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\]+-)?ld|collect2)[^/\]*( |$)]
+  ignore line: [Change Dir: /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp]
+  ignore line: []
+  ignore line: [Run Build Command(s):/usr/bin/gmake cmTC_f5eb6/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_f5eb6.dir/build.make CMakeFiles/cmTC_f5eb6.dir/build]
+  ignore line: [gmake[1]: Entering directory '/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp']
+  ignore line: [Building CXX object CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.o]
+  ignore line: [/share/apps/gcc/16.1/bin/g++   -fopenmp -v -std=gnu++17 -o CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.o -c /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/FindOpenMP/OpenMPTryFlag.cpp]
+  ignore line: [Using built-in specs.]
+  ignore line: [COLLECT_GCC=/share/apps/gcc/16.1/bin/g++]
+  ignore line: [Target: x86_64-pc-linux-gnu]
+  ignore line: [Configured with: ../configure --prefix=/share/apps/gcc/16.1 --disable-multilib --enable-languages=c c++ fortran]
+  ignore line: [Thread model: posix]
+  ignore line: [Supported LTO compression algorithms: zlib zstd]
+  ignore line: [gcc version 16.1.1 20260611 (GCC) ]
+  ignore line: [COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-std=gnu++17' '-o' 'CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'CMakeFiles/cmTC_f5eb6.dir/']
+  ignore line: [ /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/cc1plus -quiet -v -D_GNU_SOURCE -D_REENTRANT /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/FindOpenMP/OpenMPTryFlag.cpp -quiet -dumpdir CMakeFiles/cmTC_f5eb6.dir/ -dumpbase OpenMPTryFlag.cpp.cpp -dumpbase-ext .cpp -mtune=generic -march=x86-64 -std=gnu++17 -version -fopenmp -o /tmp/ccr3hUTw.s]
+  ignore line: [GNU C++17 (GCC) version 16.1.1 20260611 (x86_64-pc-linux-gnu)]
+  ignore line: [	compiled by GNU C version 16.1.1 20260611  GMP version 6.1.2  MPFR version 3.1.6-p2  MPC version 1.1.0  isl version none]
+  ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+  ignore line: [ignoring duplicate directory "/share/apps/gcc/16.1/include"]
+  ignore line: [ignoring nonexistent directory "/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../x86_64-pc-linux-gnu/include"]
+  ignore line: [#include "..." search starts here:]
+  ignore line: [#include <...> search starts here:]
+  ignore line: [ /share/apps/gcc/16.1/include]
+  ignore line: [ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1]
+  ignore line: [ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1/x86_64-pc-linux-gnu]
+  ignore line: [ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../include/c++/16.1.1/backward]
+  ignore line: [ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include]
+  ignore line: [ /usr/local/include]
+  ignore line: [ /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include-fixed]
+  ignore line: [ /usr/include]
+  ignore line: [End of search list.]
+  ignore line: [Compiler executable checksum: 4a4a8114a61b6446784aa5d8ebe851f7]
+  ignore line: [COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-std=gnu++17' '-o' 'CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'CMakeFiles/cmTC_f5eb6.dir/']
+  ignore line: [ as -v --64 -o CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.o /tmp/ccr3hUTw.s]
+  ignore line: [GNU assembler version 2.30 (x86_64-redhat-linux) using BFD version version 2.30-125.el8_10]
+  ignore line: [COMPILER_PATH=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/]
+  ignore line: [LIBRARY_PATH=/share/apps/gcc/16.1/lib64/../lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/share/apps/gcc/16.1/lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/]
+  ignore line: [COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-std=gnu++17' '-o' 'CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.o' '-c' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.']
+  ignore line: [Linking CXX executable cmTC_f5eb6]
+  ignore line: [/share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/bin/cmake -E cmake_link_script CMakeFiles/cmTC_f5eb6.dir/link.txt --verbose=1]
+  ignore line: [/share/apps/gcc/16.1/bin/g++  -fopenmp -v CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.o -o cmTC_f5eb6  -v ]
+  ignore line: [Using built-in specs.]
+  ignore line: [COLLECT_GCC=/share/apps/gcc/16.1/bin/g++]
+  ignore line: [COLLECT_LTO_WRAPPER=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper]
+  ignore line: [Target: x86_64-pc-linux-gnu]
+  ignore line: [Configured with: ../configure --prefix=/share/apps/gcc/16.1 --disable-multilib --enable-languages=c c++ fortran]
+  ignore line: [Thread model: posix]
+  ignore line: [Supported LTO compression algorithms: zlib zstd]
+  ignore line: [gcc version 16.1.1 20260611 (GCC) ]
+  ignore line: [COMPILER_PATH=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/]
+  ignore line: [LIBRARY_PATH=/share/apps/gcc/16.1/lib64/../lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64/:/lib/../lib64/:/usr/lib/../lib64/:/share/apps/gcc/16.1/lib64/:/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../:/lib/:/usr/lib/]
+  ignore line: [Reading specs from /share/apps/gcc/16.1/lib64/../lib64/libgomp.spec]
+  ignore line: [COLLECT_GCC_OPTIONS='-fopenmp' '-v' '-o' 'cmTC_f5eb6' '-v' '-shared-libgcc' '-mtune=generic' '-march=x86-64' '-pthread' '-dumpdir' 'cmTC_f5eb6.']
+  link line: [ /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/collect2 -plugin /share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so -plugin-opt=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper -plugin-opt=-fresolution=/tmp/ccFNj6WU.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-latomic_asneeded -plugin-opt=-pass-through=-lpthread -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --eh-frame-hdr -m elf_x86_64 -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o cmTC_f5eb6 /lib/../lib64/crt1.o /lib/../lib64/crti.o /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbegin.o -L/share/apps/gcc/16.1/lib64/../lib64 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64 -L/lib/../lib64 -L/usr/lib/../lib64 -L/share/apps/gcc/16.1/lib64 -L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../.. -L/lib -L/usr/lib CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.o -lstdc++ -lm -lgomp -lgcc_s -lgcc -latomic_asneeded -lpthread -lc -lgcc_s -lgcc /share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtend.o /lib/../lib64/crtn.o]
+    arg [/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/collect2] ==> ignore
+    arg [-plugin] ==> ignore
+    arg [/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/liblto_plugin.so] ==> ignore
+    arg [-plugin-opt=/share/apps/gcc/16.1/libexec/gcc/x86_64-pc-linux-gnu/16.1.1/lto-wrapper] ==> ignore
+    arg [-plugin-opt=-fresolution=/tmp/ccFNj6WU.res] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+    arg [-plugin-opt=-pass-through=-latomic_asneeded] ==> ignore
+    arg [-plugin-opt=-pass-through=-lpthread] ==> ignore
+    arg [-plugin-opt=-pass-through=-lc] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+    arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+    arg [--eh-frame-hdr] ==> ignore
+    arg [-m] ==> ignore
+    arg [elf_x86_64] ==> ignore
+    arg [-dynamic-linker] ==> ignore
+    arg [/lib64/ld-linux-x86-64.so.2] ==> ignore
+    arg [-o] ==> ignore
+    arg [cmTC_f5eb6] ==> ignore
+    arg [/lib/../lib64/crt1.o] ==> ignore
+    arg [/lib/../lib64/crti.o] ==> ignore
+    arg [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtbegin.o] ==> ignore
+    arg [-L/share/apps/gcc/16.1/lib64/../lib64] ==> dir [/share/apps/gcc/16.1/lib64/../lib64]
+    arg [-L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1] ==> dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1]
+    arg [-L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64] ==> dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64]
+    arg [-L/lib/../lib64] ==> dir [/lib/../lib64]
+    arg [-L/usr/lib/../lib64] ==> dir [/usr/lib/../lib64]
+    arg [-L/share/apps/gcc/16.1/lib64] ==> dir [/share/apps/gcc/16.1/lib64]
+    arg [-L/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../..] ==> dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../..]
+    arg [-L/lib] ==> dir [/lib]
+    arg [-L/usr/lib] ==> dir [/usr/lib]
+    arg [CMakeFiles/cmTC_f5eb6.dir/OpenMPTryFlag.cpp.o] ==> ignore
+    arg [-lstdc++] ==> lib [stdc++]
+    arg [-lm] ==> lib [m]
+    arg [-lgomp] ==> lib [gomp]
+    arg [-lgcc_s] ==> lib [gcc_s]
+    arg [-lgcc] ==> lib [gcc]
+    arg [-latomic_asneeded] ==> lib [atomic_asneeded]
+    arg [-lpthread] ==> lib [pthread]
+    arg [-lc] ==> lib [c]
+    arg [-lgcc_s] ==> lib [gcc_s]
+    arg [-lgcc] ==> lib [gcc]
+    arg [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/crtend.o] ==> ignore
+    arg [/lib/../lib64/crtn.o] ==> ignore
+  collapse library dir [/share/apps/gcc/16.1/lib64/../lib64] ==> [/share/apps/gcc/16.1/lib64]
+  collapse library dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1] ==> [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1]
+  collapse library dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../../../lib64] ==> [/share/apps/gcc/16.1/lib64]
+  collapse library dir [/lib/../lib64] ==> [/lib64]
+  collapse library dir [/usr/lib/../lib64] ==> [/usr/lib64]
+  collapse library dir [/share/apps/gcc/16.1/lib64] ==> [/share/apps/gcc/16.1/lib64]
+  collapse library dir [/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1/../../..] ==> [/share/apps/gcc/16.1/lib]
+  collapse library dir [/lib] ==> [/lib]
+  collapse library dir [/usr/lib] ==> [/usr/lib]
+  implicit libs: [stdc++;m;gomp;gcc_s;gcc;atomic_asneeded;pthread;c;gcc_s;gcc]
+  implicit dirs: [/share/apps/gcc/16.1/lib64;/share/apps/gcc/16.1/lib/gcc/x86_64-pc-linux-gnu/16.1.1;/lib64;/usr/lib64;/share/apps/gcc/16.1/lib;/lib;/usr/lib]
+  implicit fwks: []
+
+

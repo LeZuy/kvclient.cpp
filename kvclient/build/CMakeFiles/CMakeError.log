@@ -1,0 +1,42 @@
+Performing C SOURCE FILE Test CMAKE_HAVE_LIBC_PTHREAD failed with the following output:
+Change Dir: /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp
+
+Run Build Command(s):/usr/bin/gmake cmTC_c34d7/fast && /usr/bin/gmake  -f CMakeFiles/cmTC_c34d7.dir/build.make CMakeFiles/cmTC_c34d7.dir/build
+gmake[1]: Entering directory '/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp'
+Building C object CMakeFiles/cmTC_c34d7.dir/src.c.o
+/share/apps/gcc/16.1/bin/gcc   -DCMAKE_HAVE_LIBC_PTHREAD -std=gnu11 -o CMakeFiles/cmTC_c34d7.dir/src.c.o -c /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp/src.c
+Linking C executable cmTC_c34d7
+/share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/bin/cmake -E cmake_link_script CMakeFiles/cmTC_c34d7.dir/link.txt --verbose=1
+/share/apps/gcc/16.1/bin/gcc  -DCMAKE_HAVE_LIBC_PTHREAD CMakeFiles/cmTC_c34d7.dir/src.c.o -o cmTC_c34d7 
+CMakeFiles/cmTC_c34d7.dir/src.c.o: In function `main':
+src.c:(.text+0x2d): undefined reference to `pthread_create'
+src.c:(.text+0x39): undefined reference to `pthread_detach'
+src.c:(.text+0x45): undefined reference to `pthread_cancel'
+src.c:(.text+0x56): undefined reference to `pthread_join'
+collect2: error: ld returned 1 exit status
+gmake[1]: *** [CMakeFiles/cmTC_c34d7.dir/build.make:106: cmTC_c34d7] Error 1
+gmake[1]: Leaving directory '/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/CMakeTmp'
+gmake: *** [Makefile:140: cmTC_c34d7/fast] Error 2
+
+
+Source file was:
+#include <pthread.h>
+
+void* test_func(void* data)
+{
+  return data;
+}
+
+int main(void)
+{
+  pthread_t thread;
+  pthread_create(&thread, NULL, test_func, NULL);
+  pthread_detach(thread);
+  pthread_cancel(thread);
+  pthread_join(thread, NULL);
+  pthread_atfork(NULL, NULL, NULL);
+  pthread_exit(NULL);
+
+  return 0;
+}
+

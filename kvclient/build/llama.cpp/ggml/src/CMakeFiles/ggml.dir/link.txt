@@ -1,0 +1,1 @@
+/share/apps/gcc/16.1/bin/g++ -fPIC -O3 -DNDEBUG -shared -Wl,-soname,libggml.so.1 -o ../../../bin/libggml.so.1.0.0 CMakeFiles/ggml.dir/ggml-backend-dl.cpp.o CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o  -Wl,-rpath,/home/duy.le004/phd/kvclient/kvclient/build/bin: -ldl ../../../bin/libggml-cpu.so.1.0.0 ../../../bin/libggml-base.so.1.0.0 

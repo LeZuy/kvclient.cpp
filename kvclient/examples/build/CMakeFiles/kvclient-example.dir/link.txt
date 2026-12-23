@@ -1,0 +1,1 @@
+/share/apps/gcc/16.1/bin/g++ -O3 -DNDEBUG CMakeFiles/kvclient-example.dir/example.cpp.o -o kvclient-example  -Wl,-rpath,/home/duy.le004/phd/kvclient/kvclient/examples/build/bin: kvclient/libkvclient.a bin/libllama.so.1.0.0 bin/libggml.so.1.0.0 bin/libggml-cpu.so.1.0.0 bin/libggml-base.so.1.0.0 
