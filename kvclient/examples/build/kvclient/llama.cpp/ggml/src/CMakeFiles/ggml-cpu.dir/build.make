@@ -320,36 +320,36 @@ ggml__cpu_OBJECTS = \
 # External object files for target ggml-cpu
 ggml__cpu_EXTERNAL_OBJECTS =
 
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.c.o
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.cpp.o
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/repack.cpp.o
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/hbm.cpp.o
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/quants.c.o
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/traits.cpp.o
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/amx.cpp.o
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/mmq.cpp.o
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled.cpp.o
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled-kernel.cpp.o
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/binary-ops.cpp.o
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/unary-ops.cpp.o
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/vec.cpp.o
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ops.cpp.o
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/llamafile/sgemm.cpp.o
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/quants.c.o
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/repack.cpp.o
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/build.make
-bin/libggml-cpu.so.1.0.0: bin/libggml-base.so.1.0.0
-bin/libggml-cpu.so.1.0.0: /share/apps/gcc/16.1/lib64/libgomp.so
-bin/libggml-cpu.so.1.0.0: /lib64/libpthread.so
-bin/libggml-cpu.so.1.0.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/link.txt
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.c.o
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.cpp.o
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/repack.cpp.o
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/hbm.cpp.o
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/quants.c.o
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/traits.cpp.o
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/amx.cpp.o
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/mmq.cpp.o
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled.cpp.o
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled-kernel.cpp.o
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/binary-ops.cpp.o
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/unary-ops.cpp.o
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/vec.cpp.o
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ops.cpp.o
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/llamafile/sgemm.cpp.o
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/quants.c.o
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/repack.cpp.o
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/build.make
+bin/libggml-cpu.so.1.3.0: bin/libggml-base.so.1.3.0
+bin/libggml-cpu.so.1.3.0: /share/apps/gcc/16.1/lib64/libgomp.so
+bin/libggml-cpu.so.1.3.0: /lib64/libpthread.so
+bin/libggml-cpu.so.1.3.0: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-cpu.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Linking CXX shared library ../../../../bin/libggml-cpu.so"
 	cd /home/duy.le004/phd/kvclient/kvclient/examples/build/kvclient/llama.cpp/ggml/src && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/ggml-cpu.dir/link.txt --verbose=$(VERBOSE)
-	cd /home/duy.le004/phd/kvclient/kvclient/examples/build/kvclient/llama.cpp/ggml/src && $(CMAKE_COMMAND) -E cmake_symlink_library ../../../../bin/libggml-cpu.so.1.0.0 ../../../../bin/libggml-cpu.so.1 ../../../../bin/libggml-cpu.so
+	cd /home/duy.le004/phd/kvclient/kvclient/examples/build/kvclient/llama.cpp/ggml/src && $(CMAKE_COMMAND) -E cmake_symlink_library ../../../../bin/libggml-cpu.so.1.3.0 ../../../../bin/libggml-cpu.so.1 ../../../../bin/libggml-cpu.so
 
-bin/libggml-cpu.so.1: bin/libggml-cpu.so.1.0.0
+bin/libggml-cpu.so.1: bin/libggml-cpu.so.1.3.0
 	@$(CMAKE_COMMAND) -E touch_nocreate bin/libggml-cpu.so.1
 
-bin/libggml-cpu.so: bin/libggml-cpu.so.1.0.0
+bin/libggml-cpu.so: bin/libggml-cpu.so.1.3.0
 	@$(CMAKE_COMMAND) -E touch_nocreate bin/libggml-cpu.so
 
 # Rule to build all files generated by this target.

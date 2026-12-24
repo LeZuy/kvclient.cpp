@@ -61,3 +61,8 @@ std::vector<uint8_t> kvc_seq_state_encode(const kvc_seq_state & st);
 bool kvc_seq_state_export(llama_context * ctx, llama_seq_id seq, kvc_seq_state & st);
 
 bool kvc_seq_state_import(llama_context * ctx, llama_seq_id seq, const kvc_seq_state & st);
+
+std::vector<float> kvc_seq_state_get_k_f32(const kvc_seq_state & st, int il);
+std::vector<float> kvc_seq_state_get_v_f32(const kvc_seq_state & st, int il);
+bool kvc_seq_state_set_k_f32(kvc_seq_state & st, int il, const float * src);
+bool kvc_seq_state_set_v_f32(kvc_seq_state & st, int il, const float * src);

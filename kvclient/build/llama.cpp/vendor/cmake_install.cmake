@@ -64,6 +64,6 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("/home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/vendor/stb/cmake_install.cmake")
+  include("/home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/vendor/wuffs/cmake_install.cmake")
 endif()
 

@@ -28,6 +28,8 @@ int main(int argc, char ** argv) {
 
     // path to the model gguf file
     std::string model_path = "./models/qwen2.5-3b-f16.gguf";
+    // path to the cache gguf file
+    std::string cache_path = "./cache/p.gguf";
     // prompt to generate text from
     std::string prompt = "What is blockchain?";
     // number of layers to offload to the GPU
@@ -97,6 +99,9 @@ int main(int argc, char ** argv) {
     model_params.n_gpu_layers = ngl;
 
     llama_model * model = llama_model_load_from_file(model_path.c_str(), model_params);
+    
+    char profile[512];
+    kvc_model_profile(model, profile, sizeof(profile));
 
     if (model == NULL) {
         fprintf(stderr , "%s: error: unable to load model\n" , __func__);
@@ -190,8 +195,13 @@ int main(int argc, char ** argv) {
         }
 
         kvc_kv_state * st = kvc_state_export(ctx, 0);
+        const int32_t rc = kvc_kv_state_save(st, cache_path.c_str(), profile, nullptr, 0);
+
         llama_memory_clear(llama_get_memory(ctx), true);
-        kvc_state_import(ctx, 0, st);
+
+        kvc_kv_state * st1 = kvc_kv_state_load(cache_path.c_str(), profile);
+        kvc_state_import(ctx, 0, st1);
+
         kvc_kv_state_free(st);
 
         n_pos += n_tokens;

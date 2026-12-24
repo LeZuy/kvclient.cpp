@@ -428,6 +428,10 @@ GGML_GPROF:BOOL=OFF
 //ggml: enable Hexagon backend
 GGML_HEXAGON:BOOL=OFF
 
+//ggml: build Hexagon backend with stubbed HTP/FastRPC (no Hexagon
+// SDK)
+GGML_HEXAGON_STUB:BOOL=OFF
+
 //ggml: use HIP
 GGML_HIP:BOOL=OFF
 
@@ -437,14 +441,14 @@ GGML_HIP_EXPORT_METRICS:BOOL=OFF
 //ggml: use HIP graph
 GGML_HIP_GRAPHS:BOOL=ON
 
-//ggml: enable MFMA MMA for CDNA in MMQ
-GGML_HIP_MMQ_MFMA:BOOL=ON
-
 //ggml: do not try to use HIP VMM
 GGML_HIP_NO_VMM:BOOL=ON
 
 //ggml: use ROCm Collective Comm. Library
 GGML_HIP_RCCL:BOOL=OFF
+
+//ggml: use HRX (experimental)
+GGML_HRX:BOOL=OFF
 
 //Location of header  files
 GGML_INCLUDE_INSTALL_DIR:PATH=include
@@ -600,6 +604,10 @@ GGML_SYCL_SUPPORT_XMX:BOOL=ON
 //ggml: sycl target device
 GGML_SYCL_TARGET:STRING=INTEL
 
+//ggml: compute XMX (dpas, joint_matrix) in software in the SYCL
+// backend, for debugging
+GGML_SYCL_XMX_EMULATION:BOOL=OFF
+
 //ggml: use the VirtGPU/Virglrenderer API Remoting frontend
 GGML_VIRTGPU:BOOL=OFF
 
@@ -621,14 +629,14 @@ GGML_VULKAN_MEMORY_DEBUG:BOOL=OFF
 //ggml: run Vulkan tests
 GGML_VULKAN_RUN_TESTS:BOOL=OFF
 
+//ggml: build Shaderc as a separate shared library
+GGML_VULKAN_SHADERC_SHARED:BOOL=OFF
+
 //ggml: toolchain file for vulkan-shaders-gen
 GGML_VULKAN_SHADERS_GEN_TOOLCHAIN:FILEPATH=
 
 //ggml: enable Vulkan shader debug info
 GGML_VULKAN_SHADER_DEBUG_INFO:BOOL=OFF
-
-//ggml: override the SPIRV-Headers include directory
-GGML_VULKAN_SPIRV_INCLUDE_DIR:PATH=
 
 //ggml: enable Vulkan validation
 GGML_VULKAN_VALIDATE:BOOL=OFF

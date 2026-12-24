@@ -102,19 +102,34 @@ kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/kvclient.dir/src/kvc_seq_state.cpp.s"
 	cd /home/duy.le004/phd/kvclient/kvclient/examples/build/kvclient && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/duy.le004/phd/kvclient/kvclient/src/kvc_seq_state.cpp -o CMakeFiles/kvclient.dir/src/kvc_seq_state.cpp.s
 
+kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o: kvclient/CMakeFiles/kvclient.dir/flags.make
+kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o: ../../src/kvc_seq_state_io.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o"
+	cd /home/duy.le004/phd/kvclient/kvclient/examples/build/kvclient && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o -c /home/duy.le004/phd/kvclient/kvclient/src/kvc_seq_state_io.cpp
+
+kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.i"
+	cd /home/duy.le004/phd/kvclient/kvclient/examples/build/kvclient && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/duy.le004/phd/kvclient/kvclient/src/kvc_seq_state_io.cpp > CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.i
+
+kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.s"
+	cd /home/duy.le004/phd/kvclient/kvclient/examples/build/kvclient && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/duy.le004/phd/kvclient/kvclient/src/kvc_seq_state_io.cpp -o CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.s
+
 # Object files for target kvclient
 kvclient_OBJECTS = \
 "CMakeFiles/kvclient.dir/src/kvclient.cpp.o" \
-"CMakeFiles/kvclient.dir/src/kvc_seq_state.cpp.o"
+"CMakeFiles/kvclient.dir/src/kvc_seq_state.cpp.o" \
+"CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o"
 
 # External object files for target kvclient
 kvclient_EXTERNAL_OBJECTS =
 
 kvclient/libkvclient.a: kvclient/CMakeFiles/kvclient.dir/src/kvclient.cpp.o
 kvclient/libkvclient.a: kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state.cpp.o
+kvclient/libkvclient.a: kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o
 kvclient/libkvclient.a: kvclient/CMakeFiles/kvclient.dir/build.make
 kvclient/libkvclient.a: kvclient/CMakeFiles/kvclient.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Linking CXX static library libkvclient.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX static library libkvclient.a"
 	cd /home/duy.le004/phd/kvclient/kvclient/examples/build/kvclient && $(CMAKE_COMMAND) -P CMakeFiles/kvclient.dir/cmake_clean_target.cmake
 	cd /home/duy.le004/phd/kvclient/kvclient/examples/build/kvclient && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/kvclient.dir/link.txt --verbose=$(VERBOSE)
 

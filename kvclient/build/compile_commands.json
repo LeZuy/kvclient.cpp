@@ -141,6 +141,11 @@
 },
 {
   "directory": "/home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src",
+  "command": "/share/apps/gcc/16.1/bin/g++ -DGGML_BACKEND_SHARED -DGGML_SHARED -DGGML_USE_CPU -DLLAMA_BUILD -DLLAMA_SHARED -Dllama_EXPORTS -I/home/duy.le004/phd/kvclient/llama.cpp/src/. -I/home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src -I/home/duy.le004/phd/kvclient/llama.cpp/src/../include -I/home/duy.le004/phd/kvclient/llama.cpp/ggml/src/../include -O3 -DNDEBUG -fPIC -Wmissing-declarations -Wmissing-noreturn -Wall -Wextra -Wpedantic -Wcast-qual -Wno-unused-function -Wno-array-bounds -Wextra-semi -pthread -o CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o -c /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx",
+  "file": "/home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx"
+},
+{
+  "directory": "/home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src",
   "command": "/share/apps/gcc/16.1/bin/g++ -DGGML_BACKEND_SHARED -DGGML_SHARED -DGGML_USE_CPU -DLLAMA_BUILD -DLLAMA_SHARED -Dllama_EXPORTS -I/home/duy.le004/phd/kvclient/llama.cpp/src/. -I/home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src -I/home/duy.le004/phd/kvclient/llama.cpp/src/../include -I/home/duy.le004/phd/kvclient/llama.cpp/ggml/src/../include -O3 -DNDEBUG -fPIC -Wmissing-declarations -Wmissing-noreturn -Wall -Wextra -Wpedantic -Wcast-qual -Wno-unused-function -Wno-array-bounds -Wextra-semi -pthread -o CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o -c /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx",
   "file": "/home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx"
 },
@@ -356,6 +361,11 @@
 },
 {
   "directory": "/home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src",
+  "command": "/share/apps/gcc/16.1/bin/g++ -DGGML_BACKEND_SHARED -DGGML_SHARED -DGGML_USE_CPU -DLLAMA_BUILD -DLLAMA_SHARED -Dllama_EXPORTS -I/home/duy.le004/phd/kvclient/llama.cpp/src/. -I/home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src -I/home/duy.le004/phd/kvclient/llama.cpp/src/../include -I/home/duy.le004/phd/kvclient/llama.cpp/ggml/src/../include -O3 -DNDEBUG -fPIC -Wmissing-declarations -Wmissing-noreturn -Wall -Wextra -Wpedantic -Wcast-qual -Wno-unused-function -Wno-array-bounds -Wextra-semi -pthread -o CMakeFiles/llama.dir/llama-vocab-regex.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.cpp",
+  "file": "/home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.cpp"
+},
+{
+  "directory": "/home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src",
   "command": "/share/apps/gcc/16.1/bin/g++ -DGGML_BACKEND_SHARED -DGGML_SHARED -DGGML_USE_CPU -DLLAMA_BUILD -DLLAMA_SHARED -Dllama_EXPORTS -I/home/duy.le004/phd/kvclient/llama.cpp/src/. -I/home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src -I/home/duy.le004/phd/kvclient/llama.cpp/src/../include -I/home/duy.le004/phd/kvclient/llama.cpp/ggml/src/../include -O3 -DNDEBUG -fPIC -Wmissing-declarations -Wmissing-noreturn -Wall -Wextra -Wpedantic -Wcast-qual -Wno-unused-function -Wno-array-bounds -Wextra-semi -pthread -o CMakeFiles/llama.dir/unicode-data.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/unicode-data.cpp",
   "file": "/home/duy.le004/phd/kvclient/llama.cpp/src/unicode-data.cpp"
 },
@@ -383,5 +393,15 @@
   "directory": "/home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/vendor/hash",
   "command": "/share/apps/gcc/16.1/bin/gcc  -I/home/duy.le004/phd/kvclient/llama.cpp/vendor/hash/.. -I/home/duy.le004/phd/kvclient/llama.cpp/vendor/hash/. -O3 -DNDEBUG -fPIC -Wshadow -Wstrict-prototypes -Wpointer-arith -Wmissing-prototypes -Werror=implicit-int -Werror=implicit-function-declaration -Wall -Wextra -Wpedantic -Wcast-qual -Wno-unused-function -Wdouble-promotion -w -o CMakeFiles/vendor-hash.dir/sha256/sha256.c.o -c /home/duy.le004/phd/kvclient/llama.cpp/vendor/hash/sha256/sha256.c",
   "file": "/home/duy.le004/phd/kvclient/llama.cpp/vendor/hash/sha256/sha256.c"
+},
+{
+  "directory": "/home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/vendor/wuffs",
+  "command": "/share/apps/gcc/16.1/bin/gcc  -I/home/duy.le004/phd/kvclient/llama.cpp/vendor/wuffs/.. -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wshadow -Wstrict-prototypes -Wpointer-arith -Wmissing-prototypes -Werror=implicit-int -Werror=implicit-function-declaration -Wall -Wextra -Wpedantic -Wcast-qual -Wno-unused-function -Wdouble-promotion -o CMakeFiles/vendor-wuffs.dir/wuffs-image.c.o -c /home/duy.le004/phd/kvclient/llama.cpp/vendor/wuffs/wuffs-image.c",
+  "file": "/home/duy.le004/phd/kvclient/llama.cpp/vendor/wuffs/wuffs-image.c"
+},
+{
+  "directory": "/home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/vendor/wuffs",
+  "command": "/share/apps/gcc/16.1/bin/gcc  -I/home/duy.le004/phd/kvclient/llama.cpp/vendor/wuffs/.. -O3 -DNDEBUG -fPIC -fvisibility=hidden -Wshadow -Wstrict-prototypes -Wpointer-arith -Wmissing-prototypes -Werror=implicit-int -Werror=implicit-function-declaration -Wall -Wextra -Wpedantic -Wcast-qual -Wno-unused-function -Wdouble-promotion -w -o CMakeFiles/vendor-wuffs.dir/wuffs-v0.4-impl.c.o -c /home/duy.le004/phd/kvclient/llama.cpp/vendor/wuffs/wuffs-v0.4-impl.c",
+  "file": "/home/duy.le004/phd/kvclient/llama.cpp/vendor/wuffs/wuffs-v0.4-impl.c"
 }
 ]

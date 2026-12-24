@@ -76,9 +76,22 @@ include llama.cpp/src/CMakeFiles/llama.dir/progress.make
 # Include the compile flags for this target's objects.
 include llama.cpp/src/CMakeFiles/llama.dir/flags.make
 
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o"
+	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o -c /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx
+
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.i"
+	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx > CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.i
+
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.s"
+	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx -o CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.s
+
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o -c /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.i: cmake_force
@@ -91,7 +104,7 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o -c /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.i: cmake_force
@@ -104,7 +117,7 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o -c /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.i: cmake_force
@@ -117,7 +130,7 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o -c /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.i: cmake_force
@@ -130,7 +143,7 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o -c /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.i: cmake_force
@@ -143,7 +156,7 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o -c /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.i: cmake_force
@@ -156,7 +169,7 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o -c /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.i: cmake_force
@@ -169,7 +182,7 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o -c /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.i: cmake_force
@@ -182,7 +195,7 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o -c /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.i: cmake_force
@@ -195,7 +208,7 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o -c /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.i: cmake_force
@@ -208,7 +221,7 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o -c /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.i: cmake_force
@@ -221,7 +234,7 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o -c /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.i: cmake_force
@@ -234,7 +247,7 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_13) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama.cpp.i: cmake_force
@@ -247,7 +260,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-adapter.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-adapter.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-adapter.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_14) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-adapter.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-adapter.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-adapter.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-adapter.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-adapter.cpp.i: cmake_force
@@ -260,7 +273,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-adapter.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-arch.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-arch.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-arch.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_15) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-arch.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-arch.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-arch.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-arch.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-arch.cpp.i: cmake_force
@@ -273,7 +286,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-arch.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-batch.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-batch.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-batch.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_16) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-batch.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-batch.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-batch.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-batch.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-batch.cpp.i: cmake_force
@@ -286,7 +299,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-batch.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-chat.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-chat.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-chat.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-chat.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-chat.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-chat.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-chat.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-chat.cpp.i: cmake_force
@@ -299,7 +312,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-chat.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-context.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-context.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-context.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_18) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-context.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-context.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-context.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-context.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-context.cpp.i: cmake_force
@@ -312,7 +325,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-context.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-cparams.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-cparams.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-cparams.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_19) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-cparams.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-cparams.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-cparams.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-cparams.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-cparams.cpp.i: cmake_force
@@ -325,7 +338,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-cparams.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-grammar.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-grammar.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-grammar.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_20) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-grammar.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-grammar.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-grammar.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-grammar.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-grammar.cpp.i: cmake_force
@@ -338,7 +351,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-grammar.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-graph.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-graph.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-graph.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_21) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-graph.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-graph.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-graph.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-graph.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-graph.cpp.i: cmake_force
@@ -351,7 +364,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-graph.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-hparams.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-hparams.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-hparams.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_22) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-hparams.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-hparams.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-hparams.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-hparams.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-hparams.cpp.i: cmake_force
@@ -364,7 +377,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-hparams.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-impl.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-impl.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-impl.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_23) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-impl.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-impl.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-impl.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-impl.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-impl.cpp.i: cmake_force
@@ -377,7 +390,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-impl.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-io.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-io.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-io.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_24) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-io.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-io.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-io.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-io.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-io.cpp.i: cmake_force
@@ -390,7 +403,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-io.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_25) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-kv-cache.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache.cpp.i: cmake_force
@@ -403,7 +416,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-iswa.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_26) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_27) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-iswa.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.i: cmake_force
@@ -416,7 +429,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsa.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_27) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_28) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsa.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.i: cmake_force
@@ -429,7 +442,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsa-iswa.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_28) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_29) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsa-iswa.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.i: cmake_force
@@ -442,7 +455,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-msa.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_29) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_30) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-msa.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.i: cmake_force
@@ -455,7 +468,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsv4.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_30) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_31) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsv4.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.i: cmake_force
@@ -468,7 +481,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_31) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-memory.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_32) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-memory.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-memory.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory.cpp.i: cmake_force
@@ -481,7 +494,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-memory.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-moe-cache.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_32) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_33) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-moe-cache.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-moe-cache.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.i: cmake_force
@@ -494,7 +507,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_33) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_34) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.i: cmake_force
@@ -507,7 +520,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid-iswa.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_34) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_35) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid-iswa.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.i: cmake_force
@@ -520,7 +533,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid-idx.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_35) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_36) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid-idx.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.i: cmake_force
@@ -533,7 +546,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-recurrent.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_36) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_37) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-recurrent.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.i: cmake_force
@@ -546,7 +559,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-mmap.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-mmap.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_37) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-mmap.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_38) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-mmap.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-mmap.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-mmap.cpp.i: cmake_force
@@ -559,7 +572,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-mmap.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-model-loader.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-model-loader.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-loader.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_38) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-model-loader.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_39) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-model-loader.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-model-loader.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-loader.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-model-loader.cpp.i: cmake_force
@@ -572,7 +585,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-model-loader.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-model-saver.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-model-saver.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-saver.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_39) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-model-saver.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_40) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-model-saver.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-model-saver.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-saver.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-model-saver.cpp.i: cmake_force
@@ -585,7 +598,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-model-saver.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_40) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_41) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-model.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.i: cmake_force
@@ -598,7 +611,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-quant.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-quant.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-quant.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_41) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-quant.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_42) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-quant.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-quant.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-quant.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-quant.cpp.i: cmake_force
@@ -611,7 +624,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-quant.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-sampler.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-sampler.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-sampler.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_42) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-sampler.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_43) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-sampler.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-sampler.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-sampler.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-sampler.cpp.i: cmake_force
@@ -624,7 +637,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-sampler.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_43) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_44) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-vocab.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.i: cmake_force
@@ -635,9 +648,22 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/llama.dir/llama-vocab.cpp.s"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.cpp -o CMakeFiles/llama.dir/llama-vocab.cpp.s
 
+llama.cpp/src/CMakeFiles/llama.dir/llama-vocab-regex.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
+llama.cpp/src/CMakeFiles/llama.dir/llama-vocab-regex.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_45) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/llama-vocab-regex.cpp.o"
+	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/llama-vocab-regex.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.cpp
+
+llama.cpp/src/CMakeFiles/llama.dir/llama-vocab-regex.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/llama.dir/llama-vocab-regex.cpp.i"
+	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.cpp > CMakeFiles/llama.dir/llama-vocab-regex.cpp.i
+
+llama.cpp/src/CMakeFiles/llama.dir/llama-vocab-regex.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/llama.dir/llama-vocab-regex.cpp.s"
+	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.cpp -o CMakeFiles/llama.dir/llama-vocab-regex.cpp.s
+
 llama.cpp/src/CMakeFiles/llama.dir/unicode-data.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/unicode-data.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/unicode-data.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_44) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/unicode-data.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_46) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/unicode-data.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/unicode-data.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/unicode-data.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/unicode-data.cpp.i: cmake_force
@@ -650,7 +676,7 @@ llama.cpp/src/CMakeFiles/llama.dir/unicode-data.cpp.s: cmake_force
 
 llama.cpp/src/CMakeFiles/llama.dir/unicode.cpp.o: llama.cpp/src/CMakeFiles/llama.dir/flags.make
 llama.cpp/src/CMakeFiles/llama.dir/unicode.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/unicode.cpp
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_45) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/unicode.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_47) "Building CXX object llama.cpp/src/CMakeFiles/llama.dir/unicode.cpp.o"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && /share/apps/gcc/16.1/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -o CMakeFiles/llama.dir/unicode.cpp.o -c /home/duy.le004/phd/kvclient/llama.cpp/src/unicode.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/unicode.cpp.i: cmake_force
@@ -663,6 +689,7 @@ llama.cpp/src/CMakeFiles/llama.dir/unicode.cpp.s: cmake_force
 
 # Object files for target llama
 llama_OBJECTS = \
+"CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o" \
 "CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o" \
 "CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o" \
 "CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o" \
@@ -706,70 +733,73 @@ llama_OBJECTS = \
 "CMakeFiles/llama.dir/llama-quant.cpp.o" \
 "CMakeFiles/llama.dir/llama-sampler.cpp.o" \
 "CMakeFiles/llama.dir/llama-vocab.cpp.o" \
+"CMakeFiles/llama.dir/llama-vocab-regex.cpp.o" \
 "CMakeFiles/llama.dir/unicode-data.cpp.o" \
 "CMakeFiles/llama.dir/unicode.cpp.o"
 
 # External object files for target llama
 llama_EXTERNAL_OBJECTS =
 
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-adapter.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-arch.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-batch.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-chat.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-context.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-cparams.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-grammar.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-graph.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-hparams.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-impl.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-io.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-memory.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-mmap.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-model-loader.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-model-saver.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-quant.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-sampler.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/unicode-data.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/unicode.cpp.o
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/build.make
-bin/libllama.so.1.0.0: bin/libggml.so.1.0.0
-bin/libllama.so.1.0.0: bin/libggml-cpu.so.1.0.0
-bin/libllama.so.1.0.0: bin/libggml-base.so.1.0.0
-bin/libllama.so.1.0.0: llama.cpp/src/CMakeFiles/llama.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_46) "Linking CXX shared library ../../bin/libllama.so"
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-adapter.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-arch.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-batch.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-chat.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-context.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-cparams.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-grammar.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-graph.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-hparams.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-impl.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-io.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-memory.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-mmap.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-model-loader.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-model-saver.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-quant.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-sampler.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/llama-vocab-regex.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/unicode-data.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/unicode.cpp.o
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/build.make
+bin/libllama.so.1.2.0: bin/libggml.so.1.3.0
+bin/libllama.so.1.2.0: bin/libggml-cpu.so.1.3.0
+bin/libllama.so.1.2.0: bin/libggml-base.so.1.3.0
+bin/libllama.so.1.2.0: llama.cpp/src/CMakeFiles/llama.dir/link.txt
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_48) "Linking CXX shared library ../../bin/libllama.so"
 	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/llama.dir/link.txt --verbose=$(VERBOSE)
-	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && $(CMAKE_COMMAND) -E cmake_symlink_library ../../bin/libllama.so.1.0.0 ../../bin/libllama.so.1 ../../bin/libllama.so
+	cd /home/duy.le004/phd/kvclient/kvclient/build/llama.cpp/src && $(CMAKE_COMMAND) -E cmake_symlink_library ../../bin/libllama.so.1.2.0 ../../bin/libllama.so.1 ../../bin/libllama.so
 
-bin/libllama.so.1: bin/libllama.so.1.0.0
+bin/libllama.so.1: bin/libllama.so.1.2.0
 	@$(CMAKE_COMMAND) -E touch_nocreate bin/libllama.so.1
 
-bin/libllama.so: bin/libllama.so.1.0.0
+bin/libllama.so: bin/libllama.so.1.2.0
 	@$(CMAKE_COMMAND) -E touch_nocreate bin/libllama.so
 
 # Rule to build all files generated by this target.

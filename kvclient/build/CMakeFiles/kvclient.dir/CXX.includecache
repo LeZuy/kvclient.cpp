@@ -18,6 +18,14 @@ llama.h
 ggml.h
 ../include/ggml.h
 
+../include/kvc_seq_state_io.h
+kvc_seq_state.h
+../include/kvc_seq_state.h
+string
+-
+vector
+-
+
 ../include/kvclient.h
 llama.h
 ../include/llama.h
@@ -28,11 +36,25 @@ kvc_seq_state.h
 cstring
 -
 
+/home/duy.le004/phd/kvclient/kvclient/src/kvc_seq_state_io.cpp
+kvc_seq_state_io.h
+/home/duy.le004/phd/kvclient/kvclient/src/kvc_seq_state_io.h
+gguf.h
+/home/duy.le004/phd/kvclient/kvclient/src/gguf.h
+cstdio
+-
+cstring
+-
+memory
+-
+
 /home/duy.le004/phd/kvclient/kvclient/src/kvclient.cpp
 kvclient.h
 /home/duy.le004/phd/kvclient/kvclient/src/kvclient.h
 kvc_seq_state.h
 /home/duy.le004/phd/kvclient/kvclient/src/kvc_seq_state.h
+kvc_seq_state_io.h
+/home/duy.le004/phd/kvclient/kvclient/src/kvc_seq_state_io.h
 
 /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
 ggml.h

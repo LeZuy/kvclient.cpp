@@ -1,4 +1,4 @@
-set(LLAMA_VERSION      1.0.0-dev)
+set(LLAMA_VERSION      1.2.0-dev)
 set(LLAMA_BUILD_COMMIT unknown)
 set(LLAMA_BUILD_NUMBER 0)
 set(LLAMA_SHARED_LIB   ON)

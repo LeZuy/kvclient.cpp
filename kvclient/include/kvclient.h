@@ -24,12 +24,42 @@ extern "C" {
 
     typedef struct kvc_kv_state kvc_kv_state;
 
-    KVC_API kvc_kv_state * kvc_state_export(struct llama_context * ctx, llama_seq_id seq);
+    KVC_API kvc_kv_state * kvc_state_export (struct llama_context * ctx, llama_seq_id seq);
 
-    KVC_API void kvc_state_import(struct llama_context * ctx, llama_seq_id seq, kvc_kv_state * st);
+    KVC_API void kvc_state_import (struct llama_context * ctx, llama_seq_id seq, kvc_kv_state * st);
 
-    KVC_API void kvc_kv_state_free(kvc_kv_state * st);
+    KVC_API void kvc_kv_state_free (kvc_kv_state * st);
+    
+    KVC_API uint32_t kvc_kv_state_n_cells (const kvc_kv_state * st);
 
+    KVC_API uint32_t kvc_kv_state_n_layer (const kvc_kv_state * st);
+    
+    KVC_API llama_pos kvc_kv_state_pos (const kvc_kv_state * st, uint32_t row);
+
+    KVC_API int64_t kvc_kv_state_n_embd_k (const kvc_kv_state * st, int32_t il);
+  
+    KVC_API int64_t kvc_kv_state_n_embd_v (const kvc_kv_state * st, int32_t il);
+    
+    KVC_API int32_t kvc_kv_state_get_k (const kvc_kv_state * st, int32_t il, float * dst, size_t n);
+    
+    KVC_API int32_t kvc_kv_state_get_v (const kvc_kv_state * st, int32_t il, float * dst, size_t n);
+    
+    KVC_API int32_t kvc_kv_state_set_k (kvc_kv_state * st, int32_t il, const float * src, size_t n);
+    
+    KVC_API int32_t kvc_kv_state_set_v (kvc_kv_state * st, int32_t il, const float * src, size_t n);
+
+    KVC_API int32_t kvc_model_profile (const struct llama_model * model, char * buf, size_t buf_size);
+
+    KVC_API int32_t kvc_kv_state_save (const kvc_kv_state * st, const char * path, const char * profile, const llama_token * tokens, size_t n_tokens);
+
+    KVC_API kvc_kv_state * kvc_kv_state_load (const char * path, const char * expect_profile);
+
+    KVC_API size_t kvc_kv_state_n_tokens (const kvc_kv_state * st);
+
+    KVC_API const llama_token * kvc_kv_state_tokens (const kvc_kv_state * st);
+    
+    KVC_API const char * kvc_last_error (void);
+    
 #ifdef __cplusplus
 }
 #endif

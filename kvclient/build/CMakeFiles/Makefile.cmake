@@ -36,7 +36,7 @@ set(CMAKE_MAKEFILE_DEPENDS
   "/home/duy.le004/phd/kvclient/llama.cpp/vendor/miniaudio/CMakeLists.txt"
   "/home/duy.le004/phd/kvclient/llama.cpp/vendor/nlohmann/CMakeLists.txt"
   "/home/duy.le004/phd/kvclient/llama.cpp/vendor/sheredom/CMakeLists.txt"
-  "/home/duy.le004/phd/kvclient/llama.cpp/vendor/stb/CMakeLists.txt"
+  "/home/duy.le004/phd/kvclient/llama.cpp/vendor/wuffs/CMakeLists.txt"
   "/share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/share/cmake-3.18/Modules/BasicConfigVersion-SameMajorVersion.cmake.in"
   "/share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/share/cmake-3.18/Modules/CMakeASMCompiler.cmake.in"
   "/share/apps/linux-centos8-cascadelake/gcc-10.2.0/cmake-3.18.4-ednz3vnlku2c2srggx5u3svmgap5vdge/share/cmake-3.18/Modules/CMakeASMInformation.cmake"
@@ -178,7 +178,7 @@ set(CMAKE_MAKEFILE_PRODUCTS
   "llama.cpp/vendor/miniaudio/CMakeFiles/CMakeDirectoryInformation.cmake"
   "llama.cpp/vendor/nlohmann/CMakeFiles/CMakeDirectoryInformation.cmake"
   "llama.cpp/vendor/sheredom/CMakeFiles/CMakeDirectoryInformation.cmake"
-  "llama.cpp/vendor/stb/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "llama.cpp/vendor/wuffs/CMakeFiles/CMakeDirectoryInformation.cmake"
   )
 
 # Dependency information for all targets:
@@ -189,4 +189,5 @@ set(CMAKE_DEPEND_INFO_FILES
   "llama.cpp/ggml/src/CMakeFiles/ggml-base.dir/DependInfo.cmake"
   "llama.cpp/src/CMakeFiles/llama.dir/DependInfo.cmake"
   "llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/DependInfo.cmake"
+  "llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/DependInfo.cmake"
   )

@@ -253,6 +253,19 @@ vendor-hash/fast:
 	$(MAKE) $(MAKESILENT) -f llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/build.make llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/build
 .PHONY : vendor-hash/fast
 
+#=============================================================================
+# Target rules for targets named vendor-wuffs
+
+# Build rule for target.
+vendor-wuffs: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 vendor-wuffs
+.PHONY : vendor-wuffs
+
+# fast build rule for target.
+vendor-wuffs/fast:
+	$(MAKE) $(MAKESILENT) -f llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/build.make llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/build
+.PHONY : vendor-wuffs/fast
+
 src/kvc_seq_state.o: src/kvc_seq_state.cpp.o
 
 .PHONY : src/kvc_seq_state.o
@@ -279,6 +292,33 @@ src/kvc_seq_state.s: src/kvc_seq_state.cpp.s
 src/kvc_seq_state.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/kvclient.dir/build.make CMakeFiles/kvclient.dir/src/kvc_seq_state.cpp.s
 .PHONY : src/kvc_seq_state.cpp.s
+
+src/kvc_seq_state_io.o: src/kvc_seq_state_io.cpp.o
+
+.PHONY : src/kvc_seq_state_io.o
+
+# target to build an object file
+src/kvc_seq_state_io.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/kvclient.dir/build.make CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o
+.PHONY : src/kvc_seq_state_io.cpp.o
+
+src/kvc_seq_state_io.i: src/kvc_seq_state_io.cpp.i
+
+.PHONY : src/kvc_seq_state_io.i
+
+# target to preprocess a source file
+src/kvc_seq_state_io.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/kvclient.dir/build.make CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.i
+.PHONY : src/kvc_seq_state_io.cpp.i
+
+src/kvc_seq_state_io.s: src/kvc_seq_state_io.cpp.s
+
+.PHONY : src/kvc_seq_state_io.s
+
+# target to generate assembly for a file
+src/kvc_seq_state_io.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/kvclient.dir/build.make CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.s
+.PHONY : src/kvc_seq_state_io.cpp.s
 
 src/kvclient.o: src/kvclient.cpp.o
 
@@ -325,9 +365,13 @@ help:
 	@echo "... kvclient"
 	@echo "... llama"
 	@echo "... vendor-hash"
+	@echo "... vendor-wuffs"
 	@echo "... src/kvc_seq_state.o"
 	@echo "... src/kvc_seq_state.i"
 	@echo "... src/kvc_seq_state.s"
+	@echo "... src/kvc_seq_state_io.o"
+	@echo "... src/kvc_seq_state_io.i"
+	@echo "... src/kvc_seq_state_io.s"
 	@echo "... src/kvclient.o"
 	@echo "... src/kvclient.i"
 	@echo "... src/kvclient.s"

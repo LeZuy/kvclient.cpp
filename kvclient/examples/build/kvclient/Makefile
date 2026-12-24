@@ -217,6 +217,33 @@ src/kvc_seq_state.cpp.s:
 	cd /home/duy.le004/phd/kvclient/kvclient/examples/build && $(MAKE) $(MAKESILENT) -f kvclient/CMakeFiles/kvclient.dir/build.make kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state.cpp.s
 .PHONY : src/kvc_seq_state.cpp.s
 
+src/kvc_seq_state_io.o: src/kvc_seq_state_io.cpp.o
+
+.PHONY : src/kvc_seq_state_io.o
+
+# target to build an object file
+src/kvc_seq_state_io.cpp.o:
+	cd /home/duy.le004/phd/kvclient/kvclient/examples/build && $(MAKE) $(MAKESILENT) -f kvclient/CMakeFiles/kvclient.dir/build.make kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o
+.PHONY : src/kvc_seq_state_io.cpp.o
+
+src/kvc_seq_state_io.i: src/kvc_seq_state_io.cpp.i
+
+.PHONY : src/kvc_seq_state_io.i
+
+# target to preprocess a source file
+src/kvc_seq_state_io.cpp.i:
+	cd /home/duy.le004/phd/kvclient/kvclient/examples/build && $(MAKE) $(MAKESILENT) -f kvclient/CMakeFiles/kvclient.dir/build.make kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.i
+.PHONY : src/kvc_seq_state_io.cpp.i
+
+src/kvc_seq_state_io.s: src/kvc_seq_state_io.cpp.s
+
+.PHONY : src/kvc_seq_state_io.s
+
+# target to generate assembly for a file
+src/kvc_seq_state_io.cpp.s:
+	cd /home/duy.le004/phd/kvclient/kvclient/examples/build && $(MAKE) $(MAKESILENT) -f kvclient/CMakeFiles/kvclient.dir/build.make kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.s
+.PHONY : src/kvc_seq_state_io.cpp.s
+
 src/kvclient.o: src/kvclient.cpp.o
 
 .PHONY : src/kvclient.o
@@ -260,6 +287,9 @@ help:
 	@echo "... src/kvc_seq_state.o"
 	@echo "... src/kvc_seq_state.i"
 	@echo "... src/kvc_seq_state.s"
+	@echo "... src/kvc_seq_state_io.o"
+	@echo "... src/kvc_seq_state_io.i"
+	@echo "... src/kvc_seq_state_io.s"
 	@echo "... src/kvclient.o"
 	@echo "... src/kvclient.i"
 	@echo "... src/kvclient.s"

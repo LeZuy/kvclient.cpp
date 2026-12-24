@@ -49,7 +49,7 @@ endif()
 
 if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_COMPONENT)
   foreach(file
-      "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib64/libggml-cpu.so.1.0.0"
+      "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib64/libggml-cpu.so.1.3.0"
       "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib64/libggml-cpu.so.1"
       )
     if(EXISTS "${file}" AND
@@ -60,11 +60,11 @@ if("x${CMAKE_INSTALL_COMPONENT}x" STREQUAL "xUnspecifiedx" OR NOT CMAKE_INSTALL_
     endif()
   endforeach()
   file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/lib64" TYPE SHARED_LIBRARY FILES
-    "/home/duy.le004/phd/kvclient/kvclient/examples/build/bin/libggml-cpu.so.1.0.0"
+    "/home/duy.le004/phd/kvclient/kvclient/examples/build/bin/libggml-cpu.so.1.3.0"
     "/home/duy.le004/phd/kvclient/kvclient/examples/build/bin/libggml-cpu.so.1"
     )
   foreach(file
-      "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib64/libggml-cpu.so.1.0.0"
+      "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib64/libggml-cpu.so.1.3.0"
       "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/lib64/libggml-cpu.so.1"
       )
     if(EXISTS "${file}" AND

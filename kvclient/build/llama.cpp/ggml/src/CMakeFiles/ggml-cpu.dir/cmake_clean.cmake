@@ -2,7 +2,7 @@ file(REMOVE_RECURSE
   "../../../bin/libggml-cpu.pdb"
   "../../../bin/libggml-cpu.so"
   "../../../bin/libggml-cpu.so.1"
-  "../../../bin/libggml-cpu.so.1.0.0"
+  "../../../bin/libggml-cpu.so.1.3.0"
   "CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/amx.cpp.o"
   "CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/mmq.cpp.o"
   "CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/quants.c.o"

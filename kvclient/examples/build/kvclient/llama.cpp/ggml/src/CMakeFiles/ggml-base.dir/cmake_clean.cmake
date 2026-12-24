@@ -2,7 +2,7 @@ file(REMOVE_RECURSE
   "../../../../bin/libggml-base.pdb"
   "../../../../bin/libggml-base.so"
   "../../../../bin/libggml-base.so.1"
-  "../../../../bin/libggml-base.so.1.0.0"
+  "../../../../bin/libggml-base.so.1.3.0"
   "CMakeFiles/ggml-base.dir/ggml-alloc.c.o"
   "CMakeFiles/ggml-base.dir/ggml-backend-meta.cpp.o"
   "CMakeFiles/ggml-base.dir/ggml-backend.cpp.o"

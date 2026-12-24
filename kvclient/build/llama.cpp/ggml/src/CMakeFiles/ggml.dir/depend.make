@@ -12,6 +12,7 @@ llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o: /home/duy.le004/p
 llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-cuda.h
 llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-et.h
 llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-hexagon.h
+llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-hrx.h
 llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-metal.h
 llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-opencl.h
 llama.cpp/ggml/src/CMakeFiles/ggml.dir/ggml-backend-reg.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-openvino.h

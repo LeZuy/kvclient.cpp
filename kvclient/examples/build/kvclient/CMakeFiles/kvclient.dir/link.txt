@@ -1,2 +1,2 @@
-/usr/bin/ar qc libkvclient.a CMakeFiles/kvclient.dir/src/kvclient.cpp.o CMakeFiles/kvclient.dir/src/kvc_seq_state.cpp.o
+/usr/bin/ar qc libkvclient.a CMakeFiles/kvclient.dir/src/kvclient.cpp.o CMakeFiles/kvclient.dir/src/kvc_seq_state.cpp.o CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o
 /usr/bin/ranlib libkvclient.a

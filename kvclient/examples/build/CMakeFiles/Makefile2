@@ -218,7 +218,7 @@ kvclient/llama.cpp/vendor/all: kvclient/llama.cpp/vendor/hash/all
 kvclient/llama.cpp/vendor/all: kvclient/llama.cpp/vendor/miniaudio/all
 kvclient/llama.cpp/vendor/all: kvclient/llama.cpp/vendor/nlohmann/all
 kvclient/llama.cpp/vendor/all: kvclient/llama.cpp/vendor/sheredom/all
-kvclient/llama.cpp/vendor/all: kvclient/llama.cpp/vendor/stb/all
+kvclient/llama.cpp/vendor/all: kvclient/llama.cpp/vendor/wuffs/all
 
 .PHONY : kvclient/llama.cpp/vendor/all
 
@@ -227,7 +227,7 @@ kvclient/llama.cpp/vendor/preinstall: kvclient/llama.cpp/vendor/hash/preinstall
 kvclient/llama.cpp/vendor/preinstall: kvclient/llama.cpp/vendor/miniaudio/preinstall
 kvclient/llama.cpp/vendor/preinstall: kvclient/llama.cpp/vendor/nlohmann/preinstall
 kvclient/llama.cpp/vendor/preinstall: kvclient/llama.cpp/vendor/sheredom/preinstall
-kvclient/llama.cpp/vendor/preinstall: kvclient/llama.cpp/vendor/stb/preinstall
+kvclient/llama.cpp/vendor/preinstall: kvclient/llama.cpp/vendor/wuffs/preinstall
 
 .PHONY : kvclient/llama.cpp/vendor/preinstall
 
@@ -236,7 +236,7 @@ kvclient/llama.cpp/vendor/clean: kvclient/llama.cpp/vendor/hash/clean
 kvclient/llama.cpp/vendor/clean: kvclient/llama.cpp/vendor/miniaudio/clean
 kvclient/llama.cpp/vendor/clean: kvclient/llama.cpp/vendor/nlohmann/clean
 kvclient/llama.cpp/vendor/clean: kvclient/llama.cpp/vendor/sheredom/clean
-kvclient/llama.cpp/vendor/clean: kvclient/llama.cpp/vendor/stb/clean
+kvclient/llama.cpp/vendor/clean: kvclient/llama.cpp/vendor/wuffs/clean
 
 .PHONY : kvclient/llama.cpp/vendor/clean
 
@@ -313,22 +313,22 @@ kvclient/llama.cpp/vendor/sheredom/clean:
 .PHONY : kvclient/llama.cpp/vendor/sheredom/clean
 
 #=============================================================================
-# Directory level rules for directory kvclient/llama.cpp/vendor/stb
+# Directory level rules for directory kvclient/llama.cpp/vendor/wuffs
 
 # Recursive "all" directory target.
-kvclient/llama.cpp/vendor/stb/all:
+kvclient/llama.cpp/vendor/wuffs/all: kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/all
 
-.PHONY : kvclient/llama.cpp/vendor/stb/all
+.PHONY : kvclient/llama.cpp/vendor/wuffs/all
 
 # Recursive "preinstall" directory target.
-kvclient/llama.cpp/vendor/stb/preinstall:
+kvclient/llama.cpp/vendor/wuffs/preinstall:
 
-.PHONY : kvclient/llama.cpp/vendor/stb/preinstall
+.PHONY : kvclient/llama.cpp/vendor/wuffs/preinstall
 
 # Recursive "clean" directory target.
-kvclient/llama.cpp/vendor/stb/clean:
+kvclient/llama.cpp/vendor/wuffs/clean: kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/clean
 
-.PHONY : kvclient/llama.cpp/vendor/stb/clean
+.PHONY : kvclient/llama.cpp/vendor/wuffs/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/kvclient-example.dir
@@ -341,12 +341,12 @@ CMakeFiles/kvclient-example.dir/all: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml
 CMakeFiles/kvclient-example.dir/all: kvclient/llama.cpp/src/CMakeFiles/llama.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/kvclient-example.dir/build.make CMakeFiles/kvclient-example.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/kvclient-example.dir/build.make CMakeFiles/kvclient-example.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles --progress-num=35,36 "Built target kvclient-example"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles --progress-num=36,37 "Built target kvclient-example"
 .PHONY : CMakeFiles/kvclient-example.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/kvclient-example.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles 82
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles 85
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/kvclient-example.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles 0
 .PHONY : CMakeFiles/kvclient-example.dir/rule
@@ -371,12 +371,12 @@ kvclient/CMakeFiles/kvclient.dir/all: kvclient/llama.cpp/ggml/src/CMakeFiles/ggm
 kvclient/CMakeFiles/kvclient.dir/all: kvclient/llama.cpp/src/CMakeFiles/llama.dir/all
 	$(MAKE) $(MAKESILENT) -f kvclient/CMakeFiles/kvclient.dir/build.make kvclient/CMakeFiles/kvclient.dir/depend
 	$(MAKE) $(MAKESILENT) -f kvclient/CMakeFiles/kvclient.dir/build.make kvclient/CMakeFiles/kvclient.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles --progress-num=32,33,34 "Built target kvclient"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles --progress-num=32,33,34,35 "Built target kvclient"
 .PHONY : kvclient/CMakeFiles/kvclient.dir/all
 
 # Build rule for subdir invocation for target.
 kvclient/CMakeFiles/kvclient.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles 80
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles 83
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 kvclient/CMakeFiles/kvclient.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles 0
 .PHONY : kvclient/CMakeFiles/kvclient.dir/rule
@@ -482,12 +482,12 @@ kvclient/llama.cpp/src/CMakeFiles/llama.dir/all: kvclient/llama.cpp/ggml/src/CMa
 kvclient/llama.cpp/src/CMakeFiles/llama.dir/all: kvclient/llama.cpp/ggml/src/CMakeFiles/ggml-base.dir/all
 	$(MAKE) $(MAKESILENT) -f kvclient/llama.cpp/src/CMakeFiles/llama.dir/build.make kvclient/llama.cpp/src/CMakeFiles/llama.dir/depend
 	$(MAKE) $(MAKESILENT) -f kvclient/llama.cpp/src/CMakeFiles/llama.dir/build.make kvclient/llama.cpp/src/CMakeFiles/llama.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles --progress-num=37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82 "Built target llama"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles --progress-num=38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85 "Built target llama"
 .PHONY : kvclient/llama.cpp/src/CMakeFiles/llama.dir/all
 
 # Build rule for subdir invocation for target.
 kvclient/llama.cpp/src/CMakeFiles/llama.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles 77
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles 79
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 kvclient/llama.cpp/src/CMakeFiles/llama.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles 0
 .PHONY : kvclient/llama.cpp/src/CMakeFiles/llama.dir/rule
@@ -509,7 +509,7 @@ kvclient/llama.cpp/src/CMakeFiles/llama.dir/clean:
 kvclient/llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/all:
 	$(MAKE) $(MAKESILENT) -f kvclient/llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/build.make kvclient/llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/depend
 	$(MAKE) $(MAKESILENT) -f kvclient/llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/build.make kvclient/llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles --progress-num=83,84,85,86,87 "Built target vendor-hash"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles --progress-num=86,87,88,89,90 "Built target vendor-hash"
 .PHONY : kvclient/llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/all
 
 # Build rule for subdir invocation for target.
@@ -528,6 +528,33 @@ vendor-hash: kvclient/llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/rule
 kvclient/llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/clean:
 	$(MAKE) $(MAKESILENT) -f kvclient/llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/build.make kvclient/llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/clean
 .PHONY : kvclient/llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/clean
+
+#=============================================================================
+# Target rules for target kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir
+
+# All Build rule for target.
+kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/all:
+	$(MAKE) $(MAKESILENT) -f kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/build.make kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/depend
+	$(MAKE) $(MAKESILENT) -f kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/build.make kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles --progress-num=91,92,93 "Built target vendor-wuffs"
+.PHONY : kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/all
+
+# Build rule for subdir invocation for target.
+kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles 3
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles 0
+.PHONY : kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/rule
+
+# Convenience name for target.
+vendor-wuffs: kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/rule
+
+.PHONY : vendor-wuffs
+
+# clean rule for target.
+kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/clean:
+	$(MAKE) $(MAKESILENT) -f kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/build.make kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/clean
+.PHONY : kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

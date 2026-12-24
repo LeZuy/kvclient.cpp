@@ -198,7 +198,7 @@ llama.cpp/vendor/all: llama.cpp/vendor/hash/all
 llama.cpp/vendor/all: llama.cpp/vendor/miniaudio/all
 llama.cpp/vendor/all: llama.cpp/vendor/nlohmann/all
 llama.cpp/vendor/all: llama.cpp/vendor/sheredom/all
-llama.cpp/vendor/all: llama.cpp/vendor/stb/all
+llama.cpp/vendor/all: llama.cpp/vendor/wuffs/all
 
 .PHONY : llama.cpp/vendor/all
 
@@ -207,7 +207,7 @@ llama.cpp/vendor/preinstall: llama.cpp/vendor/hash/preinstall
 llama.cpp/vendor/preinstall: llama.cpp/vendor/miniaudio/preinstall
 llama.cpp/vendor/preinstall: llama.cpp/vendor/nlohmann/preinstall
 llama.cpp/vendor/preinstall: llama.cpp/vendor/sheredom/preinstall
-llama.cpp/vendor/preinstall: llama.cpp/vendor/stb/preinstall
+llama.cpp/vendor/preinstall: llama.cpp/vendor/wuffs/preinstall
 
 .PHONY : llama.cpp/vendor/preinstall
 
@@ -216,7 +216,7 @@ llama.cpp/vendor/clean: llama.cpp/vendor/hash/clean
 llama.cpp/vendor/clean: llama.cpp/vendor/miniaudio/clean
 llama.cpp/vendor/clean: llama.cpp/vendor/nlohmann/clean
 llama.cpp/vendor/clean: llama.cpp/vendor/sheredom/clean
-llama.cpp/vendor/clean: llama.cpp/vendor/stb/clean
+llama.cpp/vendor/clean: llama.cpp/vendor/wuffs/clean
 
 .PHONY : llama.cpp/vendor/clean
 
@@ -293,22 +293,22 @@ llama.cpp/vendor/sheredom/clean:
 .PHONY : llama.cpp/vendor/sheredom/clean
 
 #=============================================================================
-# Directory level rules for directory llama.cpp/vendor/stb
+# Directory level rules for directory llama.cpp/vendor/wuffs
 
 # Recursive "all" directory target.
-llama.cpp/vendor/stb/all:
+llama.cpp/vendor/wuffs/all: llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/all
 
-.PHONY : llama.cpp/vendor/stb/all
+.PHONY : llama.cpp/vendor/wuffs/all
 
 # Recursive "preinstall" directory target.
-llama.cpp/vendor/stb/preinstall:
+llama.cpp/vendor/wuffs/preinstall:
 
-.PHONY : llama.cpp/vendor/stb/preinstall
+.PHONY : llama.cpp/vendor/wuffs/preinstall
 
 # Recursive "clean" directory target.
-llama.cpp/vendor/stb/clean:
+llama.cpp/vendor/wuffs/clean: llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/clean
 
-.PHONY : llama.cpp/vendor/stb/clean
+.PHONY : llama.cpp/vendor/wuffs/clean
 
 #=============================================================================
 # Target rules for target CMakeFiles/kvclient.dir
@@ -320,12 +320,12 @@ CMakeFiles/kvclient.dir/all: llama.cpp/ggml/src/CMakeFiles/ggml-base.dir/all
 CMakeFiles/kvclient.dir/all: llama.cpp/src/CMakeFiles/llama.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/kvclient.dir/build.make CMakeFiles/kvclient.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/kvclient.dir/build.make CMakeFiles/kvclient.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=32,33,34 "Built target kvclient"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=32,33,34,35 "Built target kvclient"
 .PHONY : CMakeFiles/kvclient.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/kvclient.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles 80
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles 83
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/kvclient.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles 0
 .PHONY : CMakeFiles/kvclient.dir/rule
@@ -431,12 +431,12 @@ llama.cpp/src/CMakeFiles/llama.dir/all: llama.cpp/ggml/src/CMakeFiles/ggml.dir/a
 llama.cpp/src/CMakeFiles/llama.dir/all: llama.cpp/ggml/src/CMakeFiles/ggml-base.dir/all
 	$(MAKE) $(MAKESILENT) -f llama.cpp/src/CMakeFiles/llama.dir/build.make llama.cpp/src/CMakeFiles/llama.dir/depend
 	$(MAKE) $(MAKESILENT) -f llama.cpp/src/CMakeFiles/llama.dir/build.make llama.cpp/src/CMakeFiles/llama.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80 "Built target llama"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83 "Built target llama"
 .PHONY : llama.cpp/src/CMakeFiles/llama.dir/all
 
 # Build rule for subdir invocation for target.
 llama.cpp/src/CMakeFiles/llama.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles 77
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles 79
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 llama.cpp/src/CMakeFiles/llama.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles 0
 .PHONY : llama.cpp/src/CMakeFiles/llama.dir/rule
@@ -458,7 +458,7 @@ llama.cpp/src/CMakeFiles/llama.dir/clean:
 llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/all:
 	$(MAKE) $(MAKESILENT) -f llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/build.make llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/depend
 	$(MAKE) $(MAKESILENT) -f llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/build.make llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=81,82,83,84,85 "Built target vendor-hash"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=84,85,86,87,88 "Built target vendor-hash"
 .PHONY : llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/all
 
 # Build rule for subdir invocation for target.
@@ -477,6 +477,33 @@ vendor-hash: llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/rule
 llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/clean:
 	$(MAKE) $(MAKESILENT) -f llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/build.make llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/clean
 .PHONY : llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/clean
+
+#=============================================================================
+# Target rules for target llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir
+
+# All Build rule for target.
+llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/all:
+	$(MAKE) $(MAKESILENT) -f llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/build.make llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/depend
+	$(MAKE) $(MAKESILENT) -f llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/build.make llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles --progress-num=89,90,91 "Built target vendor-wuffs"
+.PHONY : llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/all
+
+# Build rule for subdir invocation for target.
+llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles 3
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles 0
+.PHONY : llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/rule
+
+# Convenience name for target.
+vendor-wuffs: llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/rule
+
+.PHONY : vendor-wuffs
+
+# clean rule for target.
+llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/clean:
+	$(MAKE) $(MAKESILENT) -f llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/build.make llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/clean
+.PHONY : llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

@@ -5,6 +5,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of files for implicit dependencies of each language:
 set(CMAKE_DEPENDS_CHECK_CXX
   "/home/duy.le004/phd/kvclient/kvclient/src/kvc_seq_state.cpp" "/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/kvclient.dir/src/kvc_seq_state.cpp.o"
+  "/home/duy.le004/phd/kvclient/kvclient/src/kvc_seq_state_io.cpp" "/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o"
   "/home/duy.le004/phd/kvclient/kvclient/src/kvclient.cpp" "/home/duy.le004/phd/kvclient/kvclient/build/CMakeFiles/kvclient.dir/src/kvclient.cpp.o"
   )
 set(CMAKE_CXX_COMPILER_ID "GNU")

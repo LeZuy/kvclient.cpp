@@ -204,6 +204,27 @@ namespace {
 
         return true;
     }
+
+    std::vector<float> to_f32(const kvc_seq_state_tensor & t, uint32_t N) {
+        std::vector<float> out((size_t) N * t.n_embd);
+        if (!t.present() || N == 0) return out;
+        if (t.type == GGML_TYPE_F32) {
+            memcpy(out.data(), t.data.data(), out.size() * sizeof(float));
+            return out;
+        }
+        const auto * traits = ggml_get_type_traits(t.type);
+        for (uint32_t r = 0; r < N; ++r) {
+            traits->to_float(t.row(r), out.data() + (size_t) r * t.n_embd, t.n_embd);
+        }
+        return out;
+    }
+
+    bool from_f32(kvc_seq_state_tensor & t, uint32_t N, const float * src) {
+        if (!t.present()) return false;
+        // ggml_quantize_chunk xử lý cả f32/f16/bf16 lẫn kiểu lượng tử hoá
+        const size_t n = ggml_quantize_chunk(t.type, src, t.data.data(), 0, N, t.n_embd, nullptr);
+        return n == (size_t) N * t.row_size;
+    }
 } // namespace :: kvc_seq_state
 
 bool model_meta_u32(const llama_model * model, const std::string & key, uint32_t & out) {
@@ -332,3 +353,9 @@ bool kvc_seq_state_import(llama_context * ctx, llama_seq_id seq, const kvc_seq_s
     const auto blob = kvc_seq_state_encode(st);
     return llama_state_seq_set_data(ctx, blob.data(), blob.size(), seq) == blob.size();
 }
+
+std::vector<float> kvc_seq_state_get_k_f32(const kvc_seq_state & st, int il) { return to_f32(st.layers.at(il).k, st.cells.size()); }
+std::vector<float> kvc_seq_state_get_v_f32(const kvc_seq_state & st, int il) { return to_f32(st.layers.at(il).v, st.cells.size()); }
+
+bool kvc_seq_state_set_k_f32(kvc_seq_state & st, int il, const float * src) { return from_f32(st.layers.at(il).k, st.cells.size(), src); }
+bool kvc_seq_state_set_v_f32(kvc_seq_state & st, int il, const float * src) { return from_f32(st.layers.at(il).v, st.cells.size(), src); }

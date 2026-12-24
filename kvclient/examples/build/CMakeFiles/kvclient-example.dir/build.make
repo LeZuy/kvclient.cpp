@@ -99,10 +99,10 @@ kvclient__example_EXTERNAL_OBJECTS =
 kvclient-example: CMakeFiles/kvclient-example.dir/example.cpp.o
 kvclient-example: CMakeFiles/kvclient-example.dir/build.make
 kvclient-example: kvclient/libkvclient.a
-kvclient-example: bin/libllama.so.1.0.0
-kvclient-example: bin/libggml.so.1.0.0
-kvclient-example: bin/libggml-cpu.so.1.0.0
-kvclient-example: bin/libggml-base.so.1.0.0
+kvclient-example: bin/libllama.so.1.2.0
+kvclient-example: bin/libggml.so.1.3.0
+kvclient-example: bin/libggml-cpu.so.1.3.0
+kvclient-example: bin/libggml-base.so.1.3.0
 kvclient-example: CMakeFiles/kvclient-example.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/duy.le004/phd/kvclient/kvclient/examples/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable kvclient-example"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/kvclient-example.dir/link.txt --verbose=$(VERBOSE)

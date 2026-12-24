@@ -11,7 +11,19 @@ kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state.cpp.o: /home/duy.le004/phd/kv
 kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/gguf.h
 kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/include/llama.h
 
+kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o: ../../include/kvc_seq_state.h
+kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o: ../../include/kvc_seq_state_io.h
+kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o: ../../src/kvc_seq_state_io.cpp
+kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
+kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-backend.h
+kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-cpu.h
+kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-opt.h
+kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml.h
+kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/gguf.h
+kvclient/CMakeFiles/kvclient.dir/src/kvc_seq_state_io.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/include/llama.h
+
 kvclient/CMakeFiles/kvclient.dir/src/kvclient.cpp.o: ../../include/kvc_seq_state.h
+kvclient/CMakeFiles/kvclient.dir/src/kvclient.cpp.o: ../../include/kvc_seq_state_io.h
 kvclient/CMakeFiles/kvclient.dir/src/kvclient.cpp.o: ../../include/kvclient.h
 kvclient/CMakeFiles/kvclient.dir/src/kvclient.cpp.o: ../../src/kvclient.cpp
 kvclient/CMakeFiles/kvclient.dir/src/kvclient.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h

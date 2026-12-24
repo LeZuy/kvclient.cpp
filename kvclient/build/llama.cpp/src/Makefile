@@ -271,6 +271,33 @@ Unity/unity_11_cxx.cxx.s:
 	cd /home/duy.le004/phd/kvclient/kvclient/build && $(MAKE) $(MAKESILENT) -f llama.cpp/src/CMakeFiles/llama.dir/build.make llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.s
 .PHONY : Unity/unity_11_cxx.cxx.s
 
+Unity/unity_12_cxx.o: Unity/unity_12_cxx.cxx.o
+
+.PHONY : Unity/unity_12_cxx.o
+
+# target to build an object file
+Unity/unity_12_cxx.cxx.o:
+	cd /home/duy.le004/phd/kvclient/kvclient/build && $(MAKE) $(MAKESILENT) -f llama.cpp/src/CMakeFiles/llama.dir/build.make llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o
+.PHONY : Unity/unity_12_cxx.cxx.o
+
+Unity/unity_12_cxx.i: Unity/unity_12_cxx.cxx.i
+
+.PHONY : Unity/unity_12_cxx.i
+
+# target to preprocess a source file
+Unity/unity_12_cxx.cxx.i:
+	cd /home/duy.le004/phd/kvclient/kvclient/build && $(MAKE) $(MAKESILENT) -f llama.cpp/src/CMakeFiles/llama.dir/build.make llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.i
+.PHONY : Unity/unity_12_cxx.cxx.i
+
+Unity/unity_12_cxx.s: Unity/unity_12_cxx.cxx.s
+
+.PHONY : Unity/unity_12_cxx.s
+
+# target to generate assembly for a file
+Unity/unity_12_cxx.cxx.s:
+	cd /home/duy.le004/phd/kvclient/kvclient/build && $(MAKE) $(MAKESILENT) -f llama.cpp/src/CMakeFiles/llama.dir/build.make llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.s
+.PHONY : Unity/unity_12_cxx.cxx.s
+
 Unity/unity_1_cxx.o: Unity/unity_1_cxx.cxx.o
 
 .PHONY : Unity/unity_1_cxx.o
@@ -1297,6 +1324,33 @@ llama-sampler.cpp.s:
 	cd /home/duy.le004/phd/kvclient/kvclient/build && $(MAKE) $(MAKESILENT) -f llama.cpp/src/CMakeFiles/llama.dir/build.make llama.cpp/src/CMakeFiles/llama.dir/llama-sampler.cpp.s
 .PHONY : llama-sampler.cpp.s
 
+llama-vocab-regex.o: llama-vocab-regex.cpp.o
+
+.PHONY : llama-vocab-regex.o
+
+# target to build an object file
+llama-vocab-regex.cpp.o:
+	cd /home/duy.le004/phd/kvclient/kvclient/build && $(MAKE) $(MAKESILENT) -f llama.cpp/src/CMakeFiles/llama.dir/build.make llama.cpp/src/CMakeFiles/llama.dir/llama-vocab-regex.cpp.o
+.PHONY : llama-vocab-regex.cpp.o
+
+llama-vocab-regex.i: llama-vocab-regex.cpp.i
+
+.PHONY : llama-vocab-regex.i
+
+# target to preprocess a source file
+llama-vocab-regex.cpp.i:
+	cd /home/duy.le004/phd/kvclient/kvclient/build && $(MAKE) $(MAKESILENT) -f llama.cpp/src/CMakeFiles/llama.dir/build.make llama.cpp/src/CMakeFiles/llama.dir/llama-vocab-regex.cpp.i
+.PHONY : llama-vocab-regex.cpp.i
+
+llama-vocab-regex.s: llama-vocab-regex.cpp.s
+
+.PHONY : llama-vocab-regex.s
+
+# target to generate assembly for a file
+llama-vocab-regex.cpp.s:
+	cd /home/duy.le004/phd/kvclient/kvclient/build && $(MAKE) $(MAKESILENT) -f llama.cpp/src/CMakeFiles/llama.dir/build.make llama.cpp/src/CMakeFiles/llama.dir/llama-vocab-regex.cpp.s
+.PHONY : llama-vocab-regex.cpp.s
+
 llama-vocab.o: llama-vocab.cpp.o
 
 .PHONY : llama-vocab.o
@@ -1427,6 +1481,9 @@ help:
 	@echo "... Unity/unity_11_cxx.o"
 	@echo "... Unity/unity_11_cxx.i"
 	@echo "... Unity/unity_11_cxx.s"
+	@echo "... Unity/unity_12_cxx.o"
+	@echo "... Unity/unity_12_cxx.i"
+	@echo "... Unity/unity_12_cxx.s"
 	@echo "... Unity/unity_1_cxx.o"
 	@echo "... Unity/unity_1_cxx.i"
 	@echo "... Unity/unity_1_cxx.s"
@@ -1541,6 +1598,9 @@ help:
 	@echo "... llama-sampler.o"
 	@echo "... llama-sampler.i"
 	@echo "... llama-sampler.s"
+	@echo "... llama-vocab-regex.o"
+	@echo "... llama-vocab-regex.i"
+	@echo "... llama-vocab-regex.s"
 	@echo "... llama-vocab.o"
 	@echo "... llama-vocab.i"
 	@echo "... llama-vocab.s"

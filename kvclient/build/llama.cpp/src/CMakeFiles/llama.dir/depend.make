@@ -14,7 +14,6 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-arch.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-batch.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-cparams.h
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-ext.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-graph.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-hparams.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-impl.h
@@ -23,8 +22,10 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-loader.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/afmoe.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/aion.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/apertus.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/arcee.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/arctic.cpp
@@ -35,11 +36,10 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/bailingmoe3.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/beam.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/bert.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/bienenelfe1.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/bitnet.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/bloom.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/chameleon.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/chatglm.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/clef.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_0_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/models.h
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx
@@ -58,29 +58,34 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-graph.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-hparams.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-impl.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cells.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid-idx.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-recurrent.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-loader.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/models.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen3.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen35.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen35moe.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen3moe.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen3next.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen3tts.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen3vl.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen3vlmoe.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen4exp.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/raon1-mini.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/refact.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/ricursive.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/rnd1.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/rwkv6-base.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/rwkv6.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/rwkv6qwen2.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/rwkv7-base.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/rwkv7.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/seed-oss.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/sensenova-u1.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/smallthinker.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/smollm3.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/spark2-5.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/stablelm.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/starcoder.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_10_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/starcoder2.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -104,19 +109,55 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-loader.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/models.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/rwkv7-base.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/rwkv7.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/seed-oss.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/sensenova-u1.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/smallthinker.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/smollm3.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/spark2-5.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/stablelm.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/starcoder.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/starcoder2.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/step35.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/t5.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/t5encoder.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/talkie.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/tiny-voca.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/vllm-decision2.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/wavtokenizer-dec.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/xing4-0.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/xverse.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/zaya1.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_11_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/zonos3.cpp
+
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-backend.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-cpp.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-cpu.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-opt.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/gguf.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/include/llama.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-adapter.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-arch.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-batch.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-cparams.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-graph.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-hparams.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-impl.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-recurrent.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-loader.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/models.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/wavtokenizer-dec.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/xing4-0.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/xverse.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/zaya1.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_12_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/zonos3.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -131,24 +172,26 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-arch.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-batch.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-cparams.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-ext.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-graph.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-hparams.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-impl.h
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsa.h
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsv4.h
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-iswa.h
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache.h
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cells.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-recurrent.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-loader.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/chatglm.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/clef-omni.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/clef.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/clef2.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/clip.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/clover-moe.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/codeshell.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/cogvlm.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/cohere-asr-v2.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/cohere2.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/cohere2moe.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/command-r.cpp
@@ -156,11 +199,6 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/deci.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/deepseek.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/deepseek2.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/deepseek2ocr.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/deepseek32.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/deepseek4.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/deepseek41.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/delta-net-base.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_1_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/models.h
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx
@@ -179,15 +217,24 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-graph.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-hparams.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-impl.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsa-iswa.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsa.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsv4.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-iswa.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cells.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-recurrent.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-loader.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/deepseek2ocr.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/deepseek32.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/deepseek4.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/deepseek41.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/delta-net-base.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/dflash.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/dflash2.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/domyn-edge.cpp
@@ -196,14 +243,9 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/dream.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/dspark.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/eagle3.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/ergo.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/ernie4-5-moe.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/ernie4-5.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/eurobert.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/exaone-moe.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/exaone.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/exaone4.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/falcon-h1.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/falcon.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_2_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/models.h
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx
@@ -225,14 +267,18 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsa.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cells.h
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid-idx.h
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid.h
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-recurrent.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-loader.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/eurobert.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/exaone-moe.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/exaone.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/exaone4.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/falcon-h1.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/falcon.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/flint.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/gemma-embedding.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/gemma-embedding2.cpp
@@ -243,12 +289,6 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/gemma4-assistant.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/gemma4.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/glm-dsa.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/glm4-moe.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/glm4.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/glm5-next.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/gpt2.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/gptneox.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/granite-hybrid.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_3_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/models.h
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx
@@ -267,17 +307,23 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-graph.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-hparams.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-impl.h
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsa.h
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-iswa.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cells.h
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid-iswa.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid-idx.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-recurrent.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-loader.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/glm4-moe.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/glm4.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/glm5-next.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/gpt2.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/gptneox.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/granite-hybrid.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/granite-moe.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/granite-swa.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/granite-switch.cpp
@@ -288,12 +334,6 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/hunyuan-dense.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/hunyuan-moe.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/hunyuan-vl.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/hy-v3.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/hy-v4.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/inkling2-loop.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/inkling2.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/internlm2.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/jais.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_4_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/models.h
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx
@@ -312,6 +352,8 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-graph.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-hparams.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-impl.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsa-iswa.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsa.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-iswa.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cells.h
@@ -323,7 +365,15 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-loader.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/hy-v3.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/hy-v4-flash.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/hy-v4.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/inkling2-loop.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/inkling2.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/internlm2.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/jais.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/jais2.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/jamba.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/jina-bert-v2.cpp
@@ -333,13 +383,6 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/kimi-k31.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/kimi-linear.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/kokoro.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/kolibri1.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/laguna.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/lfm-base.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/lfm2.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/lfm2moe.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/lfm3.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/lilicorr.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_5_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/models.h
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx
@@ -358,12 +401,24 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-graph.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-hparams.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-impl.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-iswa.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cells.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid-iswa.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-recurrent.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-loader.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/laguna.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/lfm-base.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/lfm2.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/lfm2moe.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/lfm3.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/lilicorr.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/limite.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/llada-moe.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/llada.cpp
@@ -374,12 +429,6 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/maion-coder.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/mamba-base.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/mamba.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/mamba2.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/maple.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/mellum.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/metis16.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/mimo2.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/minicpm.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_6_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/models.h
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx
@@ -407,8 +456,16 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-loader.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/mamba2.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/maple.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/mellum.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/metis16.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/mimo2.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/minicpm.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/minicpm3.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/minicpm5-moe.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/minimax-01.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/minimax-m2.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/minimax-m3.cpp
@@ -418,13 +475,6 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/models.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/modern-bert.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/moshi.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/mpt.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/muse-glimmer.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/muse-spark.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/nanbeige.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/nemotron-h-moe.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/nemotron-h.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_7_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/nemotron.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -442,13 +492,26 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-graph.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-hparams.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-impl.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cells.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid-idx.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-recurrent.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-loader.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/models.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/mpt.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/muse-glimmer.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/muse-spark.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/nanbeige.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/nemochonk.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/nemotron-h-moe.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/nemotron-h.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/nemotron.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/neo-bert.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/nomic-bert-moe.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/nomic-bert.cpp
@@ -457,14 +520,6 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/olmoe.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/openai-moe.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/openelm.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/orion.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/paddleocr.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/pangu-embed.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/phi2.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/phi3.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/phimoe.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/plamo.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_8_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/plamo2.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -482,33 +537,34 @@ llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-graph.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-hparams.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-impl.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-iswa.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cells.h
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid-idx.h
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid-iswa.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-recurrent.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-loader.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/models.h
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/orion.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/paddleocr.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/pangu-embed.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/phi2.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/phi3.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/phimoe.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/plamo.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/plamo2.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/plamo3.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/plm.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/pockettts.cpp
+llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/quark.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen2.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen2moe.cpp
 llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen2vl.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen3.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen35.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen35moe.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen3moe.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen3next.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen3tts.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen3vl.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen3vlmoe.cpp
-llama.cpp/src/CMakeFiles/llama.dir/Unity/unity_9_cxx.cxx.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/qwen4exp.cpp
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-adapter.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-adapter.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-backend.h
@@ -529,6 +585,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-adapter.cpp.o: /home/duy.le004/phd/kvcl
 llama.cpp/src/CMakeFiles/llama.dir/llama-adapter.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-adapter.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-adapter.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-adapter.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-adapter.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-arch.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -564,6 +621,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-batch.cpp.o: /home/duy.le004/phd/kvclie
 llama.cpp/src/CMakeFiles/llama.dir/llama-batch.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-batch.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-batch.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-moe-cache.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-batch.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-batch.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-chat.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -600,6 +658,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-context.cpp.o: /home/duy.le004/phd/kvcl
 llama.cpp/src/CMakeFiles/llama.dir/llama-context.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-context.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-moe-cache.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-context.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-sampler.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-context.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-context.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-cparams.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -623,6 +682,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-grammar.cpp.o: /home/duy.le004/phd/kvcl
 llama.cpp/src/CMakeFiles/llama.dir/llama-grammar.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-grammar.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-grammar.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-impl.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-grammar.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-sampler.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-grammar.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-grammar.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-graph.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -655,6 +715,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-graph.cpp.o: /home/duy.le004/phd/kvclie
 llama.cpp/src/CMakeFiles/llama.dir/llama-graph.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-graph.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-moe-cache.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-graph.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-sampler.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-graph.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-graph.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-hparams.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -703,6 +764,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o: /home/duy.le00
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cells.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -726,6 +788,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o: /home/duy.le004/phd
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cells.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -751,6 +814,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o: /home/duy.le004/ph
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cells.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -774,6 +838,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o: /home/duy.le004/ph
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cells.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -797,6 +862,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o: /home/duy.le004/phd
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cells.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache-msa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -823,6 +889,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o: /home/duy.le004/phd/kvc
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-moe-cache.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-kv-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -849,6 +916,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o: /home/duy.le00
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-recurrent.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -877,6 +945,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o: /home/duy.le0
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-moe-cache.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -904,6 +973,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o: /home/duy.le004/ph
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-moe-cache.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -926,6 +996,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o: /home/duy.le004
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-recurrent.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-memory.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -986,6 +1057,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-model-saver.cpp.o: /home/duy.le004/phd/
 llama.cpp/src/CMakeFiles/llama.dir/llama-model-saver.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-saver.cpp
 llama.cpp/src/CMakeFiles/llama.dir/llama-model-saver.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-saver.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-model-saver.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-model-saver.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-model-saver.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -1004,11 +1076,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclie
 llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-graph.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-hparams.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-impl.h
-llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsa-iswa.h
-llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsa.h
-llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-dsv4.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-iswa.h
-llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache-msa.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cache.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-kv-cells.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory-hybrid-idx.h
@@ -1020,6 +1088,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclie
 llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-loader.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.cpp
 llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-model.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/models/models.h
 
@@ -1035,13 +1104,16 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o: /home/duy.le004/phd/kv
 llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-arch.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-batch.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-cparams.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-ext.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-graph.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-hparams.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-impl.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-memory.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-moe-cache.cpp
 llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-moe-cache.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-quant.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -1066,6 +1138,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-quant.cpp.o: /home/duy.le004/phd/kvclie
 llama.cpp/src/CMakeFiles/llama.dir/llama-quant.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-quant.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-quant.cpp
 llama.cpp/src/CMakeFiles/llama.dir/llama-quant.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-quant.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-quant.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-quant.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-sampler.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
@@ -1080,7 +1153,13 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-sampler.cpp.o: /home/duy.le004/phd/kvcl
 llama.cpp/src/CMakeFiles/llama.dir/llama-sampler.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-impl.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-sampler.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-sampler.cpp
 llama.cpp/src/CMakeFiles/llama.dir/llama-sampler.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-sampler.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-sampler.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-sampler.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
+
+llama.cpp/src/CMakeFiles/llama.dir/llama-vocab-regex.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.cpp
+llama.cpp/src/CMakeFiles/llama.dir/llama-vocab-regex.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-vocab-regex.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/unicode-data.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-vocab-regex.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/unicode.h
 
 llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-alloc.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/ggml/include/ggml-backend.h
@@ -1095,6 +1174,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.o: /home/duy.le004/phd/kvclie
 llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-impl.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-mmap.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-loader.h
+llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.cpp
 llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 llama.cpp/src/CMakeFiles/llama.dir/llama-vocab.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/unicode.h
@@ -1123,6 +1203,7 @@ llama.cpp/src/CMakeFiles/llama.dir/llama.cpp.o: /home/duy.le004/phd/kvclient/lla
 llama.cpp/src/CMakeFiles/llama.dir/llama.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model-saver.h
 llama.cpp/src/CMakeFiles/llama.dir/llama.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-model.h
 llama.cpp/src/CMakeFiles/llama.dir/llama.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-moe-cache.h
+llama.cpp/src/CMakeFiles/llama.dir/llama.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab-regex.h
 llama.cpp/src/CMakeFiles/llama.dir/llama.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama-vocab.h
 llama.cpp/src/CMakeFiles/llama.dir/llama.cpp.o: /home/duy.le004/phd/kvclient/llama.cpp/src/llama.cpp
 llama.cpp/src/CMakeFiles/llama.dir/llama.cpp.o: llama.cpp/src/llama-version.h

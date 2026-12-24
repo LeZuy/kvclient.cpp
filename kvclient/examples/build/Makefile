@@ -266,6 +266,19 @@ vendor-hash/fast:
 	$(MAKE) $(MAKESILENT) -f kvclient/llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/build.make kvclient/llama.cpp/vendor/hash/CMakeFiles/vendor-hash.dir/build
 .PHONY : vendor-hash/fast
 
+#=============================================================================
+# Target rules for targets named vendor-wuffs
+
+# Build rule for target.
+vendor-wuffs: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 vendor-wuffs
+.PHONY : vendor-wuffs
+
+# fast build rule for target.
+vendor-wuffs/fast:
+	$(MAKE) $(MAKESILENT) -f kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/build.make kvclient/llama.cpp/vendor/wuffs/CMakeFiles/vendor-wuffs.dir/build
+.PHONY : vendor-wuffs/fast
+
 example.o: example.cpp.o
 
 .PHONY : example.o
@@ -312,6 +325,7 @@ help:
 	@echo "... kvclient-example"
 	@echo "... llama"
 	@echo "... vendor-hash"
+	@echo "... vendor-wuffs"
 	@echo "... example.o"
 	@echo "... example.i"
 	@echo "... example.s"
