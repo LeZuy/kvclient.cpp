@@ -219,7 +219,7 @@ bool kvc_seq_state_load_gguf(const char * path, kvc_seq_state & st, kvc_gguf_met
         const int32_t * e = ext.data();
         for (uint32_t r = 0; r < N; ++r) {
             st.cells[r].llama_cell_ext_x   = e[3 * r + 0];
-            st.cells[r].llama_cell_ext_x   = e[3 * r + 1];
+            st.cells[r].llama_cell_ext_y   = e[3 * r + 1];
             st.cells[r].llama_cell_ext_tok = e[3 * r + 2];
         }
     }

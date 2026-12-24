@@ -195,6 +195,7 @@ int main(int argc, char ** argv) {
         }
 
         kvc_kv_state * st = kvc_state_export(ctx, 0);
+        // sort state -> dyadicchunk -> save by hash -> llama clear -> append chunk -> import state
         const int32_t rc = kvc_kv_state_save(st, cache_path.c_str(), profile, nullptr, 0);
 
         llama_memory_clear(llama_get_memory(ctx), true);

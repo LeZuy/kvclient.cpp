@@ -136,7 +136,7 @@ namespace {
         auto bail = [&](const std::string & ctx) { rd.wrap(ctx); return false; };
 
         // header
-        if (!rd.get(st.magic)) bail("header");
+        if (!rd.get(st.magic)) return bail("header");
         if (st.magic != io_magic) { rd.fail("bad magic"); return bail("header"); }
 
         if (!rd.get(st.seq_id) || !rd.get(st.n_stream)) return bail("header");
@@ -182,7 +182,7 @@ namespace {
         }
 
         st.layers.resize (n_layer);
-        for(uint32_t l; l < n_layer; ++l)
+        for(uint32_t l = 0; l < n_layer; ++l)
             if (!read_rows(rd, n_cells, st.layers[l].k))
                 return bail("layer " + std::to_string(l) + " k");
 
@@ -221,7 +221,6 @@ namespace {
 
     bool from_f32(kvc_seq_state_tensor & t, uint32_t N, const float * src) {
         if (!t.present()) return false;
-        // ggml_quantize_chunk xử lý cả f32/f16/bf16 lẫn kiểu lượng tử hoá
         const size_t n = ggml_quantize_chunk(t.type, src, t.data.data(), 0, N, t.n_embd, nullptr);
         return n == (size_t) N * t.row_size;
     }
