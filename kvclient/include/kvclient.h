@@ -54,6 +54,10 @@ extern "C" {
 
     KVC_API kvc_kv_state * kvc_kv_state_load (const char * path, const char * expect_profile);
 
+    KVC_API int32_t kvc_kv_state_save_chunks (kvc_kv_state * st, const char * dir, const char * profile, const llama_token * tokens, size_t n_tokens);
+
+    KVC_API kvc_kv_state * kvc_kv_state_load_chunks (const char * dir, const char * profile, const llama_token * tokens, size_t n_tokens);
+
     KVC_API size_t kvc_kv_state_n_tokens (const kvc_kv_state * st);
 
     KVC_API const llama_token * kvc_kv_state_tokens (const kvc_kv_state * st);

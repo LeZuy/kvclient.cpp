@@ -9,6 +9,10 @@
 #include <memory>
 #include <numeric>
 
+extern "C" {
+#include "sha256.h"
+}
+
 namespace {
     struct gguf_del { void operator()(gguf_context * c) const { gguf_free(c); } };
     struct ggml_del { void operator()(ggml_context * c) const { ggml_free(c); } };
@@ -37,6 +41,57 @@ namespace {
         const int64_t id = gguf_find_key(g, key);
         return id < 0 || gguf_get_kv_type(g, id) != GGUF_TYPE_STRING ? "" : gguf_get_val_str(g, id);
     }
+        void sha_u32(sha256_t & c, uint32_t v) {
+        const uint8_t b[4] = { (uint8_t) v, (uint8_t) (v >> 8), (uint8_t) (v >> 16), (uint8_t) (v >> 24) };
+        sha256_update(&c, b, sizeof(b));
+    }
+
+    bool unhex(const std::string & s, uint8_t out[SHA256_DIGEST_SIZE]) {
+        if (s.size() != 2 * SHA256_DIGEST_SIZE) return false;
+        for (size_t k = 0; k < s.size(); ++k) {
+            const char c = s[k];
+            int v;
+            if      (c >= '0' && c <= '9') v = c - '0';
+            else if (c >= 'a' && c <= 'f') v = c - 'a' + 10;
+            else return false;
+            out[k / 2] = (uint8_t) (k % 2 ? out[k / 2] | v : v << 4);
+        }
+        return true;
+    }
+}
+
+std::string kvc_hash_chunk(const std::string & prev, kvc_interval iv, const std::string & profile, const llama_token * tokens) {
+    uint8_t d[SHA256_DIGEST_SIZE];
+    if (!unhex(prev, d)) return "";
+
+    sha256_t c;
+    sha256_init(&c);
+    sha256_update(&c, (const unsigned char *) "KVC2", 4);
+    sha256_update(&c, d, sizeof(d));
+    sha_u32(c, iv.l);
+    sha_u32(c, iv.i);
+    sha_u32(c, (uint32_t) profile.size());
+    sha256_update(&c, (const unsigned char *) profile.data(), profile.size());
+    for (uint32_t r = iv.begin(); r < iv.end(); ++r) sha_u32(c, (uint32_t) tokens[r]);
+    sha256_final(&c, d);
+
+    static const char hex[] = "0123456789abcdef";
+    std::string out;
+    out.reserve(2 * sizeof(d));
+    for (uint8_t b : d) { out += hex[b >> 4]; out += hex[b & 15]; }
+    return out;
+}
+
+std::vector<kvc_chunk_id> kvc_hash_chain(const llama_token * tokens, uint32_t n, const std::string & profile, const std::string & seed) {
+    std::vector<kvc_chunk_id> out;
+    std::string prev = seed;
+    for (const auto & iv : kvc_dyadic(n)) {
+        std::string h = kvc_hash_chunk(prev, iv, profile, tokens);
+        if (h.empty()) return {};
+        out.push_back({ iv, h, prev, profile });
+        prev = std::move(h);
+    }
+    return out;
 }
 
 std::vector<kvc_interval> kvc_dyadic(uint32_t n) {
@@ -133,8 +188,8 @@ bool kvc_chunk_append_gguf(const std::string & path, kvc_seq_state & st, const k
     std::unique_ptr<FILE, file_del> f(fopen(path.c_str(), "rb"));
     if (!g || !f) return fail(err, "cannot read " + path);
 
-    uint32_t ver = 0, l = 0, i = 0, L = 0, rk = 0, rv = 0;
-    if (str(g.get(), "general.type") != "kvc.chunk" || !u32(g.get(), "kvc.version", ver) || ver != KVC_CHUNK_VERSION) return fail(err, "not a kvc.chunk v1");
+    uint32_t l = 0, i = 0, L = 0, rk = 0, rv = 0;
+    if (str(g.get(), "general.type") != "kvc.chunk" ) return fail(err, "not a kvc.chunk");
     if (str(g.get(), "kvc.profile") != id.profile) return fail(err, "profile mismatch");
     if (str(g.get(), "kvc.chunk.hash") != id.hash || str(g.get(), "kvc.chunk.prev") != id.prev) return fail(err, "hash mismatch");
     if (!u32(g.get(), "kvc.chunk.level", l) || !u32(g.get(), "kvc.chunk.index", i) || l != id.iv.l || i != id.iv.i) return fail(err, "interval mismatch");

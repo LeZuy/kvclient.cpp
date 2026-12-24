@@ -29,7 +29,7 @@ int main(int argc, char ** argv) {
     // path to the model gguf file
     std::string model_path = "./models/qwen2.5-3b-f16.gguf";
     // path to the cache gguf file
-    std::string cache_path = "./cache/p.gguf";
+    std::string cache_path = "./cache/";
     // prompt to generate text from
     std::string prompt = "What is blockchain?";
     // number of layers to offload to the GPU
@@ -194,17 +194,6 @@ int main(int argc, char ** argv) {
             return 1;
         }
 
-        kvc_kv_state * st = kvc_state_export(ctx, 0);
-        // sort state -> dyadicchunk -> save by hash -> llama clear -> append chunk -> import state
-        const int32_t rc = kvc_kv_state_save(st, cache_path.c_str(), profile, nullptr, 0);
-
-        llama_memory_clear(llama_get_memory(ctx), true);
-
-        kvc_kv_state * st1 = kvc_kv_state_load(cache_path.c_str(), profile);
-        kvc_state_import(ctx, 0, st1);
-
-        kvc_kv_state_free(st);
-
         n_pos += n_tokens;
 
         // sample the next token
@@ -234,6 +223,18 @@ int main(int argc, char ** argv) {
         }
     }
 
+    kvc_kv_state * st = kvc_state_export(ctx, 0);
+    // sort by pos -> dyadic chunk -> save by hash -> llama clear -> append chunk -> import state
+
+    // printf("\nn_prompt + n_decode: %d", n_prompt + n_decode);
+    // printf("\nn_prompt + n_predict: %d", n_prompt + n_predict);
+    // printf("\nctx_params.n_ctx: %d", ctx_params.n_ctx);
+    if (kvc_kv_state_save_chunks(st, cache_path.c_str(), profile, prompt_tokens.data(), n_prompt + n_predict - 1) < 0){
+        fprintf(stderr, "%s\n", kvc_last_error());
+    }
+
+    // const int32_t rc = kvc_kv_state_save(st, cache_path.c_str(), profile, nullptr, 0);
+
     printf("\n");
 
     const auto t_main_end = ggml_time_us();
@@ -248,6 +249,7 @@ int main(int argc, char ** argv) {
 
     llama_batch_ext_free(batch);
     llama_sampler_free(smpl);
+    kvc_kv_state_free(st);
     llama_free(ctx);
     llama_model_free(model);
 
