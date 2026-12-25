@@ -26,6 +26,16 @@ struct kvc_grid {
 
 bool kvc_grid_load(const std::string & path, kvc_grid & grid, std::string * err = nullptr);
 
+std::string kvc_store_path(const std::string & dir, const std::string & hash);
+std::string kvc_tmp_path(const std::string & path);
+
+struct kvc_net_stats {
+    uint64_t n_exist = 0, n_yes = 0;
+    uint64_t n_get = 0, n_get_fail = 0, bytes_get = 0;
+    uint64_t n_put = 0, n_put_dup = 0, n_put_fail = 0, bytes_put = 0;
+    int64_t  t_exist_us = 0, t_get_us = 0, t_put_us = 0;
+};
+
 class kvc_net_client {
     
     public:

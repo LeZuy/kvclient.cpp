@@ -479,7 +479,11 @@ namespace {
             if (op == OP_PUT && stored) {
                 bool repeat;
                 { std::lock_guard<std::mutex> lk(mu); repeat = n_pub[hash]++ > 0; }
-                if (grid.k1 > 1) post([=] { publish_followup(hash, nonce, repeat); });
+                if (grid.k1 > 1) {
+                    post([this, hash, nonce, repeat] {
+                        publish_followup(hash, nonce, repeat);
+                    });
+                }
             }
             return sock_ok;
         }

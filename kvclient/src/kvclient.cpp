@@ -1,6 +1,6 @@
 #include "kvclient.h"
 #include "kvc_chunk.h"
-#include "kvc_net.h"
+#include "kvc_network.h"
 #include "kvc_prefill.h"
 #include "kvc_seq_state.h"
 #include "kvc_seq_state_io.h"
