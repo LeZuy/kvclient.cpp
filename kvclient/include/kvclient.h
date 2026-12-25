@@ -3,7 +3,6 @@
 
 #include "llama.h"
 
-
 #ifdef KVC_SHARED
 #    if defined(_WIN32) && !defined(__MINGW32__)
 #        ifdef KVC_BUILD
@@ -18,9 +17,16 @@
 #    define KVC_API
 #endif
 
+#include "kvc_prefill.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+    typedef struct kvc_chunk_store kvc_chunk_store;
+    KVC_API kvc_chunk_store * kvc_chunk_store_init  (const struct llama_model * model, const char * dir);
+    KVC_API void kvc_chunk_store_free  (kvc_chunk_store * store);
+    KVC_API kvc_params kvc_chunk_store_params(kvc_chunk_store * store);
 
     typedef struct kvc_kv_state kvc_kv_state;
 
@@ -58,6 +64,10 @@ extern "C" {
 
     KVC_API kvc_kv_state * kvc_kv_state_load_chunks (const char * dir, const char * profile, const llama_token * tokens, size_t n_tokens);
 
+    KVC_API static int32_t chunk_restore(llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud);
+
+    KVC_API static int32_t chunk_publish(llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud);
+    
     KVC_API size_t kvc_kv_state_n_tokens (const kvc_kv_state * st);
 
     KVC_API const llama_token * kvc_kv_state_tokens (const kvc_kv_state * st);

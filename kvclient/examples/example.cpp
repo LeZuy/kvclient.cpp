@@ -23,6 +23,30 @@ static void print_usage(int, char ** argv) {
     printf("\n");
 }
 
+static int32_t file_restore(llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud) {
+    const char * path = ((const std::string *) ud)->c_str();
+    if (FILE * f = fopen(path, "rb")) {
+        fclose(f);
+    } else {
+        return 0;
+    }
+    std::vector<llama_token> saved(llama_n_ctx(ctx));
+    size_t n_saved = 0;
+    if (llama_state_seq_load_file(ctx, path, seq, saved.data(), saved.size(), &n_saved) == 0) {
+        return -1;
+    }
+    int32_t m = 0;
+    while (m < n_tokens && m < (int32_t) n_saved && saved[m] == tokens[m]) {
+        ++m;
+    }
+    return m; 
+}
+
+static int32_t file_publish(llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud) {
+    const char * path = ((const std::string *) ud)->c_str();
+    return llama_state_seq_save_file(ctx, path, seq, tokens, n_tokens) > 0 ? 0 : -1;
+}
+
 int main(int argc, char ** argv) {
     std::setlocale(LC_NUMERIC, "C");
 
@@ -31,7 +55,7 @@ int main(int argc, char ** argv) {
     // path to the cache gguf file
     std::string cache_path = "./cache/";
     // prompt to generate text from
-    std::string prompt = "What is blockchain?";
+    std::string prompt = "A blockchain is a shared, decentralized digital ledger that records transactions in timestamped blocks linked together by cryptographic hashes, letting a peer-to-peer network agree on records without a central authority. What can be an application of blockchain in AI?";
     // number of layers to offload to the GPU
     int ngl = 99;
     // number of tokens to predict
@@ -159,6 +183,24 @@ int main(int argc, char ** argv) {
         printf("%s", s.c_str());
     }
 
+    // kvc_params kvcparams = kvc_default_params();
+    // if (!cache_path.empty()) {
+    //     kvcparams.restore   = chunk_restore;
+    //     kvcparams.publish   = chunk_publish;
+    //     kvcparams.user_data = & cache_path;
+    // }
+
+    kvc_chunk_store * store = kvc_chunk_store_init(model, cache_path.c_str());
+
+    kvc_params kvcparams = kvc_chunk_store_params(store);
+
+    kvc_context * kvc = kvc_init(ctx, kvcparams);
+    if (kvc == NULL) {
+        fprintf(stderr, "%s: error: this model is not supported by kvc\n", __func__);
+        return 1;
+    }
+    
+
     // prepare a batch for the prompt
 
     llama_batch_ext * batch = llama_batch_ext_init(ctx);
@@ -188,10 +230,24 @@ int main(int argc, char ** argv) {
     llama_token new_token_id;
 
     for (int n_pos = 0; n_pos + n_tokens < n_prompt + n_predict; ) {
+
+        kvc_prefill_result pr = {};
+
         // evaluate the current batch with the transformer model
-        if (llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch)) {
+        const bool is_prefill = n_pos == 0;
+
+        const int32_t rc = is_prefill 
+            ? kvc_prefill(kvc, 0, prompt_tokens.data(), n_prompt, &pr) 
+            : llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch);
+        
+        if (rc != 0) {
             fprintf(stderr, "%s : failed to eval, return code %d\n", __func__, 1);
             return 1;
+        }
+
+        if (is_prefill) {
+            fprintf(stderr, "\n[kvc] restored %d, computed %d tokens (%.1f ms + %.1f ms)\n",
+                    pr.n_restored, pr.n_computed, pr.t_restore_us / 1000.0, pr.t_compute_us / 1000.0);
         }
 
         n_pos += n_tokens;
@@ -215,6 +271,10 @@ int main(int argc, char ** argv) {
             printf("%s", s.c_str());
             fflush(stdout);
 
+            if (is_prefill && kvc_publish(kvc, 0, prompt_tokens.data(), n_prompt) != 0) {
+                fprintf(stderr, "\n[kvc] publish failed\n");
+            }
+
             // prepare the next batch with the sampled token
             batch_set_tokens(batch, &new_token_id, 1, n_pos);
             n_tokens = 1;
@@ -223,15 +283,15 @@ int main(int argc, char ** argv) {
         }
     }
 
-    kvc_kv_state * st = kvc_state_export(ctx, 0);
+    // kvc_kv_state * st = kvc_state_export(ctx, 0);
     // sort by pos -> dyadic chunk -> save by hash -> llama clear -> append chunk -> import state
 
     // printf("\nn_prompt + n_decode: %d", n_prompt + n_decode);
     // printf("\nn_prompt + n_predict: %d", n_prompt + n_predict);
     // printf("\nctx_params.n_ctx: %d", ctx_params.n_ctx);
-    if (kvc_kv_state_save_chunks(st, cache_path.c_str(), profile, prompt_tokens.data(), n_prompt + n_predict - 1) < 0){
-        fprintf(stderr, "%s\n", kvc_last_error());
-    }
+    // if (kvc_kv_state_save_chunks(st, cache_path.c_str(), profile, prompt_tokens.data(), n_prompt + n_predict - 1) < 0){
+    //     fprintf(stderr, "%s\n", kvc_last_error());
+    // }
 
     // const int32_t rc = kvc_kv_state_save(st, cache_path.c_str(), profile, nullptr, 0);
 
@@ -249,7 +309,6 @@ int main(int argc, char ** argv) {
 
     llama_batch_ext_free(batch);
     llama_sampler_free(smpl);
-    kvc_kv_state_free(st);
     llama_free(ctx);
     llama_model_free(model);
 

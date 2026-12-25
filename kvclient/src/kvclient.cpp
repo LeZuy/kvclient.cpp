@@ -1,6 +1,6 @@
 #include "kvclient.h"
-
 #include "kvc_chunk.h"
+#include "kvc_prefill.h"
 #include "kvc_seq_state.h"
 #include "kvc_seq_state_io.h"
 
@@ -176,6 +176,49 @@ kvc_kv_state * kvc_kv_state_load_chunks(const char * dir, const char * profile, 
 
 const llama_token * kvc_kv_state_tokens(const kvc_kv_state * st) {
     return st && !st->tokens.empty() ? st->tokens.data() : nullptr;
+}
+
+struct kvc_chunk_store { std::string dir, profile; };
+
+static int32_t chunk_restore(llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud) {
+    const auto * c = static_cast<const kvc_chunk_store *>(ud);
+    kvc_kv_state * st = kvc_kv_state_load_chunks(c->dir.c_str(), c->profile.c_str(), tokens, n_tokens);
+    if (!st) {
+        fprintf(stderr, "[kvc] load failed: %s\n", kvc_last_error());
+        return -1;
+    }
+    const int32_t m = (int32_t) kvc_kv_state_n_cells(st);
+    if (m > 0) {
+        kvc_state_import(ctx, seq, st);
+    }
+    kvc_kv_state_free(st);
+    return m;
+}
+
+static int32_t chunk_publish(llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud) {
+    const auto * c = static_cast<const kvc_chunk_store *>(ud);
+    kvc_kv_state * st = kvc_state_export(ctx, seq);
+    if (!st) {
+        return -1;
+    }
+    const int32_t n_new = kvc_kv_state_save_chunks(st, c->dir.c_str(), c->profile.c_str(), tokens, n_tokens);
+    kvc_kv_state_free(st);
+    if (n_new < 0) {
+        fprintf(stderr, "[kvc] save failed: %s\n", kvc_last_error());
+        return -1;
+    }
+    return 0;
+}
+
+kvc_chunk_store * kvc_chunk_store_init(const llama_model * model, const char * dir) {
+    char profile[512];
+    if (!dir || kvc_model_profile(model, profile, sizeof(profile)) < 0) return nullptr;
+    return new kvc_chunk_store{ dir, profile };
+}
+void kvc_chunk_store_free(kvc_chunk_store * store) { delete store; }
+
+kvc_params kvc_chunk_store_params(kvc_chunk_store * store) {
+    return { chunk_restore, chunk_publish, store };
 }
 
 const char * kvc_last_error(void) { return g_last_error.c_str(); }

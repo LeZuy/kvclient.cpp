@@ -6,9 +6,10 @@ set(LLAMA_CPP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../llama.cpp")
 
 add_library(kvclient STATIC
     src/kvclient.cpp
+    src/kvc_chunk.cpp
+    src/kvc_prefill.cpp
     src/kvc_seq_state.cpp
     src/kvc_seq_state_io.cpp
-    src/kvc_chunk.cpp
 )
 
 add_subdirectory("${LLAMA_CPP_DIR}" llama.cpp)
