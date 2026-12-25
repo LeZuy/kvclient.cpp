@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+import csv
+import glob
+import os
+import sys
+
+NAMES = {"none": "No cache", "local": "LOCAL", "kvclient": "KVClient", "local-dyadic": "LOCAL (dyadic)"}
+ORDER = ["none", "local", "local-dyadic", "kvclient"]
+COLOR = {"kvclient": "#257de0", "local": "#f47230", "local-dyadic": "#00b894", "none": "#666666", "ceiling": "#666666"}
+MARK = {"kvclient": "o", "local": "s", "local-dyadic": "^", "none": "", "ceiling": ""}
+INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
+MAIN_MBPS, MAIN_DOCS, MAIN_SHARED = 1000, 20, 50     # the point that every sweep goes through
+
+
+def percentile(values, p):
+    v = sorted(values)
+    x = (len(v) - 1) * p / 100.0
+    i = int(x)
+    return v[i] if i + 1 == len(v) else v[i] + (v[i + 1] - v[i]) * (x - i)
+
+
+def load(directory):
+    """(mode, p_shared, n_docs, mbps) -> list of rows; mbps is None for modes without network"""
+    runs = {}
+    for path in sorted(glob.glob(os.path.join(directory, "*.csv"))):
+        if os.path.basename(path) == "summary.csv":
+            continue
+        with open(path) as f:
+            for r in csv.DictReader(f):
+                mbps = float(r["mbps"] or 0) if r["mode"] == "kvclient" else None
+                runs.setdefault((r["mode"], int(r["p_shared"]), int(r["n_docs"]), mbps), []).append(r)
+    return runs
+
+
+def summarize(runs):
+    ref = {}
+    for (mode, shared, docs, _), rows in runs.items():
+        if mode == "none":
+            for r in rows:
+                ref[shared, docs, r["req"]] = r["first_token"]
+    out = []
+    for key in sorted(runs, key=lambda k: (k[1], k[2], ORDER.index(k[0]), k[3] or 0)):
+        mode, shared, docs, mbps = key
+        rows = runs[key]
+        total = lambda c: sum(float(r[c]) for r in rows)
+        t = [float(r["t_prefill_ms"]) for r in rows]
+        refs = [(ref.get((shared, docs, r["req"])), r["first_token"]) for r in rows]
+        out.append({
+            "shared_pct": shared, "docs": docs, "mbps": "" if mbps is None else "%g" % mbps, "mode": mode, "requests": len(rows),
+            "reused_pct": 100 * total("n_restored") / total("n_tokens"),
+            "ceiling_pct": 100 * total("n_ceiling") / total("n_tokens"),
+            "prefill_mean_ms": sum(t) / len(t), "prefill_p50_ms": percentile(t, 50), "prefill_p95_ms": percentile(t, 95),
+            "restore_mean_ms": total("t_restore_ms") / len(rows), "publish_mean_ms": total("t_publish_ms") / len(rows),
+            "get_mb": total("mb_get"), "put_mb": total("mb_put"), "net_fail": int(total("n_net_fail")),
+            "token_diff": sum(a is not None and a != b for a, b in refs),
+        })
+    return out
+
+
+def print_table(table, path):
+    cols = list(table[0])
+    text = [[("%.1f" % r[c]) if isinstance(r[c], float) else str(r[c]) for c in cols] for r in table]
+    width = [max(len(x[i]) for x in text + [cols]) for i in range(len(cols))]
+    for line in [cols] + text:
+        print("  ".join(x.rjust(w) for x, w in zip(line, width)))
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        w.writerows(text)
+    if any(r["net_fail"] for r in table):
+        print("WARNING: some GET or PUT failed (net_fail); see the node logs")
+    if any(r["token_diff"] for r in table):
+        print("NOTE: token_diff counts requests whose first token differs from the run without cache. A few can come from\n"
+              "floating-point rounding (different batch sizes); many mean that a restored KV is wrong.")
+
+
+def figures(table, directory):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.size": 9, "axes.edgecolor": MUTED, "axes.labelcolor": INK, "text.color": INK,
+                         "xtick.color": MUTED, "ytick.color": MUTED, "axes.spines.top": False, "axes.spines.right": False,
+                         "pdf.fonttype": 42})
+
+    def at(mode, shared, docs, mbps=MAIN_MBPS):
+        for r in table:
+            if (r["mode"], r["shared_pct"], r["docs"]) == (mode, shared, docs) and (mode != "kvclient" or float(r["mbps"]) == mbps):
+                return r
+        return None
+
+    def line(ax, key, points):
+        points = [(x, y) for x, y in points if y is not None]
+        if not points:
+            return
+        ref = key in ("none", "ceiling")
+        xs, ys = zip(*points)
+        ax.plot(xs, ys, color=COLOR[key], lw=1.5 if ref else 2, ls={"none": "--", "ceiling": ":"}.get(key, "-"),
+                marker=MARK[key] or None, ms=6, mec="white", mew=1, label=NAMES.get(key, "Ceiling (ideal shared cache)"), zorder=2 if ref else 3)
+
+    def finish(fig, axes, name):
+        for ax in axes:
+            ax.set_ylim(bottom=0)
+            ax.grid(axis="y", color=GRID, lw=0.8)
+            ax.set_axisbelow(True)
+        labels = {}
+        for ax in axes:
+            for h, l in zip(*ax.get_legend_handles_labels()):
+                labels.setdefault(l, h)
+        fig.legend(list(labels.values()), list(labels), loc="upper center", ncol=len(labels), frameon=False)
+        fig.tight_layout(rect=(0, 0, 1, 0.92))
+        for ext in ("png", "pdf"):
+            fig.savefig(os.path.join(directory, "%s.%s" % (name, ext)), dpi=200)
+        plt.close(fig)
+        print("wrote %s" % os.path.join(directory, name + ".png/.pdf"))
+
+    def two_panels(name, xs, get, xlabel, categorical):
+        """left: reused tokens; right: mean prefill time"""
+        if len(xs) < 2:
+            return
+        pos = list(range(len(xs))) if categorical else xs
+        fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.1))
+        value = lambda r, c, k=1.0: None if r is None else r[c] * k
+        first = lambda x: next((r for r in (get(m, x) for m in ORDER) if r), None)
+        line(a, "ceiling", [(p, value(first(x), "ceiling_pct")) for p, x in zip(pos, xs)])
+        for m in ORDER:
+            if m != "none":
+                line(a, m, [(p, value(get(m, x), "reused_pct")) for p, x in zip(pos, xs)])
+            line(b, m, [(p, value(get(m, x), "prefill_mean_ms", 1e-3)) for p, x in zip(pos, xs)])
+        a.set_ylabel("Prompt tokens reused (%)")
+        b.set_ylabel("Mean prefill time (s)")
+        for ax in (a, b):
+            ax.set_xticks(pos)
+            ax.set_xticklabels(["%g" % x for x in xs])
+            ax.set_xlabel(xlabel)
+        finish(fig, (a, b), name)
+
+    two_panels("fig_sharing", sorted({r["shared_pct"] for r in table if r["docs"] == MAIN_DOCS}),
+               lambda m, x: at(m, x, MAIN_DOCS), "Requests about shared documents (%)", False)
+    two_panels("fig_docs", sorted({r["docs"] for r in table if r["shared_pct"] == 100}),
+               lambda m, x: at(m, 100, x), "Number of shared documents", True)
+
+    speeds = sorted(float(r["mbps"]) for r in table if r["mode"] == "kvclient" and (r["shared_pct"], r["docs"]) == (MAIN_SHARED, MAIN_DOCS))
+    if len(speeds) >= 2:
+        fig, ax = plt.subplots(figsize=(4.4, 3.1))
+        pos = list(range(len(speeds)))
+        for m in ("none", "local"):   # no network: the same value everywhere
+            r = at(m, MAIN_SHARED, MAIN_DOCS)
+            if r:
+                ax.plot([pos[0], pos[-1]], [r["prefill_mean_ms"] / 1e3] * 2, color=COLOR[m], lw=1.5 if m == "none" else 2,
+                        ls="--" if m == "none" else "-", label=NAMES[m])
+        line(ax, "kvclient", [(p, at("kvclient", MAIN_SHARED, MAIN_DOCS, s)["prefill_mean_ms"] / 1e3) for p, s in zip(pos, speeds)])
+        ax.set_xticks(pos)
+        ax.set_xticklabels(["%g" % s for s in speeds])
+        ax.set_xlabel("Network bandwidth (Mbit/s)")
+        ax.set_ylabel("Mean prefill time (s)")
+        finish(fig, (ax,), "fig_network")
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    runs = load(sys.argv[1])
+    if not runs:
+        sys.exit("no result (*.csv) in %s" % sys.argv[1])
+    table = summarize(runs)
+    print_table(table, os.path.join(sys.argv[1], "summary.csv"))
+    try:
+        figures(table, sys.argv[1])
+    except ImportError:
+        print("matplotlib is missing, no figure drawn. Install it with: python3 -m pip install --user matplotlib")
+
+
+if __name__ == "__main__":
+    main()
