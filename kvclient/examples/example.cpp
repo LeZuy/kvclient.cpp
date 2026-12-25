@@ -60,9 +60,13 @@ int main(int argc, char ** argv) {
     int ngl = 99;
     // number of tokens to predict
     int n_predict = 32;
+    // number of CPU threads
+    int n_threads = 4;
+    // cluster file (empty: local cache only) and the index of this node in it
+    std::string cluster;
+    int self = 0;
 
     // parse command line arguments
-
     {
         int i = 1;
         for (; i < argc; i++) {
@@ -97,6 +101,14 @@ int main(int argc, char ** argv) {
                     print_usage(argc, argv);
                     return 1;
                 }
+            } else if (strcmp(argv[i], "-c") == 0 && i + 1 < argc) {
+                cache_path = argv[++i];
+            } else if (strcmp(argv[i], "-t") == 0 && i + 1 < argc) {
+                n_threads = atoi(argv[++i]);
+            } else if (strcmp(argv[i], "--cluster") == 0 && i + 1 < argc) {
+                cluster = argv[++i];
+            } else if (strcmp(argv[i], "--self") == 0 && i + 1 < argc) {
+                self = atoi(argv[++i]);
             } else {
                 // prompt starts here
                 break;
