@@ -1,0 +1,57 @@
+#pragma once
+
+#include <cstdint>
+#include <memory>
+#include <set>
+#include <string>
+#include <vector>
+
+struct kvc_peer {
+    std::string host;
+    std::string port;
+};
+
+struct kvc_grid {
+    uint32_t k1 = 1, k2 = 1, r = 1;
+    std::vector<kvc_peer> peers;
+
+    uint32_t row(uint32_t node) const { return node / k2 % k1; }
+    uint32_t col(uint32_t node) const { return node % k2; }
+
+    uint32_t map (const std::string & hash) const;     
+    std::vector<uint32_t> cell(uint32_t r, uint32_t c) const;
+
+    std::vector<uint32_t> replica_rows(const std::string & hash, uint64_t nonce, uint32_t own_row) const;
+};
+
+bool kvc_grid_load(const std::string & path, kvc_grid & grid, std::string * err = nullptr);
+
+class kvc_net_client {
+    
+    public:
+        kvc_net_client(kvc_grid grid, uint32_t self, int timeout_ms = 1000, int retry_ms = 30000);
+        ~kvc_net_client();
+        std::vector<uint32_t> exist(const std::vector<std::string> & hashes);
+        bool get(const std::string & hash, const std::string & path);
+
+        bool put(const std::string & hash, const std::string & path);
+        void emulate(double rtt_ms, double mbps) { sim_rtt_ms = rtt_ms; sim_mbps = mbps; }
+
+        const kvc_net_stats & stats() const { return st; }
+
+    private:
+        struct conn;
+        conn * connect_to(uint32_t node);
+        void   drop(uint32_t node);
+        std::vector<uint32_t> contact(const std::string & hash) const;
+
+        kvc_grid grid;
+        uint32_t self;
+        int      timeout_ms, retry_ms;
+        std::vector<std::unique_ptr<conn>> conns;
+        kvc_net_stats st;
+        double sim_rtt_ms = 0, sim_mbps = 0;
+        void pace(int64_t t0_us, int round_trips, uint64_t bytes) const;
+};
+
+int kvc_node_run(const kvc_grid & grid, uint32_t self, const std::string & dir, uint64_t cap_bytes, std::string * err = nullptr);

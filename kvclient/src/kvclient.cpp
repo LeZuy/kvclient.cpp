@@ -1,10 +1,14 @@
 #include "kvclient.h"
 #include "kvc_chunk.h"
+#include "kvc_net.h"
 #include "kvc_prefill.h"
 #include "kvc_seq_state.h"
 #include "kvc_seq_state_io.h"
 
+#include <cstdlib>
 #include <filesystem>
+#include <memory>
+#include <set>
 
 struct kvc_kv_state { 
     kvc_seq_state st; 
@@ -127,44 +131,69 @@ kvc_kv_state * kvc_kv_state_load(const char * path, const char * expect_profile)
 
 size_t kvc_kv_state_n_tokens(const kvc_kv_state * st) { return st ? st->tokens.size() : 0; }
 
-static std::filesystem::path chunk_path(const char * dir, const std::string & h) {
-    return std::filesystem::path(dir) / h.substr(0, 2) / (h + ".gguf");
-}
-
-int32_t kvc_kv_state_save_chunks(kvc_kv_state * st, const char * dir, const char * profile, const llama_token * tokens, size_t n_tokens) {
+// PUSH 
+static int32_t save_chunks(kvc_kv_state * st, const char * dir, const char * profile, const llama_token * tokens, size_t n_tokens,
+                           kvc_net_client * net, const std::set<std::string> * fetched) {
     if (!st || !dir || !profile || !tokens) return set_error("save_chunks: bad argument");
     if (n_tokens != st->st.cells.size())    return set_error("save_chunks: n_tokens must equal n_cells");
     if (!kvc_seq_state_sort_by_pos(st->st)) return set_error("save_chunks: positions are not 0..n-1");
 
     int32_t n_new = 0;
     for (const auto & id : kvc_hash_chain(tokens, (uint32_t) n_tokens, profile, HASH_SEED)) {
-        const auto path = chunk_path(dir, id.hash);
+        const std::filesystem::path path = kvc_store_path(dir, id.hash);
         std::error_code ec;
-        if (std::filesystem::exists(path, ec)) continue;
-        std::filesystem::create_directories(path.parent_path(), ec);
-        std::string err;
-        if (!kvc_chunk_save_gguf(path.string(), st->st, id, tokens, &err)) return set_error("save_chunks: " + err);
-        ++n_new;
+        if (!std::filesystem::exists(path, ec)) {
+            std::filesystem::create_directories(path.parent_path(), ec);
+            std::string err;
+            if (!kvc_chunk_save_gguf(path.string(), st->st, id, tokens, &err)) return set_error("save_chunks: " + err);
+            ++n_new;
+        }
+        if (net && !fetched->count(id.hash)) net->put(id.hash, path.string());
     }
     return n_new;
 }
 
-kvc_kv_state * kvc_kv_state_load_chunks(const char * dir, const char * profile, const llama_token * tokens, size_t n_tokens) {
+// FIND
+static kvc_kv_state * load_chunks(const char * dir, const char * profile, const llama_token * tokens, size_t n_tokens,
+                                  kvc_net_client * net, std::set<std::string> * fetched) {
     if (!dir || !profile || !tokens) { set_error("load_chunks: bad argument"); return nullptr; }
     auto * s = new kvc_kv_state;
     std::string h = HASH_SEED;
     for (uint32_t pos = 0; pos < n_tokens; ) {
         kvc_chunk_id best;
+        std::vector<kvc_chunk_id> remote; // candidates larger than the local one, in increasing size
         for (uint32_t l = 0; l < 31 && pos % (1u << l) == 0 && (size_t) pos + (1u << l) <= n_tokens; ++l) {
             const kvc_interval iv{ l, pos >> l };
-            const std::string  hl = kvc_hash_chunk(h, iv, profile, tokens);
+            kvc_chunk_id id{ iv, kvc_hash_chunk(h, iv, profile, tokens), h, profile };
             std::error_code ec;
-            if (std::filesystem::exists(chunk_path(dir, hl), ec)) best = { iv, hl, h, profile };
+            if (std::filesystem::exists(kvc_store_path(dir, id.hash), ec)) {
+                best = std::move(id);
+                remote.clear();
+            } else {
+                remote.push_back(std::move(id));
+            }
+        }
+        if (net && !remote.empty()) {
+            std::vector<std::string> hashes;
+            for (const auto & id : remote) hashes.push_back(id.hash);
+            const auto yes = net->exist(hashes);
+            for (size_t k = remote.size(); k-- > 0; ) {
+                // the stopping rule W_j (paper VI-C) belongs here: yes[k] is nu_j
+                if (yes[k] == 0 || !net->get(remote[k].hash, kvc_store_path(dir, remote[k].hash))) continue;
+                best = remote[k];
+                fetched->insert(best.hash);
+                break;
+            }
         }
         std::string err;
         if (best.hash.empty()) break;
-        if (!kvc_chunk_append_gguf(chunk_path(dir, best.hash).string(), s->st, best, tokens, &err)) {
+        const std::string path = kvc_store_path(dir, best.hash);
+        if (!kvc_chunk_append_gguf(path, s->st, best, tokens, &err)) {
             set_error("load_chunks: " + err);
+            fprintf(stderr, "[kvc] dropped bad chunk: %s\n", err.c_str());
+            std::error_code ec;
+            std::filesystem::remove(path, ec); // otherwise it would be found again next time
+            fetched ? (void) fetched->erase(best.hash) : (void) 0;
             break;
         }
         pos += best.iv.size();
@@ -174,15 +203,28 @@ kvc_kv_state * kvc_kv_state_load_chunks(const char * dir, const char * profile, 
     return s;
 }
 
+int32_t kvc_kv_state_save_chunks(kvc_kv_state * st, const char * dir, const char * profile, const llama_token * tokens, size_t n_tokens) {
+    return save_chunks(st, dir, profile, tokens, n_tokens, nullptr, nullptr);
+}
+
+kvc_kv_state * kvc_kv_state_load_chunks(const char * dir, const char * profile, const llama_token * tokens, size_t n_tokens) {
+    return load_chunks(dir, profile, tokens, n_tokens, nullptr, nullptr);
+}
+
 const llama_token * kvc_kv_state_tokens(const kvc_kv_state * st) {
     return st && !st->tokens.empty() ? st->tokens.data() : nullptr;
 }
 
-struct kvc_chunk_store { std::string dir, profile; };
+struct kvc_chunk_store {
+    std::string dir, profile;
+    std::unique_ptr<kvc_net_client> net;
+    std::set<std::string> fetched;
+};
 
 static int32_t chunk_restore(llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud) {
-    const auto * c = static_cast<const kvc_chunk_store *>(ud);
-    kvc_kv_state * st = kvc_kv_state_load_chunks(c->dir.c_str(), c->profile.c_str(), tokens, n_tokens);
+    auto * c = static_cast<kvc_chunk_store *>(ud);
+    c->fetched.clear();
+    kvc_kv_state * st = load_chunks(c->dir.c_str(), c->profile.c_str(), tokens, n_tokens, c->net.get(), &c->fetched);
     if (!st) {
         fprintf(stderr, "[kvc] load failed: %s\n", kvc_last_error());
         return -1;
@@ -196,12 +238,12 @@ static int32_t chunk_restore(llama_context * ctx, llama_seq_id seq, const llama_
 }
 
 static int32_t chunk_publish(llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud) {
-    const auto * c = static_cast<const kvc_chunk_store *>(ud);
+    auto * c = static_cast<kvc_chunk_store *>(ud);
     kvc_kv_state * st = kvc_state_export(ctx, seq);
     if (!st) {
         return -1;
     }
-    const int32_t n_new = kvc_kv_state_save_chunks(st, c->dir.c_str(), c->profile.c_str(), tokens, n_tokens);
+    const int32_t n_new = save_chunks(st, c->dir.c_str(), c->profile.c_str(), tokens, n_tokens, c->net.get(), &c->fetched);
     kvc_kv_state_free(st);
     if (n_new < 0) {
         fprintf(stderr, "[kvc] save failed: %s\n", kvc_last_error());
@@ -213,8 +255,31 @@ static int32_t chunk_publish(llama_context * ctx, llama_seq_id seq, const llama_
 kvc_chunk_store * kvc_chunk_store_init(const llama_model * model, const char * dir) {
     char profile[512];
     if (!dir || kvc_model_profile(model, profile, sizeof(profile)) < 0) return nullptr;
-    return new kvc_chunk_store{ dir, profile };
+    return new kvc_chunk_store{ dir, profile, nullptr, {} };
 }
+
+kvc_chunk_store * kvc_chunk_store_init_net(const llama_model * model, const char * dir, const char * cluster_file, uint32_t self) {
+    kvc_grid grid;
+    std::string err;
+    if (!cluster_file || !kvc_grid_load(cluster_file, grid, &err)) { set_error("init_net: " + err); return nullptr; }
+    if (self >= grid.peers.size()) { set_error("init_net: self is not in the cluster file"); return nullptr; }
+    kvc_chunk_store * s = kvc_chunk_store_init(model, dir);
+    if (!s) return nullptr;
+    s->net = std::make_unique<kvc_net_client>(grid, self);
+    const char * rtt = getenv("KVC_SIM_RTT_MS"), * mbps = getenv("KVC_SIM_MBPS");
+    s->net->emulate(rtt ? atof(rtt) : 0, mbps ? atof(mbps) : 0);
+    return s;
+}
+
+void kvc_chunk_store_print_stats(const kvc_chunk_store * store) {
+    if (!store || !store->net) return;
+    const auto & n = store->net->stats();
+    fprintf(stderr, "[kvc-net] exist %llu (yes %llu) %.1f ms | get %llu (fail %llu) %.2f MB %.1f ms | put %llu (dup %llu, fail %llu) %.2f MB %.1f ms\n",
+            (unsigned long long) n.n_exist, (unsigned long long) n.n_yes, n.t_exist_us / 1000.0,
+            (unsigned long long) n.n_get, (unsigned long long) n.n_get_fail, n.bytes_get / 1e6, n.t_get_us / 1000.0,
+            (unsigned long long) n.n_put, (unsigned long long) n.n_put_dup, (unsigned long long) n.n_put_fail, n.bytes_put / 1e6, n.t_put_us / 1000.0);
+}
+
 void kvc_chunk_store_free(kvc_chunk_store * store) { delete store; }
 
 kvc_params kvc_chunk_store_params(kvc_chunk_store * store) {
