@@ -1,0 +1,69 @@
+#!/bin/bash
+
+RANK=$SLURM_PROCID
+ME=${SLURMD_NODENAME:-$(hostname -s)}
+KEY=$(lscpu | sed -n 's/^Flags: *//p' | tr ' ' '\n' | sort | md5sum | cut -c1-8)
+BUILD=$BENCH_DIR/build-$KEY
+
+fail() { echo "$ME: $*" >&2; exit 1; }
+
+case $1 in
+info)
+    if [ -n "$IFACE" ]; then
+        DEV=$IFACE
+        ADDR=$(ip -4 -o addr show dev "$DEV" 2>/dev/null | awk '{ sub("/.*", "", $4); print $4; exit }')
+    else
+        for h in $HOSTS; do [ "$h" != "$ME" ] && OTHER=$h && break; done
+        PEER=$(getent ahostsv4 "$OTHER" | awk '{ print $1; exit }')
+        read -r DEV ADDR < <(ip -4 -o route get "$PEER" 2>/dev/null |
+            awk '{ for (i = 1; i < NF; i++) { if ($i == "dev") d = $(i + 1); if ($i == "src") s = $(i + 1) } print d, s }')
+    fi
+    case $ADDR in ""|127.*) fail "no usable network address (device '$DEV'); set IFACE in the slurm script";; esac
+    echo "$RANK $ME $ADDR $DEV $KEY $(lscpu | sed -n 's/^Model name: *//p' | head -1)"
+    ;;
+
+build)
+    rm -rf "$BUILD"
+    cmake -S "$BENCH_DIR" -B "$BUILD" -DCMAKE_BUILD_TYPE=Release &&
+        cmake --build "$BUILD" -j "${SLURM_CPUS_PER_TASK:-4}" --target kvc-bench kvc-node || fail "build failed"
+    ;;
+
+run)
+    NAME=$2; shift 2
+    BENCH=$(find "$BUILD" -type f -name kvc-bench | head -1)
+    NODE=$(find "$BUILD" -type f -name kvc-node | head -1)
+    [ -x "$BENCH" ] && [ -x "$NODE" ] || fail "no program in $BUILD"
+    MACHINES=$(wc -w <<< "$HOSTS")
+    DIR=$WORK/$NAME-$RANK           # local disk
+    mkdir -p "$DIR" || fail "cannot create $DIR"
+    FREE_GB=$(df -Pk "$DIR" | awk 'NR == 2 { print int($4 / 1048576) }')
+    [ "$FREE_GB" -ge 10 ] || echo "WARNING: $ME has only $FREE_GB GB free in $WORK, a run may need about 5 GB"
+
+    PIDS=()
+    cleanup() { trap '' INT TERM; kill "${PIDS[@]}" 2>/dev/null; wait 2>/dev/null; rm -rf "${DIR:?}"; rmdir "$WORK" 2>/dev/null; }
+    trap cleanup EXIT
+    trap 'exit 1' INT TERM
+
+    for ((i = RANK; i < USERS; i += MACHINES)); do
+        "$NODE" --cluster "$CLUSTER" --self "$i" --dir "$DIR/node$i" --cap-gb 5 >> "$LOGS/$NAME.nodes-$ME.log" 2>&1 &
+        PIDS+=($!)
+    done
+    ADDR=$(awk -v n="$RANK" '$1 != "grid" { if (k++ == n) print $1 }' "$CLUSTER")
+    k=0
+    for ((i = RANK; i < USERS; i += MACHINES)); do
+        for ((t = 0; t < 50; t++)); do
+            (exec 3<> "/dev/tcp/$ADDR/$((PORT + i))") 2>/dev/null && break
+            sleep 0.2
+        done
+        [ $t -lt 50 ] && kill -0 "${PIDS[$k]}" 2>/dev/null || fail "node $i did not start on $ADDR:$((PORT + i)), see $LOGS/$NAME.nodes-$ME.log"
+        k=$((k + 1))
+    done
+
+    COORD=$(awk '$1 != "grid" { print $1; exit }' "$CLUSTER"):$((PORT + USERS))
+    "$BENCH" --rank "$RANK" --ranks "$MACHINES" --coord "$COORD" --token "kvc-$JOB-$NAME" \
+        --cluster "$CLUSTER" --work "$DIR/clients" "$@" 2> "$LOGS/$NAME.bench-$ME.err" &
+    PIDS+=($!)
+    wait $! || { tail -n 3 "$LOGS/$NAME.bench-$ME.err" >&2; fail "kvc-bench failed, see $LOGS/$NAME.bench-$ME.err"; }
+    ;;
+*)  fail "unknown command: $1";;
+esac
