@@ -25,6 +25,8 @@ extern "C" {
 
     typedef struct kvc_chunk_store kvc_chunk_store;
     KVC_API kvc_chunk_store * kvc_chunk_store_init  (const struct llama_model * model, const char * dir);
+    KVC_API kvc_chunk_store * kvc_chunk_store_init_net(const struct llama_model * model, const char * dir, const char * cluster_file, uint32_t self);
+    KVC_API void kvc_chunk_store_print_stats(const kvc_chunk_store * store);
     KVC_API void kvc_chunk_store_free  (kvc_chunk_store * store);
     KVC_API kvc_params kvc_chunk_store_params(kvc_chunk_store * store);
 

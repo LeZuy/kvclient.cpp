@@ -19,7 +19,7 @@ static void batch_set_tokens(llama_batch_ext * batch, const llama_token * tokens
 
 static void print_usage(int, char ** argv) {
     printf("\nexample usage:\n");
-    printf("\n    %s -m model.gguf [-n n_predict] [-ngl n_gpu_layers] [prompt]\n", argv[0]);
+    printf("\n    %s -m model.gguf [-n n_predict] [-ngl n_gpu_layers] [-t n_threads] [-c cache_dir] [--cluster file --self index] [prompt]\n", argv[0]);
     printf("\n");
 }
 
@@ -55,7 +55,7 @@ int main(int argc, char ** argv) {
     // path to the cache gguf file
     std::string cache_path = "./cache/";
     // prompt to generate text from
-    std::string prompt = "A blockchain is a shared, decentralized digital ledger that records transactions in timestamped blocks linked together by cryptographic hashes, letting a peer-to-peer network agree on records without a central authority. What can be an application of blockchain in AI?";
+    std::string prompt = "What is blockchain?";
     // number of layers to offload to the GPU
     int ngl = 99;
     // number of tokens to predict
@@ -166,6 +166,8 @@ int main(int argc, char ** argv) {
     ctx_params.n_batch = n_prompt;
     // enable performance counters
     ctx_params.no_perf = false;
+    ctx_params.n_threads       = n_threads;
+    ctx_params.n_threads_batch = n_threads;
 
     llama_context * ctx = llama_init_from_model(model, ctx_params);
 
@@ -202,9 +204,18 @@ int main(int argc, char ** argv) {
     //     kvcparams.user_data = & cache_path;
     // }
 
-    kvc_chunk_store * store = kvc_chunk_store_init(model, cache_path.c_str());
-
-    kvc_params kvcparams = kvc_chunk_store_params(store);
+    // three modes to compare: -c "" (no cache), -c dir (LOCAL), -c dir --cluster file --self i (KVClient)
+    kvc_chunk_store * store = nullptr;
+    kvc_params kvcparams = kvc_default_params();
+    if (!cache_path.empty()) {
+        store = cluster.empty() ? kvc_chunk_store_init(model, cache_path.c_str())
+                                : kvc_chunk_store_init_net(model, cache_path.c_str(), cluster.c_str(), (uint32_t) self);
+        if (!store) {
+            fprintf(stderr, "%s: error: %s\n", __func__, kvc_last_error());
+            return 1;
+        }
+        kvcparams = kvc_chunk_store_params(store);
+    }
 
     kvc_context * kvc = kvc_init(ctx, kvcparams);
     if (kvc == NULL) {
@@ -321,6 +332,9 @@ int main(int argc, char ** argv) {
 
     llama_batch_ext_free(batch);
     llama_sampler_free(smpl);
+    kvc_chunk_store_print_stats(store);
+    kvc_free(kvc);
+    kvc_chunk_store_free(store);
     llama_free(ctx);
     llama_model_free(model);
 
