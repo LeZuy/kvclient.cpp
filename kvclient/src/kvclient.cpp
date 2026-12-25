@@ -271,6 +271,12 @@ kvc_chunk_store * kvc_chunk_store_init_net(const llama_model * model, const char
     return s;
 }
 
+kvc_store_stats kvc_chunk_store_get_stats(const kvc_chunk_store * store) {
+    if (!store || !store->net) return {};
+    const auto & n = store->net->stats();
+    return { n.bytes_get, n.bytes_put, n.n_exist, n.n_get, n.n_get_fail, n.n_put_fail };
+}
+
 void kvc_chunk_store_print_stats(const kvc_chunk_store * store) {
     if (!store || !store->net) return;
     const auto & n = store->net->stats();
