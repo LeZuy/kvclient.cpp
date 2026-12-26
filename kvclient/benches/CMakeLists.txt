@@ -10,16 +10,16 @@ add_subdirectory("${KVCLIENT_DIR}" kvclient)
 # the library must contain the network layer
 get_target_property(KVCLIENT_SOURCES kvclient SOURCES)
 
-if(NOT "${KVCLIENT_SOURCES}" MATCHES "kvc_network")
+if(NOT "${KVCLIENT_SOURCES}" MATCHES "kvc-network")
     message(FATAL_ERROR "add src/kvc_network.cpp to the kvclient library in kvclient/CMakeLists.txt")
 endif()
 
 if(NOT TARGET kvc-node)
-    add_executable(kvc-node "${KVCLIENT_DIR}/kvc_node.cpp")
+    add_executable(kvc-node "${KVCLIENT_DIR}/kvc-node.cpp")
     target_link_libraries(kvc-node PRIVATE kvclient)
 endif()
 
-add_executable(${TARGET} bench_multi.cpp)
+add_executable(${TARGET} bench-multi.cpp)
 
 target_include_directories(${TARGET} PRIVATE "${KVCLIENT_DIR}/src")
 

@@ -17,7 +17,7 @@
 #    define KVC_API
 #endif
 
-#include "kvc_prefill.h"
+#include "kvc-prefill.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -74,9 +74,9 @@ extern "C" {
 
     KVC_API kvc_kv_state * kvc_kv_state_load_chunks (const char * dir, const char * profile, const llama_token * tokens, size_t n_tokens);
 
-    KVC_API static int32_t chunk_restore(llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud);
+    KVC_API static int32_t chunk_restore(struct llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud);
 
-    KVC_API static int32_t chunk_publish(llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud);
+    KVC_API static int32_t chunk_publish(struct llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud);
     
     KVC_API size_t kvc_kv_state_n_tokens (const kvc_kv_state * st);
 

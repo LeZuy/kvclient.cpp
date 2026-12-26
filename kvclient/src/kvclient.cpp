@@ -1,9 +1,9 @@
 #include "kvclient.h"
-#include "kvc_chunk.h"
-#include "kvc_network.h"
-#include "kvc_prefill.h"
-#include "kvc_seq_state.h"
-#include "kvc_seq_state_io.h"
+#include "kvc-chunk.h"
+#include "kvc-network.h"
+#include "kvc-prefill.h"
+#include "kvc-seq-state.h"
+#include "kvc-seq-state-io.h"
 
 #include <cstdlib>
 #include <filesystem>
@@ -27,7 +27,7 @@ namespace {
     }   
 } // namespace
 
-kvc_kv_state * kvc_state_export (llama_context * ctx, llama_seq_id seq_id) {
+kvc_kv_state * kvc_state_export (struct llama_context * ctx, llama_seq_id seq_id) {
     if (!ctx) return nullptr;
 
     auto * s = new kvc_kv_state;
@@ -221,7 +221,7 @@ struct kvc_chunk_store {
     std::set<std::string> fetched;
 };
 
-static int32_t chunk_restore(llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud) {
+static int32_t chunk_restore(struct llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud) {
     auto * c = static_cast<kvc_chunk_store *>(ud);
     c->fetched.clear();
     kvc_kv_state * st = load_chunks(c->dir.c_str(), c->profile.c_str(), tokens, n_tokens, c->net.get(), &c->fetched);
@@ -237,7 +237,7 @@ static int32_t chunk_restore(llama_context * ctx, llama_seq_id seq, const llama_
     return m;
 }
 
-static int32_t chunk_publish(llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud) {
+static int32_t chunk_publish(struct llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud) {
     auto * c = static_cast<kvc_chunk_store *>(ud);
     kvc_kv_state * st = kvc_state_export(ctx, seq);
     if (!st) {
