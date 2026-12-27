@@ -96,7 +96,7 @@ private:
 
     static void setup(int fd) {
         const int one = 1;
-        const timeval off = { 0, 0 }; // a turn may take minutes
+        const timeval off = { 0, 0 };
         setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &off, sizeof(off));
         setsockopt(fd, SOL_SOCKET, SO_KEEPALIVE, &one, sizeof(one));
         setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one));

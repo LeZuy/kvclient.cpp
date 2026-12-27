@@ -27,10 +27,11 @@ struct request {
     int user = 0, doc = 0, shared = 0, p_shared = 0, n_docs = 0;
     std::string prompt;
     tokens_t tokens;
-    int32_t n_ceiling = 0;
+    int32_t n_ceiling = 0; 
 };
 
 //  input
+
 static request parse_line(const std::string & s) {
     request r;
     size_t p = 0;
@@ -117,7 +118,7 @@ static std::vector<request> load_requests(const std::string & path, const llama_
     return out;
 }
 
-// local
+//  local
 
 struct local_cache {
     std::string dir;
@@ -143,7 +144,7 @@ static int32_t local_restore(llama_context * ctx, llama_seq_id seq, const llama_
     }
     kvc_state_import(ctx, seq, st);
     kvc_kv_state_free(st);
-    return m; // kvc-prefill removes cells after m
+    return m; // kvc_prefill removes cells after m
 }
 
 static int32_t local_publish(llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud) {
@@ -162,7 +163,6 @@ static int32_t local_publish(llama_context * ctx, llama_seq_id seq, const llama_
     return 0;
 }
 
-// one user one mode 
 
 struct user_cache {
     local_cache       local;
@@ -199,7 +199,7 @@ static llama_token argmax_token(llama_context * ctx, int32_t n_vocab) {
 
 struct options {
     std::string model = "./models/qwen2.5-3b-f16.gguf", workload, out, work, cluster, modes = "none,local,kvclient";
-    std::string probe, label = "-", relay, coord = "127.0.0.1:20999", token = "kvc-bench";
+    std::string probe, label = "-", relay, net_log, coord = "127.0.0.1:20999", token = "kvc-bench";
     int threads = 4, ngl = 99, rank = 0, ranks = 1;
     size_t limit = SIZE_MAX;
 };
@@ -222,6 +222,46 @@ static std::string field(const std::string & csv_line, int k) {
     while (k-- > 0) p = csv_line.find(',', p) + 1;
     return csv_line.substr(p, csv_line.find(',', p) - p);
 }
+
+//  log 
+
+struct net_log {
+    FILE * f = nullptr;
+    std::vector<kvc_net_event> events;
+    std::vector<kvc_grid> views;   
+    const options & opt;
+
+    explicit net_log(const options & opt) : opt(opt) {
+        if (opt.net_log.empty()) return;
+        f = fopen(opt.net_log.c_str(), "w");
+        if (!f) throw std::runtime_error("cannot write " + opt.net_log);
+        fprintf(f, "req,call,start,user,op,node,from,to,path,via,chunk,bytes,ms,result\n");
+        kvc_net_client::trace = [this](const kvc_net_event & e) { events.push_back(e); };
+    }
+    ~net_log() { kvc_net_client::trace = nullptr; if (f) fclose(f); }
+    net_log(const net_log &) = delete;
+    net_log & operator=(const net_log &) = delete;
+
+    void write(size_t req) {
+        for (const auto & e : events) {
+            if (e.self >= views.size()) views.resize(e.self + 1);
+            kvc_grid & g = views[e.self];
+            if (g.peers.empty()) kvc_grid_load(cluster_file(opt, (int) e.self), g);
+
+            const std::string & own = g.peers[e.self].host, & dialed = g.peers[e.node].host;
+            const bool same = e.node % opt.ranks == e.self % opt.ranks, relayed = same && dialed != own;
+            const time_t sec = (time_t) (e.t_start_us / 1000000);
+            char t[32];
+            strftime(t, sizeof(t), "%Y-%m-%dT%H:%M:%S", localtime(&sec));
+            fprintf(f, "%zu,%llu,%s.%06d,%u,%s,%u,%s,%s,%s,%s,%.16s,%llu,%.3f,%s\n", req, (unsigned long long) e.call, t, (int) (e.t_start_us % 1000000),
+                    e.self, e.op, e.node, own.c_str(), same ? own.c_str() : dialed.c_str(),
+                    relayed ? "relay" : same ? "loopback" : "network", relayed ? dialed.c_str() : "",
+                    e.hash.c_str(), (unsigned long long) e.bytes, e.t_us / 1e3, e.result);
+        }
+        events.clear();
+        if (f) fflush(f);
+    }
+};
 
 // one request -> one CSV line
 static std::string run_request(llama_context * ctx, const options & opt, const std::string & mode, user_cache & u, const request & r, size_t i) {
@@ -258,7 +298,7 @@ static std::string run_request(llama_context * ctx, const options & opt, const s
 static const char * CSV_HEADER = "mode,p_shared,n_docs,mbps,rtt_ms,threads,req,user,doc,shared,n_tokens,n_ceiling,n_restored,n_computed,"
                                  "t_restore_ms,t_compute_ms,t_prefill_ms,t_publish_ms,mb_get,mb_put,n_get,n_net_fail,first_token,machine\n";
 
-static void run_mode(llama_context * ctx, const options & opt, coord & co, const std::string & mode, const std::vector<request> & reqs, FILE * csv) {
+static void run_mode(llama_context * ctx, const options & opt, coord & co, const std::string & mode, const std::vector<request> & reqs, FILE * csv, net_log & log) {
     const fs::path root = fs::path(opt.work) / mode;
     if (fs::exists(root)) throw std::runtime_error(root.string() + " already exists: every run must start with empty caches");
 
@@ -267,7 +307,9 @@ static void run_mode(llama_context * ctx, const options & opt, coord & co, const
         const int user = reqs[i].user;
         if ((size_t) user >= users.size()) users.resize(user + 1);
         if (!users[user]) users[user] = std::make_unique<user_cache>(ctx, mode, (root / ("user" + std::to_string(user))).string(), cluster_file(opt, user), user);
-        return run_request(ctx, opt, mode, *users[user], reqs[i], i);
+        const std::string line = run_request(ctx, opt, mode, *users[user], reqs[i], i);
+        log.write(i);
+        return line;
     };
     auto mine = [&](size_t i) { return reqs[i].user % co.ranks == co.rank; };
 
@@ -295,7 +337,7 @@ static void run_mode(llama_context * ctx, const options & opt, coord & co, const
     fs::remove_all(root, ec); 
 }
 
-// network 
+//  network stats
 
 static double percentile(std::vector<double> v, double p) {
     std::sort(v.begin(), v.end());
@@ -304,15 +346,9 @@ static double percentile(std::vector<double> v, double p) {
     return i + 1 == v.size() ? v[i] : v[i] + (v[i + 1] - v[i]) * (x - i);
 }
 
-// The network in kvclient: 
-// EXIST for  round trip
-// PUT and GET of one 512-token chunk of Qwen2.5-3B for throughput (hence disk and protocol included). 
-// One machine measures at a time.
-// Every pair is visited once per round, so its samples are spread over the whole measurement and not over one instant.
-// Lines are appended to the file: an earlier measurement is never lost.
 static void run_probe(const options & opt, coord & co) {
     static const size_t BYTES = 19 << 20;
-    static const int    ROUNDS = 10, N_RTT = 50, N_COPY = 3; // per pair: 500 round trips, 30 PUT, 30 GET
+    static const int    ROUNDS = 10, N_RTT = 50, N_COPY = 3;
     kvc_grid grid;
     std::string err;
     if (!kvc_grid_load(cluster_file(opt, co.rank), grid, &err)) throw std::runtime_error(err);
@@ -331,7 +367,7 @@ static void run_probe(const options & opt, coord & co) {
         std::ofstream(src, std::ios::binary) << data;
     }
     auto timed = [](auto && f) { const int64_t t = ggml_time_us(); f(); return (double) (ggml_time_us() - t); };
-    auto name  = [&](int to, int k) { 
+    auto name  = [&](int to, int k) { // a hash that belongs to the target node
         char b[65];
         snprintf(b, sizeof(b), "%016llx%048d", (unsigned long long) node_of(to), co.rank * 1000 + k);
         return std::string(b);
@@ -349,9 +385,9 @@ static void run_probe(const options & opt, coord & co) {
             for (int to = 0; from == co.rank && to < targets; ++to) {
                 samples & s = mine[to];
                 bool ok = true;
-                net.exist({ name(to, 0) }); // opens  connection
+                net.exist({ name(to, 0) }); // opens the connection
                 for (int k = 0; k < N_RTT; ++k) s.rtt.push_back(timed([&] { net.exist({ name(to, 0) }); }) / 1e3);
-                for (int k = round * N_COPY; k < (round + 1) * N_COPY; ++k) { // new hashes: a node does not take same chunk twice
+                for (int k = round * N_COPY; k < (round + 1) * N_COPY; ++k) { 
                     s.put.push_back(BYTES * 8.0 / timed([&] { ok = net.put(name(to, k), src) && ok; }));
                     s.get.push_back(BYTES * 8.0 / timed([&] { ok = net.get(name(to, k), dst) && ok; }));
                 }
@@ -401,6 +437,7 @@ static void run_probe(const options & opt, coord & co) {
 static int usage(const char * prog) {
     fprintf(stderr, "usage: %s --workload file.jsonl --out file.csv --work <empty local dir> [-m model.gguf] [-t threads] [-ngl n]\n"
                     "          [--modes none,local,kvclient[,local-dyadic]] [--cluster file] [--limit n_requests]\n"
+                    "          [--net-log file.csv: one line per EXIST, GET and PUT exchange of the kvclient mode]\n"
                     "       several machines: add --rank r --ranks M --coord host:port [--token word] on each of them\n"
                     "       %s --probe file.csv --cluster file --work dir [--label before] [--rank ...]: only measures the network, appends\n"
                     "       %s --relay host:port=host:port[,...]: forwards TCP connections, until killed\n"
@@ -424,6 +461,7 @@ int main(int argc, char ** argv) {
         else if (a == "--cluster")  opt.cluster  = v;
         else if (a == "--modes")    opt.modes    = v;
         else if (a == "--probe")    opt.probe    = v;
+        else if (a == "--net-log")  opt.net_log  = v;
         else if (a == "--relay")    opt.relay    = v;
         else if (a == "--label")    opt.label    = v;
         else if (a == "--rank")     opt.rank     = atoi(v);
@@ -473,7 +511,7 @@ int main(int argc, char ** argv) {
 
     int rc = 0;
     llama_context * ctx = nullptr;
-    const std::string part = opt.out + ".part"; // renamed when complete
+    const std::string part = opt.out + ".part"; 
     FILE * csv = nullptr;
     try {
         const auto reqs = load_requests(opt.workload, llama_model_get_vocab(model), opt.limit);
@@ -494,11 +532,12 @@ int main(int argc, char ** argv) {
             fputs(CSV_HEADER, csv);
         }
 
-        { // warm-up
+        { 
             user_cache warm(ctx, "none", "", "", 0);
             kvc_prefill(warm.kvc, 0, reqs[0].tokens.data(), (int32_t) reqs[0].tokens.size(), nullptr);
         }
-        for (const auto & m : modes) run_mode(ctx, opt, co, m, reqs, csv);
+        net_log log(opt);
+        for (const auto & m : modes) run_mode(ctx, opt, co, m, reqs, csv, log);
 
         if (csv) {
             const bool ok = fclose(csv) == 0;

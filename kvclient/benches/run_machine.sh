@@ -6,7 +6,7 @@
 
 RANK=$SLURM_PROCID
 ME=${SLURMD_NODENAME:-$(hostname -s)}
-# The build uses -march=native: a binary only suits machines whose CPU has the same instructions.
+# a build only suits cpu with same instructions
 KEY=$(lscpu | sed -n 's/^Flags: *//p' | tr ' ' '\n' | sort | md5sum | cut -c1-8)
 BUILD=$BENCH_DIR/build-$KEY
 
@@ -28,7 +28,7 @@ info)
     ;;
 
 build)
-    rm -rf "$BUILD"
+    # rm -rf "$BUILD"
     cmake -S "$BENCH_DIR" -B "$BUILD" -DCMAKE_BUILD_TYPE=Release &&
         cmake --build "$BUILD" -j "${SLURM_CPUS_PER_TASK:-4}" --target kvc-bench kvc-node || fail "build failed"
     ;;
@@ -39,7 +39,7 @@ run)
     NODE=$(find "$BUILD" -type f -name kvc-node | head -1)
     [ -x "$BENCH" ] && [ -x "$NODE" ] || fail "no program in $BUILD"
     MACHINES=$(wc -w <<< "$HOSTS")
-    DIR=$WORK/$NAME-$RANK           # local disk
+    DIR=$WORK/$NAME-$RANK       
     mkdir -p "$DIR" || fail "cannot create $DIR"
     FREE_GB=$(df -Pk "$DIR" | awk 'NR == 2 { print int($4 / 1048576) }')
     [ "$FREE_GB" -ge 10 ] || echo "WARNING: $ME has only $FREE_GB GB free in $WORK, a run may need about 5 GB"
@@ -87,6 +87,7 @@ run)
     fi
 
     COORD=$(awk '$1 != "grid" { print $1; exit }' "$CLUSTER"):$((PORT + USERS))
+    [ "$NET_LOG" = 1 ] && [[ $NAME != probe* ]] && set -- "$@" --net-log "$LOGS/$NAME.net-$ME.csv"
     "$BENCH" --rank "$RANK" --ranks "$MACHINES" --coord "$COORD" --token "kvc-$JOB-$NAME" \
         --cluster "$VIEW" --work "$DIR/clients" "$@" 2> "$LOGS/$NAME.bench-$ME.err" &
     PIDS+=($!)

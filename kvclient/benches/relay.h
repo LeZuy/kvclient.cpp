@@ -47,9 +47,9 @@ namespace relay {
         shutdown(to->fd, SHUT_WR);
     }
 
-    // spec: host:port=target_host:target_port[,...]
+    // spec: host:port=target_host:target_port[,...] 
     inline void run(const std::string & spec) {
-        auto address = [](const std::string & s) { //  keep addrinfo 
+        auto address = [](const std::string & s) { // keep addrinfo
             const size_t c = s.rfind(':');
             addrinfo hints = {}, * res = nullptr;
             hints.ai_family   = AF_INET;
@@ -77,7 +77,7 @@ namespace relay {
                     auto a = std::make_shared<socket_t>(accept4(ls, nullptr, nullptr, SOCK_CLOEXEC));
                     if (a->fd < 0) { usleep(50000); continue; }
                     auto b = std::make_shared<socket_t>(socket(AF_INET, SOCK_STREAM | SOCK_CLOEXEC, 0));
-                    if (connect(b->fd, to->ai_addr, to->ai_addrlen) != 0) continue; // closes a: dead node
+                    if (connect(b->fd, to->ai_addr, to->ai_addrlen) != 0) continue; // dead node
                     setsockopt(a->fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one));
                     setsockopt(b->fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one));
                     std::thread(pump, a, b).detach();
