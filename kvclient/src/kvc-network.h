@@ -5,6 +5,7 @@
 #include <set>
 #include <string>
 #include <vector>
+#include <functional>
 
 struct kvc_peer {
     std::string host;
@@ -36,6 +37,17 @@ struct kvc_net_stats {
     int64_t  t_exist_us = 0, t_get_us = 0, t_put_us = 0;
 };
 
+struct kvc_net_event {
+    const char * op;           // exist, get, put
+    const char * result;
+    uint32_t     self, node; 
+    uint64_t     call;        
+    std::string  hash;
+    uint64_t     bytes; 
+    int64_t      t_start_us; 
+    int64_t      t_us; 
+};
+
 class kvc_net_client {
     
     public:
@@ -48,6 +60,8 @@ class kvc_net_client {
         void emulate(double rtt_ms, double mbps) { sim_rtt_ms = rtt_ms; sim_mbps = mbps; }
 
         const kvc_net_stats & stats() const { return st; }
+        
+        static std::function<void(const kvc_net_event &)> trace;
 
     private:
         struct conn;
@@ -61,7 +75,11 @@ class kvc_net_client {
         std::vector<std::unique_ptr<conn>> conns;
         kvc_net_stats st;
         double sim_rtt_ms = 0, sim_mbps = 0;
-        void pace(int64_t t0_us, int round_trips, uint64_t bytes) const;
+        int64_t pace(int64_t t0_us, int round_trips, uint64_t bytes) const;
+
+        std::vector<kvc_net_event> events; 
+        void record(const char * op, const char * result, uint32_t node, const std::string & hash, uint64_t bytes, int64_t t0_us);
+        void flush_events(int64_t slept_us);
 };
 
 int kvc_node_run(const kvc_grid & grid, uint32_t self, const std::string & dir, uint64_t cap_bytes, std::string * err = nullptr);

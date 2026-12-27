@@ -31,23 +31,23 @@ namespace fs = std::filesystem;
 namespace {
 
     constexpr size_t   HASH_BYTES = 32;
-    constexpr size_t   REQ_BYTES  = 56;
-    constexpr size_t   REP_BYTES  = 12;
-    constexpr uint32_t MAGIC      = 0x3143564b;
+    constexpr size_t   REQ_BYTES  = 56; 
+    constexpr size_t   REP_BYTES  = 12; 
+    constexpr uint32_t MAGIC      = 0x3143564b; // "KVC1"
     constexpr size_t   IO_BUF     = 1 << 20;
 
     enum op_t : uint32_t {
         OP_EXIST = 1,
         OP_GET   = 2,
-        OP_PUT   = 3, // from a publisher: store, advertise, replicate if repeated
-        OP_REPL  = 4, // from a contact node: store only
-        OP_ADV   = 5, // from a contact node: hash was published in this column
+        OP_PUT   = 3, // from publisher: store, advertise, replicate if repeated
+        OP_REPL  = 4, // from contact node: store only
+        OP_ADV   = 5, // from contact node: hash was published in this column
     };
 
     enum status_t : uint32_t {
-        ST_NO   = 0, // not here -> refused
-        ST_YES  = 1, // here -> stored
-        ST_SEND = 2, // PUT, REPL -> send the payload now
+        ST_NO   = 0, // not here / refused
+        ST_YES  = 1, // here / stored
+        ST_SEND = 2, // PUT, REPL: send the payload now
     };
 
     int64_t now_us() {
@@ -57,7 +57,7 @@ namespace {
 
     bool set_err(std::string * err, const std::string & msg) { if (err) *err = msg; return false; }
 
-    //  little-endian 
+    // little-endian
     void     put_u32(uint8_t * p, uint32_t v) { for (int i = 0; i < 4; ++i) p[i] = (uint8_t) (v >> 8 * i); }
     void     put_u64(uint8_t * p, uint64_t v) { for (int i = 0; i < 8; ++i) p[i] = (uint8_t) (v >> 8 * i); }
     uint32_t get_u32(const uint8_t * p) { uint32_t v = 0; for (int i = 0; i < 4; ++i) v |= (uint32_t) p[i] << 8 * i; return v; }
@@ -157,6 +157,7 @@ namespace {
         while (len > 0) {
             const size_t k = (size_t) std::min<uint64_t>(len, buf.size());
             if (!recv_all(fd, buf.data(), k)) { sock_ok = false; break; }
+            // after a disk error keep draining, so that the connection stays usable
             if (file_ok && fwrite(buf.data(), 1, k, f) != k) file_ok = false;
             len -= k;
         }
@@ -191,6 +192,7 @@ namespace {
                 fcntl(fd, F_SETFL, fl);
                 const int one = 1;
                 setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one));
+                // limits silence, not the whole transfer: a large chunk may take longer than timeout_ms
                 const timeval tv = { timeout_ms / 1000, (timeout_ms % 1000) * 1000 };
                 setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, sizeof(tv));
                 setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, &tv, sizeof(tv));
@@ -221,7 +223,7 @@ namespace {
 
 } // namespace
 
-// rda grid
+// ---- grid ----
 
 uint32_t kvc_grid::map(const std::string & hash) const {
     return (uint32_t) (std::stoull(hash.substr(0, 16), nullptr, 16) % k2);
@@ -278,7 +280,7 @@ std::string kvc_tmp_path(const std::string & path) {
     return path + "." + std::to_string(id) + "." + std::to_string(n++) + ".tmp";
 }
 
-// client 
+// ---- client ----
 
 struct kvc_net_client::conn {
     int     fd         = -1;
@@ -309,11 +311,35 @@ void kvc_net_client::drop(uint32_t node) {
     c->down_until = now_us() + (int64_t) retry_ms * 1000;
 }
 
-void kvc_net_client::pace(int64_t t0_us, int round_trips, uint64_t bytes) const {
+int64_t kvc_net_client::pace(int64_t t0_us, int round_trips, uint64_t bytes) const {
     double us = sim_rtt_ms * 1000 * round_trips;
     if (sim_mbps > 0) us += bytes * 8.0 / sim_mbps;
     const int64_t left = t0_us + (int64_t) us - now_us();
-    if (left > 0) std::this_thread::sleep_for(std::chrono::microseconds(left));
+    if (left <= 0) return 0;
+    std::this_thread::sleep_for(std::chrono::microseconds(left));
+    return left;
+}
+
+std::function<void(const kvc_net_event &)> kvc_net_client::trace;
+
+void kvc_net_client::record(const char * op, const char * result, uint32_t node, const std::string & hash, uint64_t bytes, int64_t t0_us) {
+    if (!trace) return;
+    using namespace std::chrono;
+    const int64_t t_us = now_us() - t0_us;
+    const int64_t wall = duration_cast<microseconds>(system_clock::now().time_since_epoch()).count();
+    events.push_back({ op, result, self, node, 0, hash, bytes, wall - t_us, t_us });
+}
+
+void kvc_net_client::flush_events(int64_t slept_us) {
+    if (events.empty()) return;
+    static uint64_t n_call = 0;
+    ++n_call;
+    for (auto & e : events) {
+        e.call  = n_call;
+        e.t_us += slept_us; // emulated network
+        trace(e);
+    }
+    events.clear();
 }
 
 std::vector<uint32_t> kvc_net_client::contact(const std::string & hash) const {
@@ -324,27 +350,32 @@ std::vector<uint32_t> kvc_net_client::exist(const std::vector<std::string> & has
     const int64_t t0 = now_us();
     std::vector<uint32_t> yes(hashes.size(), 0);
 
-    // send every probe first, then collect: one round trip for the whole batch
-    std::vector<std::vector<size_t>> sent(grid.peers.size());
+    struct probe { size_t i; int64_t t0; };
+    std::vector<std::vector<probe>> sent(grid.peers.size());
     for (size_t i = 0; i < hashes.size(); ++i) {
         for (uint32_t node : contact(hashes[i])) {
+            const int64_t t1 = now_us();
             conn * c = connect_to(node);
-            if (!c) continue;
-            if (!send_req(c->fd, OP_EXIST, hashes[i])) { drop(node); continue; }
-            sent[node].push_back(i);
+            if (!c || !send_req(c->fd, OP_EXIST, hashes[i])) {
+                if (c) drop(node);
+                record("EXIST", "fail", node, hashes[i], 0, t1);
+                continue;
+            }
+            sent[node].push_back({ i, t1 });
             ++st.n_exist;
         }
     }
     for (uint32_t node = 0; node < sent.size(); ++node) {
-        for (size_t i : sent[node]) {
+        for (const auto & [i, t1] : sent[node]) {
             uint32_t s = 0;
             uint64_t len = 0;
-            if (conns[node]->fd < 0) break;
-            if (!recv_rep(conns[node]->fd, s, len)) { drop(node); break; }
-            if (s == ST_YES) { ++yes[i]; ++st.n_yes; }
+            const bool ok = conns[node]->fd >= 0 && recv_rep(conns[node]->fd, s, len);
+            if (!ok && conns[node]->fd >= 0) drop(node);
+            if (ok && s == ST_YES) { ++yes[i]; ++st.n_yes; }
+            record("EXIST", !ok ? "fail" : s == ST_YES ? "yes" : "no", node, hashes[i], 0, t1);
         }
     }
-    pace(t0, 1, 0);
+    flush_events(pace(t0, 1, 0));
     st.t_exist_us += now_us() - t0;
     return yes;
 }
@@ -353,20 +384,25 @@ bool kvc_net_client::get(const std::string & hash, const std::string & path) {
     const int64_t t0 = now_us();
     bool ok = false;
     for (uint32_t node : contact(hash)) {
+        const int64_t t1 = now_us();
         conn * c = connect_to(node);
-        if (!c) continue;
         uint32_t s = 0;
         uint64_t len = 0;
-        if (!send_req(c->fd, OP_GET, hash) || !recv_rep(c->fd, s, len)) { drop(node); continue; }
-        if (s != ST_YES) continue;
+        if (!c || !send_req(c->fd, OP_GET, hash) || !recv_rep(c->fd, s, len)) {
+            if (c) drop(node);
+            record("GET", "fail", node, hash, 0, t1);
+            continue;
+        }
+        if (s != ST_YES) { record("GET", "no", node, hash, 0, t1); continue; }
         bool sock_ok = true;
         ok = recv_file(c->fd, path, len, sock_ok);
         if (!sock_ok) drop(node);
+        record("GET", ok ? "yes" : "fail", node, hash, ok ? len : 0, t1);
         if (ok) { st.bytes_get += len; break; }
     }
     ok ? ++st.n_get : ++st.n_get_fail;
     std::error_code ec;
-    pace(t0, 1, ok ? fs::file_size(path, ec) : 0);
+    flush_events(pace(t0, 1, ok ? fs::file_size(path, ec) : 0));
     st.t_get_us += now_us() - t0;
     return ok;
 }
@@ -377,10 +413,14 @@ bool kvc_net_client::put(const std::string & hash, const std::string & path) {
     const uint64_t bytes0 = st.bytes_put;
     bool ok = false;
     for (uint32_t node : contact(hash)) {
+        const int64_t t1 = now_us();
         conn * c = connect_to(node);
-        if (!c) continue;
+        if (!c) { record("PUT", "fail", node, hash, 0, t1); continue; }
         std::error_code ec;
-        switch (put_file(c->fd, OP_PUT, hash, nonce, path)) {
+        const put_result r = put_file(c->fd, OP_PUT, hash, nonce, path);
+        record("PUT", r == put_result::stored ? "stored" : r == put_result::dup ? "dup" : r == put_result::refused ? "refused" : "fail",
+               node, hash, r == put_result::stored ? fs::file_size(path, ec) : 0, t1);
+        switch (r) {
             case put_result::stored: ok = true; ++st.n_put; st.bytes_put += fs::file_size(path, ec); break;
             case put_result::dup:    ok = true; ++st.n_put_dup; break;
             case put_result::refused: break; // full or disk error: the node still serves EXIST and GET
@@ -388,12 +428,12 @@ bool kvc_net_client::put(const std::string & hash, const std::string & path) {
         }
     }
     if (!ok) ++st.n_put_fail;
-    pace(t0, st.bytes_put > bytes0 ? 2 : 1, st.bytes_put - bytes0);
+    flush_events(pace(t0, st.bytes_put > bytes0 ? 2 : 1, st.bytes_put - bytes0));
     st.t_put_us += now_us() - t0;
     return ok;
 }
 
-// server 
+// ---- server ----
 
 namespace {
 
@@ -404,9 +444,10 @@ namespace {
         const uint64_t   cap;
 
         std::mutex mu;
-        std::unordered_map<std::string, uint64_t> n_pub;
+        std::unordered_map<std::string, uint64_t> n_pub; // publications seen in this column
         uint64_t used = 0;
 
+        // advertisements and replicas are sent in the background, so a publisher never waits for them
         std::mutex q_mu;
         std::condition_variable q_cv;
         std::deque<std::function<void()>> queue;
@@ -459,6 +500,7 @@ namespace {
             }
         }
 
+        // returns false when the connection must be closed
         bool handle_put(int fd, op_t op, const std::string & hash, uint64_t nonce, uint64_t len) {
             const std::string path = kvc_store_path(dir, hash);
             std::error_code ec;
@@ -493,7 +535,7 @@ namespace {
             uint8_t b[REQ_BYTES];
             while (recv_all(fd.fd, b, sizeof(b)) && get_u32(b) == MAGIC) {
                 const uint32_t    op    = get_u32(b + 4);
-                const std::string hash  = to_hex(b + 8);
+                const std::string hash  = to_hex(b + 8); // always 64 hex digits: cannot escape dir
                 const uint64_t    nonce = get_u64(b + 40), len = get_u64(b + 48);
                 std::error_code ec;
                 bool ok = false;
@@ -526,7 +568,7 @@ int kvc_node_run(const kvc_grid & grid, uint32_t self, const std::string & dir, 
     addrinfo hints = {}, * res = nullptr;
     hints.ai_family   = AF_INET;
     hints.ai_socktype = SOCK_STREAM;
-
+    // bind to the address in the cluster file, not to every interface
     if (getaddrinfo(grid.peers[self].host.c_str(), grid.peers[self].port.c_str(), &hints, &res) != 0) {
         set_err(err, "cannot resolve " + grid.peers[self].host);
         return -1;
