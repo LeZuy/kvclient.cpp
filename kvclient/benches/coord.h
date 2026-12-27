@@ -23,7 +23,6 @@ public:
     coord & operator=(const coord &) = delete;
     ~coord() { for (int fd : fds) if (fd >= 0) close(fd); }
 
-    // Returns when all ranks are here. token: the same on all ranks, tells our processes from strangers.
     void open(int rank, int ranks, const std::string & host, const std::string & port, const std::string & token, int timeout_s) {
         this->rank  = rank;
         this->ranks = ranks;
@@ -93,11 +92,11 @@ public:
     }
 
 private:
-    std::vector<int> fds;
+    std::vector<int> fds; // rank 0: one per rank; others: only fds[0]
 
     static void setup(int fd) {
         const int one = 1;
-        const timeval off = { 0, 0 };                             
+        const timeval off = { 0, 0 }; // a turn may take minutes
         setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &off, sizeof(off));
         setsockopt(fd, SOL_SOCKET, SO_KEEPALIVE, &one, sizeof(one));
         setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one));

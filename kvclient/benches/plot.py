@@ -8,8 +8,8 @@ ORDER = ["none", "local", "local-dyadic", "kvclient"]
 COLOR = {"kvclient": "#257de0", "local": "#f47230", "local-dyadic": "#00b894", "none": "#666666", "ceiling": "#666666"}
 MARK = {"kvclient": "o", "local": "s", "local-dyadic": "^", "none": "", "ceiling": ""}
 INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
-MAIN_DOCS, MAIN_SHARED = 20, 50       # the point that every sweep goes through
-NOT_RUNS = ("summary.csv", "machines.csv", "network.csv")
+MAIN_DOCS, MAIN_SHARED = 20, 50
+NOT_RUNS = ("summary.csv", "machines.csv") # and network*.csv
 
 
 def percentile(values, p):
@@ -23,7 +23,8 @@ def load(directory):
     """(mode, p_shared, n_docs, mbps) -> list of rows; mbps is None for modes without network"""
     runs = {}
     for path in sorted(glob.glob(os.path.join(directory, "*.csv"))):
-        if os.path.basename(path) in NOT_RUNS:
+        name = os.path.basename(path)
+        if name in NOT_RUNS or name.startswith("network"):
             continue
         with open(path) as f:
             for r in csv.DictReader(f):
@@ -51,6 +52,7 @@ def summarize(runs):
             "reused_pct": 100 * total("n_restored") / total("n_tokens"),
             "ceiling_pct": 100 * total("n_ceiling") / total("n_tokens"),
             "prefill_mean_ms": sum(t) / len(t), "prefill_p50_ms": percentile(t, 50), "prefill_p95_ms": percentile(t, 95),
+            "total_mean_ms": (sum(t) + total("t_publish_ms")) / len(t),
             "restore_mean_ms": total("t_restore_ms") / len(rows), "publish_mean_ms": total("t_publish_ms") / len(rows),
             "get_mb": total("mb_get"), "put_mb": total("mb_put"), "net_fail": int(total("n_net_fail")),
             "token_diff": sum(a is not None and a != b for a, b in refs),
@@ -73,6 +75,32 @@ def per_machine(runs):
         total = lambda c: sum(float(r[c]) for r in rows)
         out.append({"machine": machine, "mode": mode, "requests": len(rows), "prefill_mean_ms": total("t_prefill_ms") / len(rows),
                     "compute_ms_per_token": total("t_compute_ms") / max(1, total("n_computed"))})
+    return out
+
+
+def network(directory):
+    """per measurement: the median over the pairs of different machines, and over the machines for the relay"""
+    out = []
+    for path in sorted(glob.glob(os.path.join(directory, "network-*.csv"))):
+        if os.path.basename(path) == "network-summary.csv":
+            continue
+        groups = []                   # in file order
+        with open(path) as f:
+            for r in csv.DictReader(f):
+                kind = r.get("path") or ("loopback" if r["from"] == r["to"] else "network")
+                if kind == "loopback":
+                    continue
+                key = (r["when"], r["start"], kind)
+                if key not in [g[0] for g in groups]:
+                    groups.append((key, []))
+                next(g[1] for g in groups if g[0] == key).append(r)
+        for (when, start, kind), rows in groups:
+            line = {"job": os.path.basename(path)[len("network-"):-len(".csv")], "when": when, "start": start, "path": kind, "pairs": len(rows)}
+            for c in rows[0]:
+                if c.endswith("_ms") or c.endswith("_mbps"):
+                    v = percentile([float(r[c]) for r in rows], 50)
+                    line[c] = "%.3f" % v if c.endswith("_ms") else "%.0f" % v
+            out.append(line)
     return out
 
 
@@ -141,12 +169,12 @@ def figures(table, directory):
         plt.close(fig)
         print("wrote %s" % os.path.join(directory, name + ".png/.pdf"))
 
-    def two_panels(name, xs, get, xlabel, categorical):
-        """left: reused tokens; right: mean prefill time"""
+    def panels(name, xs, get, xlabel, categorical):
+        """reused tokens, mean prefill time, mean prefill + publish time"""
         if len(xs) < 2:
             return
         pos = list(range(len(xs))) if categorical else xs
-        fig, (a, b) = plt.subplots(1, 2, figsize=(7.2, 3.1))
+        fig, (a, b, c) = plt.subplots(1, 3, figsize=(10.2, 3.1))
         value = lambda r, c, k=1.0: None if r is None else r[c] * k
         first = lambda x: next((r for r in (get(m, x) for m in ORDER) if r), None)
         line(a, "ceiling", [(p, value(first(x), "ceiling_pct")) for p, x in zip(pos, xs)])
@@ -154,34 +182,40 @@ def figures(table, directory):
             if m != "none":
                 line(a, m, [(p, value(get(m, x), "reused_pct")) for p, x in zip(pos, xs)])
             line(b, m, [(p, value(get(m, x), "prefill_mean_ms", 1e-3)) for p, x in zip(pos, xs)])
+            line(c, m, [(p, value(get(m, x), "total_mean_ms", 1e-3)) for p, x in zip(pos, xs)])
         a.set_ylabel("Prompt tokens reused (%)")
         b.set_ylabel("Mean prefill time (s)")
-        for ax in (a, b):
+        c.set_ylabel("Mean prefill + publish time (s)")
+        top = max(b.get_ylim()[1], c.get_ylim()[1])
+        b.set_ylim(0, top)
+        c.set_ylim(0, top)
+        for ax in (a, b, c):
             ax.set_xticks(pos)
             ax.set_xticklabels(["%g" % x for x in xs])
             ax.set_xlabel(xlabel)
-        finish(fig, (a, b), name)
+        finish(fig, (a, b, c), name)
 
-    two_panels("fig_sharing", sorted({r["shared_pct"] for r in table if r["docs"] == MAIN_DOCS}),
+    panels("fig_sharing", sorted({r["shared_pct"] for r in table if r["docs"] == MAIN_DOCS}),
                lambda m, x: at(m, x, MAIN_DOCS), "Requests about shared documents (%)", False)
-    two_panels("fig_docs", sorted({r["docs"] for r in table if r["shared_pct"] == 100}),
+    panels("fig_docs", sorted({r["docs"] for r in table if r["shared_pct"] == 100}),
                lambda m, x: at(m, 100, x), "Number of shared documents", True)
 
     speeds = sorted(speed(r) for r in table if r["mode"] == "kvclient" and (r["shared_pct"], r["docs"]) == (MAIN_SHARED, MAIN_DOCS))
     if len(speeds) >= 2:
-        fig, ax = plt.subplots(figsize=(4.4, 3.1))
+        fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.1), sharey=True)
         pos = list(range(len(speeds)))
-        for m in ("none", "local"):   # no network: the same value everywhere
-            r = at(m, MAIN_SHARED, MAIN_DOCS)
-            if r:
-                ax.plot([pos[0], pos[-1]], [r["prefill_mean_ms"] / 1e3] * 2, color=COLOR[m], lw=1.5 if m == "none" else 2,
-                        ls="--" if m == "none" else "-", label=NAMES[m])
-        line(ax, "kvclient", [(p, at("kvclient", MAIN_SHARED, MAIN_DOCS, s)["prefill_mean_ms"] / 1e3) for p, s in zip(pos, speeds)])
-        ax.set_xticks(pos)
-        ax.set_xticklabels(["%g" % s for s in speeds])
-        ax.set_xlabel("Network bandwidth (Mbit/s)")
-        ax.set_ylabel("Mean prefill time (s)")
-        finish(fig, (ax,), "fig_network")
+        for ax, col, label in zip(axes, ("prefill_mean_ms", "total_mean_ms"), ("Mean prefill time (s)", "Mean prefill + publish time (s)")):
+            for m in ("none", "local"):   # no network: the same value everywhere
+                r = at(m, MAIN_SHARED, MAIN_DOCS)
+                if r:
+                    ax.plot([pos[0], pos[-1]], [r[col] / 1e3] * 2, color=COLOR[m], lw=1.5 if m == "none" else 2,
+                            ls="--" if m == "none" else "-", label=NAMES[m])
+            line(ax, "kvclient", [(p, at("kvclient", MAIN_SHARED, MAIN_DOCS, s)[col] / 1e3) for p, s in zip(pos, speeds)])
+            ax.set_xticks(pos)
+            ax.set_xticklabels(["%g" % s for s in speeds])
+            ax.set_xlabel("Network bandwidth (Mbit/s)")
+            ax.set_ylabel(label)
+        finish(fig, axes, "fig_network")
 
 
 def main():
@@ -197,6 +231,10 @@ def main():
     if machines:
         print()
         print_table(machines, os.path.join(sys.argv[1], "machines.csv"))
+    net = network(sys.argv[1])
+    if net:
+        print("\nnetwork, median over the pairs of machines (each pair: network-<job>.csv)")
+        print_table(net, os.path.join(sys.argv[1], "network-summary.csv"))
     try:
         figures(table, sys.argv[1])
     except ImportError:

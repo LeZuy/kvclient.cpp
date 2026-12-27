@@ -1,6 +1,7 @@
 #include "coord.h"
 #include "kvc-network.h"
 #include "kvclient.h"
+#include "relay.h"
 #include "ggml.h"
 
 #include <algorithm>
@@ -8,6 +9,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <ctime>
 #include <filesystem>
 #include <fstream>
 #include <memory>
@@ -25,11 +27,10 @@ struct request {
     int user = 0, doc = 0, shared = 0, p_shared = 0, n_docs = 0;
     std::string prompt;
     tokens_t tokens;
-    int32_t n_ceiling = 0; 
+    int32_t n_ceiling = 0;
 };
 
-// input
-
+//  input
 static request parse_line(const std::string & s) {
     request r;
     size_t p = 0;
@@ -116,6 +117,8 @@ static std::vector<request> load_requests(const std::string & path, const llama_
     return out;
 }
 
+// local
+
 struct local_cache {
     std::string dir;
     std::string profile;
@@ -140,7 +143,7 @@ static int32_t local_restore(llama_context * ctx, llama_seq_id seq, const llama_
     }
     kvc_state_import(ctx, seq, st);
     kvc_kv_state_free(st);
-    return m; // kvc_prefill removes cells after m
+    return m; // kvc-prefill removes cells after m
 }
 
 static int32_t local_publish(llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud) {
@@ -158,6 +161,8 @@ static int32_t local_publish(llama_context * ctx, llama_seq_id seq, const llama_
     c->entries.push_back(std::move(e));
     return 0;
 }
+
+// one user one mode 
 
 struct user_cache {
     local_cache       local;
@@ -194,7 +199,7 @@ static llama_token argmax_token(llama_context * ctx, int32_t n_vocab) {
 
 struct options {
     std::string model = "./models/qwen2.5-3b-f16.gguf", workload, out, work, cluster, modes = "none,local,kvclient";
-    std::string probe, coord = "127.0.0.1:20999", token = "kvc-bench";
+    std::string probe, label = "-", relay, coord = "127.0.0.1:20999", token = "kvc-bench";
     int threads = 4, ngl = 99, rank = 0, ranks = 1;
     size_t limit = SIZE_MAX;
 };
@@ -206,13 +211,19 @@ static std::string machine_name() {
     return std::string(b).substr(0, strcspn(b, "."));
 }
 
+static std::string cluster_file(const options & opt, int user) {
+    std::string s = opt.cluster;
+    const size_t p = s.find("{user}");
+    return p == std::string::npos ? s : s.replace(p, 6, std::to_string(user));
+}
+
 static std::string field(const std::string & csv_line, int k) {
     size_t p = 0;
     while (k-- > 0) p = csv_line.find(',', p) + 1;
     return csv_line.substr(p, csv_line.find(',', p) - p);
 }
 
-// request -> CSV line
+// one request -> one CSV line
 static std::string run_request(llama_context * ctx, const options & opt, const std::string & mode, user_cache & u, const request & r, size_t i) {
     const bool    net  = mode == "kvclient";
     const char  * rtt  = net ? getenv("KVC_SIM_RTT_MS") : nullptr, * mbps = net ? getenv("KVC_SIM_MBPS") : nullptr;
@@ -255,7 +266,7 @@ static void run_mode(llama_context * ctx, const options & opt, coord & co, const
     auto run = [&](size_t i) {
         const int user = reqs[i].user;
         if ((size_t) user >= users.size()) users.resize(user + 1);
-        if (!users[user]) users[user] = std::make_unique<user_cache>(ctx, mode, (root / ("user" + std::to_string(user))).string(), opt.cluster, user);
+        if (!users[user]) users[user] = std::make_unique<user_cache>(ctx, mode, (root / ("user" + std::to_string(user))).string(), cluster_file(opt, user), user);
         return run_request(ctx, opt, mode, *users[user], reqs[i], i);
     };
     auto mine = [&](size_t i) { return reqs[i].user % co.ranks == co.rank; };
@@ -281,17 +292,35 @@ static void run_mode(llama_context * ctx, const options & opt, coord & co, const
     }
     users.clear();
     std::error_code ec;
-    fs::remove_all(root, ec); // created above, by this run
+    fs::remove_all(root, ec); 
 }
 
-// network measurement 
+// network 
+
+static double percentile(std::vector<double> v, double p) {
+    std::sort(v.begin(), v.end());
+    const double x = (v.size() - 1) * p / 100;
+    const size_t i = (size_t) x;
+    return i + 1 == v.size() ? v[i] : v[i] + (v[i + 1] - v[i]) * (x - i);
+}
+
+// The network in kvclient: 
+// EXIST for  round trip
+// PUT and GET of one 512-token chunk of Qwen2.5-3B for throughput (hence disk and protocol included). 
+// One machine measures at a time.
+// Every pair is visited once per round, so its samples are spread over the whole measurement and not over one instant.
+// Lines are appended to the file: an earlier measurement is never lost.
 static void run_probe(const options & opt, coord & co) {
     static const size_t BYTES = 19 << 20;
-    static const int    N_RTT = 200, N_COPY = 5;
+    static const int    ROUNDS = 10, N_RTT = 50, N_COPY = 3; // per pair: 500 round trips, 30 PUT, 30 GET
     kvc_grid grid;
     std::string err;
-    if (!kvc_grid_load(opt.cluster, grid, &err)) throw std::runtime_error(err);
+    if (!kvc_grid_load(cluster_file(opt, co.rank), grid, &err)) throw std::runtime_error(err);
     if (grid.k1 != 1 || grid.k2 < (uint32_t) co.ranks) throw std::runtime_error("the probe needs a 1 x n grid with a node on each machine");
+    const uint32_t neighbour = (uint32_t) (co.rank + co.ranks);
+    const bool     relayed   = grid.peers.size() >= 2 * (size_t) co.ranks && grid.peers[neighbour].host != grid.peers[co.rank].host;
+    const int      targets   = co.ranks + relayed;
+    auto node_of = [&](int to) { return to < co.ranks ? (uint32_t) to : neighbour; };
     const fs::path dir = fs::path(opt.work) / "probe";
     fs::create_directories(dir);
     const std::string src = (dir / "src").string(), dst = (dir / "dst").string();
@@ -301,47 +330,71 @@ static void run_probe(const options & opt, coord & co) {
         for (char & c : data) { x = x * 1664525u + 1013904223u; c = (char) (x >> 24); }
         std::ofstream(src, std::ios::binary) << data;
     }
-    auto median = [](std::vector<double> v) { std::sort(v.begin(), v.end()); return v[v.size() / 2]; };
-    auto timed  = [](auto && f) { const int64_t t = ggml_time_us(); f(); return (double) (ggml_time_us() - t); };
+    auto timed = [](auto && f) { const int64_t t = ggml_time_us(); f(); return (double) (ggml_time_us() - t); };
+    auto name  = [&](int to, int k) { 
+        char b[65];
+        snprintf(b, sizeof(b), "%016llx%048d", (unsigned long long) node_of(to), co.rank * 1000 + k);
+        return std::string(b);
+    };
+
+    char start[32];
+    const time_t now = time(nullptr);
+    strftime(start, sizeof(start), "%Y-%m-%dT%H:%M:%S%z", localtime(&now));
+
+    struct samples { std::vector<double> rtt, put, get; };
+    std::vector<samples> mine(targets);
+    kvc_net_client net(grid, (uint32_t) co.rank, 5000);
+    for (int round = 0; round < ROUNDS; ++round) {
+        for (int from = 0; from < co.ranks; ++from) {
+            for (int to = 0; from == co.rank && to < targets; ++to) {
+                samples & s = mine[to];
+                bool ok = true;
+                net.exist({ name(to, 0) }); // opens  connection
+                for (int k = 0; k < N_RTT; ++k) s.rtt.push_back(timed([&] { net.exist({ name(to, 0) }); }) / 1e3);
+                for (int k = round * N_COPY; k < (round + 1) * N_COPY; ++k) { // new hashes: a node does not take same chunk twice
+                    s.put.push_back(BYTES * 8.0 / timed([&] { ok = net.put(name(to, k), src) && ok; }));
+                    s.get.push_back(BYTES * 8.0 / timed([&] { ok = net.get(name(to, k), dst) && ok; }));
+                }
+                if (!ok) throw std::runtime_error("PUT or GET failed on node " + std::to_string(node_of(to)) + " (" + grid.peers[node_of(to)].host + ":" + grid.peers[node_of(to)].port + ")");
+            }
+            co.turn(from, "");
+        }
+    }
 
     FILE * csv = nullptr;
     if (co.rank == 0) {
-        csv = fopen(opt.probe.c_str(), "w");
+        csv = fopen(opt.probe.c_str(), "a");
         if (!csv) throw std::runtime_error("cannot write " + opt.probe);
-        fprintf(csv, "from,to,rtt_ms,put_mbps,get_mbps\n");
-        printf("%-16s %-16s %8s %12s %12s\n", "from", "to", "RTT ms", "PUT Mbit/s", "GET Mbit/s");
+        fseek(csv, 0, SEEK_END);
+        if (ftell(csv) == 0) {
+            fprintf(csv, "when,start,path,from,to,rtt_p5_ms,rtt_p50_ms,rtt_p95_ms,put_p5_mbps,put_p50_mbps,put_p95_mbps,get_p5_mbps,get_p50_mbps,get_p95_mbps\n");
+        }
+        printf("%-15s %-15s | %-23s | %-23s | %-23s\n", "", "", "RTT ms", "PUT Mbit/s", "GET Mbit/s");
+        printf("%-15s %-15s | %7s %7s %7s | %7s %7s %7s | %7s %7s %7s\n", "from", "to", "p5", "p50", "p95", "p5", "p50", "p95", "p5", "p50", "p95");
     }
     for (int from = 0; from < co.ranks; ++from) {
-        for (int to = 0; to < co.ranks; ++to) {
+        for (int to = 0; to < targets; ++to) {
+            const samples & s = mine[to];
             std::string line;
             if (from == co.rank) {
-                kvc_net_client net(grid, (uint32_t) co.rank, 5000);
-                std::vector<double> rtt, put, get;
-                bool ok = true;
-                auto name = [&](int k) { 
-                    char b[65];
-                    snprintf(b, sizeof(b), "%016llx%048d", (unsigned long long) to, from * 1000 + k);
-                    return std::string(b);
-                };
-                net.exist({ name(0) }); // opens the connection
-                for (int k = 0; k < N_RTT; ++k) rtt.push_back(timed([&] { net.exist({ name(0) }); }) / 1e3);
-                for (int k = 0; k < N_COPY; ++k) {
-                    put.push_back(BYTES * 8.0 / timed([&] { ok = net.put(name(k), src) && ok; }));
-                    get.push_back(BYTES * 8.0 / timed([&] { ok = net.get(name(k), dst) && ok; }));
-                }
-                if (!ok) throw std::runtime_error("node " + std::to_string(to) + " (" + grid.peers[to].host + ":" + grid.peers[to].port + ") cannot be reached");
                 char b[512];
-                snprintf(b, sizeof(b), "%s,%s,%.3f,%.0f,%.0f", grid.peers[from].host.c_str(), grid.peers[to].host.c_str(), median(rtt), median(put), median(get));
+                snprintf(b, sizeof(b), "%s,%s,%s,%s,%s,%.3f,%.3f,%.3f,%.0f,%.0f,%.0f,%.0f,%.0f,%.0f",
+                         opt.label.c_str(), start, to == co.ranks ? "relay" : to == from ? "loopback" : "network",
+                         grid.peers[from].host.c_str(), grid.peers[to == co.ranks ? from : to].host.c_str(),
+                         percentile(s.rtt, 5), percentile(s.rtt, 50), percentile(s.rtt, 95),
+                         percentile(s.put, 5), percentile(s.put, 50), percentile(s.put, 95),
+                         percentile(s.get, 5), percentile(s.get, 50), percentile(s.get, 95));
                 line = b;
             }
             line = co.turn(from, line);
             if (!csv) continue;
             fprintf(csv, "%s\n", line.c_str());
-            printf("%-16s %-16s %8s %12s %12s%s\n", field(line, 0).c_str(), field(line, 1).c_str(), field(line, 2).c_str(),
-                   field(line, 3).c_str(), field(line, 4).c_str(), from == to ? "  (same machine)" : "");
+            printf("%-15s %-15s", field(line, 3).c_str(), field(line, 4).c_str());
+            for (int k = 5; k < 14; ++k) printf("%s%7s", (k - 5) % 3 ? " " : " | ", field(line, k).c_str());
+            printf("  %s\n", field(line, 2).c_str());
         }
     }
-    if (csv) fclose(csv);
+    if (csv && fclose(csv) != 0) throw std::runtime_error("cannot write " + opt.probe);
     fs::remove_all(dir);
 }
 
@@ -349,8 +402,9 @@ static int usage(const char * prog) {
     fprintf(stderr, "usage: %s --workload file.jsonl --out file.csv --work <empty local dir> [-m model.gguf] [-t threads] [-ngl n]\n"
                     "          [--modes none,local,kvclient[,local-dyadic]] [--cluster file] [--limit n_requests]\n"
                     "       several machines: add --rank r --ranks M --coord host:port [--token word] on each of them\n"
-                    "       %s --probe file.csv --cluster file --work dir [--rank ...]: only measures the network\n"
-                    "environment: KVC_SIM_RTT_MS, KVC_SIM_MBPS (emulated network of the kvclient mode)\n", prog, prog);
+                    "       %s --probe file.csv --cluster file --work dir [--label before] [--rank ...]: only measures the network, appends\n"
+                    "       %s --relay host:port=host:port[,...]: forwards TCP connections, until killed\n"
+                    "environment: KVC_SIM_RTT_MS, KVC_SIM_MBPS (emulated network of the kvclient mode)\n", prog, prog, prog);
     return 1;
 }
 
@@ -370,6 +424,8 @@ int main(int argc, char ** argv) {
         else if (a == "--cluster")  opt.cluster  = v;
         else if (a == "--modes")    opt.modes    = v;
         else if (a == "--probe")    opt.probe    = v;
+        else if (a == "--relay")    opt.relay    = v;
+        else if (a == "--label")    opt.label    = v;
         else if (a == "--rank")     opt.rank     = atoi(v);
         else if (a == "--ranks")    opt.ranks    = atoi(v);
         else if (a == "--coord")    opt.coord    = v;
@@ -378,6 +434,10 @@ int main(int argc, char ** argv) {
         else return usage(argv[0]);
     }
     const size_t colon = opt.coord.rfind(':');
+    if (!opt.relay.empty()) {
+        try { relay::run(opt.relay); } catch (const std::exception & e) { fprintf(stderr, "kvc-bench: %s\n", e.what()); }
+        return 1;
+    }
     if (opt.work.empty() || opt.threads < 1 || opt.ranks < 1 || opt.rank < 0 || opt.rank >= opt.ranks || colon == std::string::npos) return usage(argv[0]);
     if (opt.probe.empty() ? opt.workload.empty() || opt.out.empty() : opt.cluster.empty()) return usage(argv[0]);
 
@@ -400,7 +460,7 @@ int main(int argc, char ** argv) {
         return 1;
     }
 
-    // hide llama.cpp's messages
+    // hide llama.cpp messages, keep warnings and errors
     llama_log_set([](ggml_log_level level, const char * text, void *) {
         if (level == GGML_LOG_LEVEL_WARN || level == GGML_LOG_LEVEL_ERROR) fputs(text, stderr);
     }, nullptr);
@@ -413,7 +473,7 @@ int main(int argc, char ** argv) {
 
     int rc = 0;
     llama_context * ctx = nullptr;
-    const std::string part = opt.out + ".part"; 
+    const std::string part = opt.out + ".part"; // renamed when complete
     FILE * csv = nullptr;
     try {
         const auto reqs = load_requests(opt.workload, llama_model_get_vocab(model), opt.limit);
@@ -434,7 +494,7 @@ int main(int argc, char ** argv) {
             fputs(CSV_HEADER, csv);
         }
 
-        {
+        { // warm-up
             user_cache warm(ctx, "none", "", "", 0);
             kvc_prefill(warm.kvc, 0, reqs[0].tokens.data(), (int32_t) reqs[0].tokens.size(), nullptr);
         }

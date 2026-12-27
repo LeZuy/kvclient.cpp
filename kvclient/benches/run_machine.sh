@@ -1,7 +1,12 @@
 #!/bin/bash
+# Runs on every machine of the job
+#   run_machine.sh info                    prints: rank host address device cpu-key cpu-model
+#   run_machine.sh build                   builds kvc-bench and kvc-node for this machine's CPU
+#   run_machine.sh run <name> <args...>    this machine's kvc-node processes + kvc-bench <args...>
 
 RANK=$SLURM_PROCID
 ME=${SLURMD_NODENAME:-$(hostname -s)}
+# The build uses -march=native: a binary only suits machines whose CPU has the same instructions.
 KEY=$(lscpu | sed -n 's/^Flags: *//p' | tr ' ' '\n' | sort | md5sum | cut -c1-8)
 BUILD=$BENCH_DIR/build-$KEY
 
@@ -44,11 +49,13 @@ run)
     trap cleanup EXIT
     trap 'exit 1' INT TERM
 
+    # node i = user i, on machine i % MACHINES
     for ((i = RANK; i < USERS; i += MACHINES)); do
         "$NODE" --cluster "$CLUSTER" --self "$i" --dir "$DIR/node$i" --cap-gb 5 >> "$LOGS/$NAME.nodes-$ME.log" 2>&1 &
         PIDS+=($!)
     done
-    ADDR=$(awk -v n="$RANK" '$1 != "grid" { if (k++ == n) print $1 }' "$CLUSTER")
+    address() { awk -v n="$1" '$1 != "grid" { if (k++ == n) print $1 }' "$CLUSTER"; }
+    ADDR=$(address "$RANK")
     k=0
     for ((i = RANK; i < USERS; i += MACHINES)); do
         for ((t = 0; t < 50; t++)); do
@@ -59,9 +66,29 @@ run)
         k=$((k + 1))
     done
 
+    cp "$CLUSTER" "$DIR/cluster.txt"
+    VIEW=$DIR/cluster.txt
+    if [ "$RELAY" = 1 ]; then
+        PREV=$(((RANK + MACHINES - 1) % MACHINES)); PREV_ADDR=$(address "$PREV"); NEXT_ADDR=$(address $(((RANK + 1) % MACHINES)))
+        SPEC=
+        for ((i = PREV; i < USERS; i += MACHINES)); do SPEC+=${SPEC:+,}$ADDR:$((PORT + USERS + 1 + i))=$PREV_ADDR:$((PORT + i)); done
+        "$BENCH" --relay "$SPEC" 2>> "$LOGS/$NAME.relay-$ME.log" &
+        PIDS+=($!); RELAY_PID=$!
+        for ((t = 0; t < 50; t++)); do
+            (exec 3<> "/dev/tcp/$ADDR/$((PORT + USERS + 1 + PREV))") 2>/dev/null && break
+            sleep 0.2
+        done
+        [ $t -lt 50 ] && kill -0 "$RELAY_PID" 2>/dev/null || fail "the relay did not start, see $LOGS/$NAME.relay-$ME.log"
+        for ((u = RANK; u < USERS; u += MACHINES)); do
+            awk -v u="$u" -v m="$MACHINES" -v relay="$NEXT_ADDR" -v base="$((PORT + USERS + 1))" \
+                '$1 == "grid" { print; next } { if (i % m == u % m && i != u) print relay, base + i; else print; i++ }' i=0 "$CLUSTER" > "$DIR/cluster-$u.txt"
+        done
+        VIEW="$DIR/cluster-{user}.txt"
+    fi
+
     COORD=$(awk '$1 != "grid" { print $1; exit }' "$CLUSTER"):$((PORT + USERS))
     "$BENCH" --rank "$RANK" --ranks "$MACHINES" --coord "$COORD" --token "kvc-$JOB-$NAME" \
-        --cluster "$CLUSTER" --work "$DIR/clients" "$@" 2> "$LOGS/$NAME.bench-$ME.err" &
+        --cluster "$VIEW" --work "$DIR/clients" "$@" 2> "$LOGS/$NAME.bench-$ME.err" &
     PIDS+=($!)
     wait $! || { tail -n 3 "$LOGS/$NAME.bench-$ME.err" >&2; fail "kvc-bench failed, see $LOGS/$NAME.bench-$ME.err"; }
     ;;
