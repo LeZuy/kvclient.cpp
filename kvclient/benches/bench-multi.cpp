@@ -30,7 +30,7 @@ struct request {
     int32_t n_ceiling = 0; 
 };
 
-//  input
+//  input 
 
 static request parse_line(const std::string & s) {
     request r;
@@ -118,7 +118,7 @@ static std::vector<request> load_requests(const std::string & path, const llama_
     return out;
 }
 
-//  local
+// local
 
 struct local_cache {
     std::string dir;
@@ -144,7 +144,7 @@ static int32_t local_restore(llama_context * ctx, llama_seq_id seq, const llama_
     }
     kvc_state_import(ctx, seq, st);
     kvc_kv_state_free(st);
-    return m; // kvc_prefill removes cells after m
+    return m; // remove cells after m
 }
 
 static int32_t local_publish(llama_context * ctx, llama_seq_id seq, const llama_token * tokens, int32_t n_tokens, void * ud) {
@@ -163,6 +163,7 @@ static int32_t local_publish(llama_context * ctx, llama_seq_id seq, const llama_
     return 0;
 }
 
+// one user in one mode
 
 struct user_cache {
     local_cache       local;
@@ -223,12 +224,12 @@ static std::string field(const std::string & csv_line, int k) {
     return csv_line.substr(p, csv_line.find(',', p) - p);
 }
 
-//  log 
+// ---- log exist, get, put ----
 
 struct net_log {
     FILE * f = nullptr;
     std::vector<kvc_net_event> events;
-    std::vector<kvc_grid> views;   
+    std::vector<kvc_grid> views; 
     const options & opt;
 
     explicit net_log(const options & opt) : opt(opt) {
@@ -255,7 +256,7 @@ struct net_log {
             strftime(t, sizeof(t), "%Y-%m-%dT%H:%M:%S", localtime(&sec));
             fprintf(f, "%zu,%llu,%s.%06d,%u,%s,%u,%s,%s,%s,%s,%.16s,%llu,%.3f,%s\n", req, (unsigned long long) e.call, t, (int) (e.t_start_us % 1000000),
                     e.self, e.op, e.node, own.c_str(), same ? own.c_str() : dialed.c_str(),
-                    relayed ? "relay" : same ? "loopback" : "network", relayed ? dialed.c_str() : "",
+                    e.local ? "local" : relayed ? "relay" : same ? "loopback" : "network", relayed ? dialed.c_str() : "",
                     e.hash.c_str(), (unsigned long long) e.bytes, e.t_us / 1e3, e.result);
         }
         events.clear();
@@ -337,7 +338,7 @@ static void run_mode(llama_context * ctx, const options & opt, coord & co, const
     fs::remove_all(root, ec); 
 }
 
-//  network stats
+//  network measurement 
 
 static double percentile(std::vector<double> v, double p) {
     std::sort(v.begin(), v.end());
@@ -354,8 +355,8 @@ static void run_probe(const options & opt, coord & co) {
     if (!kvc_grid_load(cluster_file(opt, co.rank), grid, &err)) throw std::runtime_error(err);
     if (grid.k1 != 1 || grid.k2 < (uint32_t) co.ranks) throw std::runtime_error("the probe needs a 1 x n grid with a node on each machine");
     const uint32_t neighbour = (uint32_t) (co.rank + co.ranks);
-    const bool     relayed   = grid.peers.size() >= 2 * (size_t) co.ranks && grid.peers[neighbour].host != grid.peers[co.rank].host;
-    const int      targets   = co.ranks + relayed;
+    const int      targets   = co.ranks + (grid.peers.size() >= 2 * (size_t) co.ranks);
+    const bool     relayed   = targets > co.ranks && grid.peers[neighbour].host != grid.peers[co.rank].host;
     auto node_of = [&](int to) { return to < co.ranks ? (uint32_t) to : neighbour; };
     const fs::path dir = fs::path(opt.work) / "probe";
     fs::create_directories(dir);
@@ -367,7 +368,7 @@ static void run_probe(const options & opt, coord & co) {
         std::ofstream(src, std::ios::binary) << data;
     }
     auto timed = [](auto && f) { const int64_t t = ggml_time_us(); f(); return (double) (ggml_time_us() - t); };
-    auto name  = [&](int to, int k) { // a hash that belongs to the target node
+    auto name  = [&](int to, int k) {
         char b[65];
         snprintf(b, sizeof(b), "%016llx%048d", (unsigned long long) node_of(to), co.rank * 1000 + k);
         return std::string(b);
@@ -383,11 +384,12 @@ static void run_probe(const options & opt, coord & co) {
     for (int round = 0; round < ROUNDS; ++round) {
         for (int from = 0; from < co.ranks; ++from) {
             for (int to = 0; from == co.rank && to < targets; ++to) {
+                if (to == from) continue;
                 samples & s = mine[to];
                 bool ok = true;
-                net.exist({ name(to, 0) }); // opens the connection
+                net.exist({ name(to, 0) });
                 for (int k = 0; k < N_RTT; ++k) s.rtt.push_back(timed([&] { net.exist({ name(to, 0) }); }) / 1e3);
-                for (int k = round * N_COPY; k < (round + 1) * N_COPY; ++k) { 
+                for (int k = round * N_COPY; k < (round + 1) * N_COPY; ++k) {
                     s.put.push_back(BYTES * 8.0 / timed([&] { ok = net.put(name(to, k), src) && ok; }));
                     s.get.push_back(BYTES * 8.0 / timed([&] { ok = net.get(name(to, k), dst) && ok; }));
                 }
@@ -410,12 +412,13 @@ static void run_probe(const options & opt, coord & co) {
     }
     for (int from = 0; from < co.ranks; ++from) {
         for (int to = 0; to < targets; ++to) {
+            if (to == from) continue;
             const samples & s = mine[to];
             std::string line;
             if (from == co.rank) {
                 char b[512];
                 snprintf(b, sizeof(b), "%s,%s,%s,%s,%s,%.3f,%.3f,%.3f,%.0f,%.0f,%.0f,%.0f,%.0f,%.0f",
-                         opt.label.c_str(), start, to == co.ranks ? "relay" : to == from ? "loopback" : "network",
+                         opt.label.c_str(), start, to < co.ranks ? "network" : relayed ? "relay" : "loopback",
                          grid.peers[from].host.c_str(), grid.peers[to == co.ranks ? from : to].host.c_str(),
                          percentile(s.rtt, 5), percentile(s.rtt, 50), percentile(s.rtt, 95),
                          percentile(s.put, 5), percentile(s.put, 50), percentile(s.put, 95),

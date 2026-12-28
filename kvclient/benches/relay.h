@@ -15,11 +15,6 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
-
-// A plain TCP relay. 
-// Communication between two users on same machine
-// have to re-enter by the real network card.
-
 namespace relay {
 
     struct socket_t {
@@ -47,9 +42,9 @@ namespace relay {
         shutdown(to->fd, SHUT_WR);
     }
 
-    // spec: host:port=target_host:target_port[,...] 
+    // spec: host:port=target_host:target_port[,...]
     inline void run(const std::string & spec) {
-        auto address = [](const std::string & s) { // keep addrinfo
+        auto address = [](const std::string & s) {
             const size_t c = s.rfind(':');
             addrinfo hints = {}, * res = nullptr;
             hints.ai_family   = AF_INET;
@@ -89,4 +84,4 @@ namespace relay {
         for (auto & t : threads) t.join();
     }
 
-}
+} // namespace relay

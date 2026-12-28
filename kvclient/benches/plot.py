@@ -9,7 +9,7 @@ COLOR = {"kvclient": "#257de0", "local": "#f47230", "local-dyadic": "#00b894", "
 MARK = {"kvclient": "o", "local": "s", "local-dyadic": "^", "none": "", "ceiling": ""}
 INK, MUTED, GRID = "#191919", "#666666", "#e4e4e4"
 MAIN_DOCS, MAIN_SHARED = 20, 50
-NOT_RUNS = ("summary.csv", "machines.csv") # and network*.csv
+NOT_RUNS = ("summary.csv", "machines.csv")
 
 
 def percentile(values, p):
@@ -82,9 +82,9 @@ def network(directory):
     """per measurement: the median over the pairs of different machines, and over the machines for the relay"""
     out = []
     for path in sorted(glob.glob(os.path.join(directory, "network-*.csv"))):
-        if os.path.basename(path) == "network-summary.csv":
+        if os.path.basename(path) in ("network-summary.csv", "network-ops.csv"):
             continue
-        groups = []                   # in file order
+        groups = []
         with open(path) as f:
             for r in csv.DictReader(f):
                 kind = r.get("path") or ("loopback" if r["from"] == r["to"] else "network")
@@ -101,6 +101,23 @@ def network(directory):
                     v = percentile([float(r[c]) for r in rows], 50)
                     line[c] = "%.3f" % v if c.endswith("_ms") else "%.0f" % v
             out.append(line)
+    return out
+
+
+def operations(directory):
+    """the log of single operations (net-log/), per operation, path and result; failures are never hidden
+    path "local": the user's own node, reached on the disk and not over the network"""
+    groups = {}
+    for path in glob.glob(os.path.join(directory, "net-log", "*.csv")):
+        with open(path) as f:
+            for r in csv.DictReader(f):
+                groups.setdefault((r["op"], r["path"], r["result"]), []).append((float(r["ms"]), int(r["bytes"])))
+    out = []
+    for (op, kind, result), v in sorted(groups.items()):
+        ms, size = [x[0] for x in v], sum(x[1] for x in v)
+        out.append({"op": op, "path": kind, "result": result, "count": len(v), "mb": size / 1e6,
+                    "ms_p5": "%.3f" % percentile(ms, 5), "ms_p50": "%.3f" % percentile(ms, 50), "ms_p95": "%.3f" % percentile(ms, 95),
+                    "mbps": "%.0f" % (size * 8 / 1e3 / sum(ms)) if size and sum(ms) else ""})
     return out
 
 
@@ -205,7 +222,7 @@ def figures(table, directory):
         fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.1), sharey=True)
         pos = list(range(len(speeds)))
         for ax, col, label in zip(axes, ("prefill_mean_ms", "total_mean_ms"), ("Mean prefill time (s)", "Mean prefill + publish time (s)")):
-            for m in ("none", "local"):   # no network: the same value everywhere
+            for m in ("none", "local"):
                 r = at(m, MAIN_SHARED, MAIN_DOCS)
                 if r:
                     ax.plot([pos[0], pos[-1]], [r[col] / 1e3] * 2, color=COLOR[m], lw=1.5 if m == "none" else 2,
@@ -235,6 +252,10 @@ def main():
     if net:
         print("\nnetwork, median over the pairs of machines (each pair: network-<job>.csv)")
         print_table(net, os.path.join(sys.argv[1], "network-summary.csv"))
+    ops = operations(sys.argv[1])
+    if ops:
+        print("\nEXIST, GET and PUT of all runs together (each one: net-log/<run>.csv)")
+        print_table(ops, os.path.join(sys.argv[1], "network-ops.csv"))
     try:
         figures(table, sys.argv[1])
     except ImportError:

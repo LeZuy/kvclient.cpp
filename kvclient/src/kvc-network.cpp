@@ -31,23 +31,24 @@ namespace fs = std::filesystem;
 namespace {
 
     constexpr size_t   HASH_BYTES = 32;
-    constexpr size_t   REQ_BYTES  = 56; 
-    constexpr size_t   REP_BYTES  = 12; 
+    constexpr size_t   REQ_BYTES  = 56; // magic 4 | op 4 | hash 32 | nonce 8 | len 8
+    constexpr size_t   REP_BYTES  = 12; // status 4 | len 8
     constexpr uint32_t MAGIC      = 0x3143564b; // "KVC1"
     constexpr size_t   IO_BUF     = 1 << 20;
 
     enum op_t : uint32_t {
         OP_EXIST = 1,
         OP_GET   = 2,
-        OP_PUT   = 3, // from publisher: store, advertise, replicate if repeated
+        OP_PUT   = 3, // from publisher: store, advertise, replicate 
         OP_REPL  = 4, // from contact node: store only
-        OP_ADV   = 5, // from contact node: hash was published in this column
+        OP_ADV   = 5, // from contact node: hash  published in this column
+        OP_PUT_LOCAL = 6, 
     };
 
     enum status_t : uint32_t {
         ST_NO   = 0, // not here / refused
         ST_YES  = 1, // here / stored
-        ST_SEND = 2, // PUT, REPL: send the payload now
+        ST_SEND = 2, // PUT, REPL: send the payload now; PUT_LOCAL: place the file now
     };
 
     int64_t now_us() {
@@ -57,7 +58,7 @@ namespace {
 
     bool set_err(std::string * err, const std::string & msg) { if (err) *err = msg; return false; }
 
-    // little-endian
+    // integers are little-endian on the wire
     void     put_u32(uint8_t * p, uint32_t v) { for (int i = 0; i < 4; ++i) p[i] = (uint8_t) (v >> 8 * i); }
     void     put_u64(uint8_t * p, uint64_t v) { for (int i = 0; i < 8; ++i) p[i] = (uint8_t) (v >> 8 * i); }
     uint32_t get_u32(const uint8_t * p) { uint32_t v = 0; for (int i = 0; i < 4; ++i) v |= (uint32_t) p[i] << 8 * i; return v; }
@@ -146,6 +147,8 @@ namespace {
         return true;
     }
 
+    // Reads len bytes from the socket into path (write to a private name, then rename).
+    // sock_ok = false: the stream is broken and the connection must be closed.
     bool recv_file(int fd, const std::string & path, uint64_t len, bool & sock_ok) {
         std::error_code ec;
         fs::create_directories(fs::path(path).parent_path(), ec);
@@ -167,6 +170,22 @@ namespace {
             if (!ec) return true;
         }
         fs::remove(tmp, ec);
+        return false;
+    }
+
+    // Makes the chunk file src appear as dst on the same machine. Chunk files are never modified, so a hard link is enough;
+    // a copy is only needed between two file systems.
+    bool place_file(const std::string & src, const std::string & dst) {
+        std::error_code ec;
+        fs::create_directories(fs::path(dst).parent_path(), ec);
+        fs::create_hard_link(src, dst, ec);
+        if (!ec || ec == std::errc::file_exists) return true;
+        const std::string tmp = kvc_tmp_path(dst);
+        fs::copy_file(src, tmp, ec);
+        if (!ec) fs::rename(tmp, dst, ec);
+        if (!ec) return true;
+        std::error_code ec2;
+        fs::remove(tmp, ec2);
         return false;
     }
 
@@ -207,7 +226,8 @@ namespace {
 
     enum class put_result { fail, refused, dup, stored };
 
-    put_result put_file(int fd, op_t op, const std::string & hash, uint64_t nonce, const std::string & path) {
+    // place_at: for OP_PUT_LOCAL, where the node expects the file
+    put_result put_file(int fd, op_t op, const std::string & hash, uint64_t nonce, const std::string & path, const std::string & place_at = "") {
         std::unique_ptr<FILE, int (*)(FILE *)> f(fopen(path.c_str(), "rb"), fclose);
         std::error_code ec;
         const uint64_t len = fs::file_size(path, ec);
@@ -217,13 +237,14 @@ namespace {
         if (!send_req(fd, op, hash, nonce, len) || !recv_rep(fd, s, n)) return put_result::fail;
         if (s == ST_YES)  return put_result::dup;
         if (s != ST_SEND) return put_result::refused;
-        if (!send_file(fd, f.get(), len) || !recv_rep(fd, s, n)) return put_result::fail;
+        const bool sent = op == OP_PUT_LOCAL ? send_rep(fd, place_file(path, place_at) ? ST_YES : ST_NO) : send_file(fd, f.get(), len);
+        if (!sent || !recv_rep(fd, s, n)) return put_result::fail;
         return s == ST_YES ? put_result::stored : put_result::refused;
     }
 
 } // namespace
 
-// ---- grid ----
+// grid 
 
 uint32_t kvc_grid::map(const std::string & hash) const {
     return (uint32_t) (std::stoull(hash.substr(0, 16), nullptr, 16) % k2);
@@ -261,7 +282,9 @@ bool kvc_grid_load(const std::string & path, kvc_grid & g, std::string * err) {
             has_grid = true;
         } else {
             if (!(ss >> b)) return set_err(err, "bad node line: " + line);
-            g.peers.push_back({ a, b });
+            std::string dir;
+            ss >> dir; // optional
+            g.peers.push_back({ a, b, dir });
         }
     }
     if (!has_grid) return set_err(err, "missing line: grid <k1> <k2> <r>");
@@ -280,7 +303,7 @@ std::string kvc_tmp_path(const std::string & path) {
     return path + "." + std::to_string(id) + "." + std::to_string(n++) + ".tmp";
 }
 
-// ---- client ----
+// client 
 
 struct kvc_net_client::conn {
     int     fd         = -1;
@@ -327,7 +350,7 @@ void kvc_net_client::record(const char * op, const char * result, uint32_t node,
     using namespace std::chrono;
     const int64_t t_us = now_us() - t0_us;
     const int64_t wall = duration_cast<microseconds>(system_clock::now().time_since_epoch()).count();
-    events.push_back({ op, result, self, node, 0, hash, bytes, wall - t_us, t_us });
+    events.push_back({ op, result, self, node, 0, hash, bytes, wall - t_us, !grid.peers[node].dir.empty(), t_us });
 }
 
 void kvc_net_client::flush_events(int64_t slept_us) {
@@ -336,7 +359,7 @@ void kvc_net_client::flush_events(int64_t slept_us) {
     ++n_call;
     for (auto & e : events) {
         e.call  = n_call;
-        e.t_us += slept_us; // emulated network
+        if (!e.local) e.t_us += slept_us; // emulated network
         trace(e);
     }
     events.clear();
@@ -349,12 +372,22 @@ std::vector<uint32_t> kvc_net_client::contact(const std::string & hash) const {
 std::vector<uint32_t> kvc_net_client::exist(const std::vector<std::string> & hashes) {
     const int64_t t0 = now_us();
     std::vector<uint32_t> yes(hashes.size(), 0);
+    bool remote = false;
 
+    // send every probe first, then collect: one round trip for the whole batch
     struct probe { size_t i; int64_t t0; };
     std::vector<std::vector<probe>> sent(grid.peers.size());
     for (size_t i = 0; i < hashes.size(); ++i) {
         for (uint32_t node : contact(hashes[i])) {
             const int64_t t1 = now_us();
+            if (!grid.peers[node].dir.empty()) {
+                std::error_code ec;
+                const bool here = fs::exists(kvc_store_path(grid.peers[node].dir, hashes[i]), ec);
+                yes[i] += here;
+                record("EXIST", here ? "yes" : "no", node, hashes[i], 0, t1);
+                continue;
+            }
+            remote = true;
             conn * c = connect_to(node);
             if (!c || !send_req(c->fd, OP_EXIST, hashes[i])) {
                 if (c) drop(node);
@@ -375,7 +408,7 @@ std::vector<uint32_t> kvc_net_client::exist(const std::vector<std::string> & has
             record("EXIST", !ok ? "fail" : s == ST_YES ? "yes" : "no", node, hashes[i], 0, t1);
         }
     }
-    flush_events(pace(t0, 1, 0));
+    flush_events(remote ? pace(t0, 1, 0) : 0);
     st.t_exist_us += now_us() - t0;
     return yes;
 }
@@ -383,8 +416,20 @@ std::vector<uint32_t> kvc_net_client::exist(const std::vector<std::string> & has
 bool kvc_net_client::get(const std::string & hash, const std::string & path) {
     const int64_t t0 = now_us();
     bool ok = false;
+    // one holder at a time: the paper asks the whole cell at once to resist Byzantine nodes,
+    // which on a trusted cluster would only multiply the traffic
     for (uint32_t node : contact(hash)) {
         const int64_t t1 = now_us();
+        if (!grid.peers[node].dir.empty()) {
+            const std::string src = kvc_store_path(grid.peers[node].dir, hash);
+            std::error_code ec;
+            const uint64_t len = fs::file_size(src, ec);
+            const bool here = !ec, got = here && place_file(src, path);
+            record("GET", got ? "yes" : here ? "fail" : "no", node, hash, got ? len : 0, t1);
+            if (!got) continue;
+            flush_events(0);
+            return true;
+        }
         conn * c = connect_to(node);
         uint32_t s = 0;
         uint64_t len = 0;
@@ -411,29 +456,33 @@ bool kvc_net_client::put(const std::string & hash, const std::string & path) {
     const int64_t t0 = now_us();
     const uint64_t nonce = std::random_device{}() | (uint64_t) std::random_device{}() << 32;
     const uint64_t bytes0 = st.bytes_put;
-    bool ok = false;
+    bool ok = false, remote = false;
     for (uint32_t node : contact(hash)) {
         const int64_t t1 = now_us();
+        const std::string & dir = grid.peers[node].dir;
+        const bool local = !dir.empty();
+        remote = remote || !local;
+        // also for the own node: it keeps the accounts (capacity, publications); only a few bytes go over loopback
         conn * c = connect_to(node);
         if (!c) { record("PUT", "fail", node, hash, 0, t1); continue; }
         std::error_code ec;
-        const put_result r = put_file(c->fd, OP_PUT, hash, nonce, path);
+        const put_result r = put_file(c->fd, local ? OP_PUT_LOCAL : OP_PUT, hash, nonce, path, local ? kvc_store_path(dir, hash) : "");
         record("PUT", r == put_result::stored ? "stored" : r == put_result::dup ? "dup" : r == put_result::refused ? "refused" : "fail",
                node, hash, r == put_result::stored ? fs::file_size(path, ec) : 0, t1);
         switch (r) {
-            case put_result::stored: ok = true; ++st.n_put; st.bytes_put += fs::file_size(path, ec); break;
-            case put_result::dup:    ok = true; ++st.n_put_dup; break;
+            case put_result::stored: ok = true; if (!local) { ++st.n_put; st.bytes_put += fs::file_size(path, ec); } break;
+            case put_result::dup:    ok = true; if (!local) ++st.n_put_dup; break;
             case put_result::refused: break; // full or disk error: the node still serves EXIST and GET
             case put_result::fail:   drop(node); break;
         }
     }
     if (!ok) ++st.n_put_fail;
-    flush_events(pace(t0, st.bytes_put > bytes0 ? 2 : 1, st.bytes_put - bytes0));
+    flush_events(remote ? pace(t0, st.bytes_put > bytes0 ? 2 : 1, st.bytes_put - bytes0) : 0);
     st.t_put_us += now_us() - t0;
     return ok;
 }
 
-// ---- server ----
+// server
 
 namespace {
 
@@ -514,18 +563,20 @@ namespace {
                     used += len;
                 }
                 if (!send_rep(fd, ST_SEND)) sock_ok = false;
+                else if (op == OP_PUT_LOCAL) {
+                    uint32_t s = 0;
+                    uint64_t n = 0;
+                    sock_ok = recv_rep(fd, s, n);
+                    stored  = fs::exists(path, ec);
+                }
                 else stored = recv_file(fd, path, len, sock_ok);
                 if (!stored) { std::lock_guard<std::mutex> lk(mu); used -= len; }
                 if (sock_ok) sock_ok = send_rep(fd, stored ? ST_YES : ST_NO);
             }
-            if (op == OP_PUT && stored) {
+            if ((op == OP_PUT || op == OP_PUT_LOCAL) && stored) {
                 bool repeat;
                 { std::lock_guard<std::mutex> lk(mu); repeat = n_pub[hash]++ > 0; }
-                if (grid.k1 > 1) {
-                    post([this, hash, nonce, repeat] {
-                        publish_followup(hash, nonce, repeat);
-                    });
-                }
+                if (grid.k1 > 1) post([=, this]{ publish_followup(hash, nonce, repeat); });
             }
             return sock_ok;
         }
@@ -546,7 +597,7 @@ namespace {
                     std::unique_ptr<FILE, int (*)(FILE *)> f(fopen(path.c_str(), "rb"), fclose);
                     const uint64_t size = f ? fs::file_size(path, ec) : 0;
                     ok = !f || ec ? send_rep(fd.fd, ST_NO) : send_rep(fd.fd, ST_YES, size) && send_file(fd.fd, f.get(), size);
-                } else if (op == OP_PUT || op == OP_REPL) {
+                } else if (op == OP_PUT || op == OP_PUT_LOCAL || op == OP_REPL) {
                     ok = handle_put(fd.fd, (op_t) op, hash, nonce, len);
                 } else if (op == OP_ADV) {
                     { std::lock_guard<std::mutex> lk(mu); ++n_pub[hash]; }
