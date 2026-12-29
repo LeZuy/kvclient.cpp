@@ -13,3 +13,14 @@ target_include_directories(test-kv-chunk PRIVATE
 target_link_libraries(test-kv-chunk PRIVATE kvclient)
 target_compile_features(test-kv-chunk PRIVATE cxx_std_17)
 add_test(NAME test-kv-chunk COMMAND test-kv-chunk)
+
+add_executable(test-kv-network test-kv-network.cpp)
+target_include_directories(test-kv-network PRIVATE 
+    "${CMAKE_CURRENT_SOURCE_DIR}/../src"
+    ${LLAMA_CPP_DIR}/vendor/hash ${LLAMA_CPP_DIR}/vendor/hash/sha256
+)
+
+add_dependencies(test-kv-network kvc-node)
+target_link_libraries(test-kv-network PRIVATE kvclient)
+target_compile_features(test-kv-network PRIVATE cxx_std_17)
+add_test(NAME test-kv-network COMMAND test-kv-network $<TARGET_FILE:kvc-node>)
