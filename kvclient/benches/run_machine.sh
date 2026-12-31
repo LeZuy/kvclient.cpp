@@ -1,14 +1,15 @@
 #!/bin/bash
 # Runs on every machine of the job
-#   run_machine.sh info                    prints: rank host address device cpu-key cpu-model
-#   run_machine.sh build                   builds kvc-bench and kvc-node for this machine's CPU
-#   run_machine.sh run <name> <args...>    this machine's kvc-node processes + kvc-bench <args...>
+#   run_machine_v3.sh info                    prints: rank host address device cpu-key cpu-model
+#   run_machine_v3.sh build                   builds kvc-bench and kvc-node for this machine's CPU
+#   run_machine_v3.sh run <name> <args...>    this machine's kvc-node processes + kvc-bench <args...>
 
 RANK=$SLURM_PROCID
 ME=${SLURMD_NODENAME:-$(hostname -s)}
-# The build uses -march=native: a binary only suits machines whose CPU has the same instructions.
+# a build only suits cpu with same instructions
 KEY=$(lscpu | sed -n 's/^Flags: *//p' | tr ' ' '\n' | sort | md5sum | cut -c1-8)
-BUILD=$BENCH_DIR/build-$KEY
+# every job builds and runs its own programs: several jobs can run at the same time
+BUILD=$LOGS/build-$KEY
 
 fail() { echo "$ME: $*" >&2; exit 1; }
 
@@ -18,7 +19,6 @@ info)
         DEV=$IFACE
         ADDR=$(ip -4 -o addr show dev "$DEV" 2>/dev/null | awk '{ sub("/.*", "", $4); print $4; exit }')
     else
-        # our address as the other machines see it: the one used to reach any of them
         for h in $HOSTS; do [ "$h" != "$ME" ] && OTHER=$h && break; done
         PEER=$(getent ahostsv4 "$OTHER" | awk '{ print $1; exit }')
         read -r DEV ADDR < <(ip -4 -o route get "$PEER" 2>/dev/null |
@@ -29,7 +29,7 @@ info)
     ;;
 
 build)
-    rm -rf "$BUILD"
+    # rm -rf "$BUILD"
     cmake -S "$BENCH_DIR" -B "$BUILD" -DCMAKE_BUILD_TYPE=Release &&
         cmake --build "$BUILD" -j "${SLURM_CPUS_PER_TASK:-4}" --target kvc-bench kvc-node || fail "build failed"
     ;;
@@ -40,10 +40,15 @@ run)
     NODE=$(find "$BUILD" -type f -name kvc-node | head -1)
     [ -x "$BENCH" ] && [ -x "$NODE" ] || fail "no program in $BUILD"
     MACHINES=$(wc -w <<< "$HOSTS")
-    DIR=$WORK/$NAME-$RANK           # local disk
+    DIR=$WORK/$NAME-$RANK       
     mkdir -p "$DIR" || fail "cannot create $DIR"
     FREE_GB=$(df -Pk "$DIR" | awk 'NR == 2 { print int($4 / 1048576) }')
     [ "$FREE_GB" -ge 10 ] || echo "WARNING: $ME has only $FREE_GB GB free in $WORK, a run may need about 5 GB"
+
+    # every user keeps a connection to every node: 64 users on 4 machines need more than the usual limit of 1024 files
+    ulimit -n "$(ulimit -Hn)" 2>/dev/null
+    NEED=$(((USERS / MACHINES + 1) * USERS + 200))
+    [ "$(ulimit -n)" = unlimited ] || [ "$(ulimit -n)" -ge "$NEED" ] || fail "at most $(ulimit -n) open files, $USERS users need $NEED"
 
     PIDS=()
     cleanup() { trap '' INT TERM; kill "${PIDS[@]}" 2>/dev/null; wait 2>/dev/null; rm -rf "${DIR:?}"; rmdir "$WORK" 2>/dev/null; }
@@ -63,11 +68,11 @@ run)
             (exec 3<> "/dev/tcp/$ADDR/$((PORT + i))") 2>/dev/null && break
             sleep 0.2
         done
-        # without the second test, another program on that port would pass for our node
         [ $t -lt 50 ] && kill -0 "${PIDS[$k]}" 2>/dev/null || fail "node $i did not start on $ADDR:$((PORT + i)), see $LOGS/$NAME.nodes-$ME.log"
         k=$((k + 1))
     done
-    
+
+    # each user's own view of the cluster: its own node on the disk, its neighbours (same machine) through the relay
     if [ "$RELAY" = 1 ]; then
         PREV=$(((RANK + MACHINES - 1) % MACHINES)); PREV_ADDR=$(address "$PREV"); NEXT_ADDR=$(address $(((RANK + 1) % MACHINES)))
         SPEC=
@@ -84,13 +89,12 @@ run)
     fi
     for ((u = RANK; u < USERS; u += MACHINES)); do
         awk -v u="$u" -v m="$MACHINES" -v relay="$NEXT_ADDR" -v base="$((PORT + USERS + 1))" -v dir="$DIR/node$u" '
-            $1 == "grid"                               { print; next }
-            i == u                                     { print $1, $2, dir; i++; next }
-            relay != "" && i % m == u % m              { print relay, base + i; i++; next }
-                                                       { print; i++ }' i=0 "$CLUSTER" > "$DIR/cluster-$u.txt"
+            $1 == "grid"                  { print; next }
+            i == u                        { print $1, $2, dir; i++; next }
+            relay != "" && i % m == u % m { print relay, base + i; i++; next }
+                                          { print; i++ }' i=0 "$CLUSTER" > "$DIR/cluster-$u.txt"
     done
 
-    # kvc-bench waits until all machines are here, so every node of the cluster is up when it starts
     COORD=$(awk '$1 != "grid" { print $1; exit }' "$CLUSTER"):$((PORT + USERS))
     [ "$NET_LOG" = 1 ] && [[ $NAME != probe* ]] && set -- "$@" --net-log "$LOGS/$NAME.net-$ME.csv"
     "$BENCH" --rank "$RANK" --ranks "$MACHINES" --coord "$COORD" --token "kvc-$JOB-$NAME" \
